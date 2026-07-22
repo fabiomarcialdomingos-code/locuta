@@ -108,8 +108,9 @@ export function FeedSection() {
               placeholder="Digite sua resposta..."
               className="flex-1 h-11 rounded-[10px] border border-border bg-white px-3 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
             />
-            <button className="rounded-[10px] bg-purple px-4 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center gap-2">
-              Enviar resposta <Send className="h-4 w-4" />
+            <button className="shrink-0 rounded-[10px] bg-purple px-4 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center gap-2 whitespace-nowrap h-11">
+              <span className="hidden sm:inline">Enviar resposta</span>
+              <Send className="h-4 w-4" />
             </button>
           </div>
         </div>
