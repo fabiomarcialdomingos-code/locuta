@@ -26,13 +26,15 @@ export function FeedSection() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] gap-5">
         {/* Piadas */}
         <div>
-          <div className="flex flex-wrap items-center gap-3 mb-4">
-            <span className="text-2xl">🔥</span>
-            <h2 className="text-lg md:text-xl font-extrabold text-ink-900">Piadas do dia</h2>
-            <span className="text-xs md:text-sm text-ink-500">21 de julho de 2026</span>
-            <button className="ml-auto rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-surface-alt">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-4">
+            <span className="text-2xl row-span-2 sm:row-span-1">🔥</span>
+            <h2 className="text-lg md:text-xl font-extrabold text-ink-900 truncate">Piadas do dia</h2>
+            <button className="row-span-2 sm:row-span-1 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-surface-alt shrink-0">
               Ver todas
             </button>
+            <span className="text-xs md:text-sm text-ink-500 col-start-2 sm:col-start-2">
+              21 de julho de 2026
+            </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {jokes.map((j) => (
@@ -106,8 +108,9 @@ export function FeedSection() {
               placeholder="Digite sua resposta..."
               className="flex-1 h-11 rounded-[10px] border border-border bg-white px-3 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
             />
-            <button className="rounded-[10px] bg-purple px-4 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center gap-2">
-              Enviar resposta <Send className="h-4 w-4" />
+            <button className="shrink-0 rounded-[10px] bg-purple px-4 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center gap-2 whitespace-nowrap h-11">
+              <span className="hidden sm:inline">Enviar resposta</span>
+              <Send className="h-4 w-4" />
             </button>
           </div>
         </div>
