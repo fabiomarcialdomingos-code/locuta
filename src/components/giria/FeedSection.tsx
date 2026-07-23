@@ -38,14 +38,19 @@ export function FeedSection() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {jokes.map((j) => (
-              <div key={j.n} className="card-surface p-4 flex flex-col gap-3">
+              <div
+                key={j.n}
+                className="card-surface p-4 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-purple/40 group"
+              >
                 <div className="flex items-start justify-between">
-                  <div className="grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-white text-xs font-bold">
+                  <div className="grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-white text-xs font-bold transition-colors duration-300 group-hover:bg-purple">
                     {j.n}
                   </div>
-                  <span className="text-xl">😂</span>
+                  <span className="text-xl transition-transform duration-300 group-hover:scale-110">😂</span>
                 </div>
-                <p className="text-[13px] leading-relaxed text-ink-700 min-h-[70px]">{j.text}</p>
+                <p className="text-[13px] leading-relaxed text-ink-700 min-h-[70px] transition-colors duration-300 group-hover:text-ink-900">
+                  {j.text}
+                </p>
                 <button className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-[13px] font-bold text-ink-900 hover:brightness-95 transition">
                   Traduzir piada
                 </button>
