@@ -14,7 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      interactions: {
+        Row: {
+          anon_id: string
+          created_at: string
+          day: string
+          id: string
+          prompt: string
+          response: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          day?: string
+          id?: string
+          prompt: string
+          response: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          day?: string
+          id?: string
+          prompt?: string
+          response?: string
+        }
+        Relationships: []
+      }
+      poll_votes: {
+        Row: {
+          anon_id: string
+          created_at: string
+          day: string
+          id: string
+          option: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          day?: string
+          id?: string
+          option: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          day?: string
+          id?: string
+          option?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
