@@ -65,6 +65,39 @@ export type Database = {
         }
         Relationships: []
       }
+      suggestions: {
+        Row: {
+          anon_id: string
+          created_at: string
+          id: string
+          kind: string
+          meaning: string | null
+          region: string | null
+          status: string
+          word: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          id?: string
+          kind: string
+          meaning?: string | null
+          region?: string | null
+          status?: string
+          word: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          id?: string
+          kind?: string
+          meaning?: string | null
+          region?: string | null
+          status?: string
+          word?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
