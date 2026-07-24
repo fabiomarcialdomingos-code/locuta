@@ -15,5 +15,4 @@ export const TODAY_POLL = {
   options: ["Mano", "Mermão", "Meu rei", "Tchê"] as const,
 };
 
-export const TODAY_INTERACTION_PROMPT =
-  'Como você fala "pessoa chata" na sua região?';
+export const TODAY_INTERACTION_PROMPT = 'Como você fala "pessoa chata" na sua região?';

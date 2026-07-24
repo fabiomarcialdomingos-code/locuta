@@ -4,14 +4,13 @@ import { toast } from "sonner";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { supabase } from "@/integrations/supabase/client";
-import {
-  getAnonId,
-  TODAY_POLL,
-  TODAY_INTERACTION_PROMPT,
-} from "@/lib/anon-id";
+import { getAnonId, TODAY_POLL, TODAY_INTERACTION_PROMPT } from "@/lib/anon-id";
 
 const jokes = [
-  { n: 1, text: "Fui começar dieta hoje... mas achei melhor começar amanhã pra não ir com pressa." },
+  {
+    n: 1,
+    text: "Fui começar dieta hoje... mas achei melhor começar amanhã pra não ir com pressa.",
+  },
   { n: 2, text: "O cara era tão preguiçoso que bocejava antes de dormir." },
   { n: 3, text: "Abri a geladeira só pra ver se a luz tava funcionando... missão cumprida." },
 ];
@@ -68,9 +67,7 @@ export function FeedSection() {
       qc.invalidateQueries({ queryKey: ["poll_votes", todayISO()] });
     },
     onError: (e: Error) => {
-      const msg = e.message.includes("duplicate")
-        ? "Você já votou hoje 😉"
-        : e.message;
+      const msg = e.message.includes("duplicate") ? "Você já votou hoje 😉" : e.message;
       toast.error(msg);
     },
   });
@@ -127,8 +124,12 @@ export function FeedSection() {
         {/* Piadas */}
         <div>
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 mb-4">
-            <span className="text-2xl row-span-2 sm:row-span-1" aria-hidden="true">🔥</span>
-            <h2 className="text-lg md:text-xl font-extrabold text-ink-900 truncate">Piadas do dia</h2>
+            <span className="text-2xl row-span-2 sm:row-span-1" aria-hidden="true">
+              🔥
+            </span>
+            <h2 className="text-lg md:text-xl font-extrabold text-ink-900 truncate">
+              Piadas do dia
+            </h2>
             <button
               type="button"
               onClick={() => toast.info("Em breve: catálogo completo de piadas")}
@@ -137,7 +138,11 @@ export function FeedSection() {
               Ver todas
             </button>
             <span className="text-xs md:text-sm text-ink-500 col-start-2 sm:col-start-2">
-              {new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
+              {new Date().toLocaleDateString("pt-BR", {
+                day: "2-digit",
+                month: "long",
+                year: "numeric",
+              })}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -150,14 +155,21 @@ export function FeedSection() {
                   <div className="grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-white text-xs font-bold transition-colors duration-300 group-hover:bg-purple">
                     {j.n}
                   </div>
-                  <span className="text-xl transition-transform duration-300 group-hover:scale-110" aria-hidden="true">😂</span>
+                  <span
+                    className="text-xl transition-transform duration-300 group-hover:scale-110"
+                    aria-hidden="true"
+                  >
+                    😂
+                  </span>
                 </div>
                 <p className="text-[13px] leading-relaxed text-ink-700 min-h-[70px] transition-colors duration-300 group-hover:text-ink-900">
                   {j.text}
                 </p>
                 <button
                   type="button"
-                  onClick={() => toast.info("Abra a aba Tradutor para ver essa piada em outros sotaques 😉")}
+                  onClick={() =>
+                    toast.info("Abra a aba Tradutor para ver essa piada em outros sotaques 😉")
+                  }
                   className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-[13px] font-bold text-ink-900 hover:brightness-95 transition"
                 >
                   Traduzir piada
@@ -170,7 +182,9 @@ export function FeedSection() {
         {/* Votação */}
         <div className="card-surface p-4 md:p-5">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xl" aria-hidden="true">🗳️</span>
+            <span className="text-xl" aria-hidden="true">
+              🗳️
+            </span>
             <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação do dia</h3>
           </div>
           <p className="text-[13px] text-ink-500 mb-4">{TODAY_POLL.question}</p>
@@ -206,7 +220,9 @@ export function FeedSection() {
                       style={{ width: `${pct}%` }}
                     />
                   </div>
-                  <span className="w-9 text-right text-[12px] font-semibold text-ink-500">{pct}%</span>
+                  <span className="w-9 text-right text-[12px] font-semibold text-ink-500">
+                    {pct}%
+                  </span>
                 </button>
               );
             })}
@@ -223,7 +239,9 @@ export function FeedSection() {
         {/* Interaja */}
         <div className="card-surface p-4 md:p-5">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-lg" aria-hidden="true">💬</span>
+            <span className="text-lg" aria-hidden="true">
+              💬
+            </span>
             <h3 className="font-extrabold text-ink-900">Interaja!</h3>
           </div>
           <p className="text-[13px] text-ink-500 mb-3">{TODAY_INTERACTION_PROMPT}</p>
@@ -251,7 +269,11 @@ export function FeedSection() {
               className="shrink-0 rounded-[10px] bg-purple px-4 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center gap-2 whitespace-nowrap h-11 disabled:opacity-60"
             >
               <span className="hidden sm:inline">Enviar resposta</span>
-              {interactionMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {interactionMutation.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
             </button>
           </form>
           {(interactionsQuery.data?.length ?? 0) > 0 && (
@@ -268,7 +290,9 @@ export function FeedSection() {
         {/* Ranking */}
         <div className="card-surface p-4 md:p-5">
           <div className="flex items-center gap-2 mb-4">
-            <span className="text-lg" aria-hidden="true">🏆</span>
+            <span className="text-lg" aria-hidden="true">
+              🏆
+            </span>
             <h3 className="font-extrabold text-ink-900">Ranking do dia</h3>
             <button
               type="button"
@@ -281,7 +305,12 @@ export function FeedSection() {
           <div className="grid grid-cols-3 gap-3">
             {rankingSorted.slice(0, 3).map((r) => (
               <div key={r.label} className="flex flex-col items-center gap-2">
-                <div className={"grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white " + r.bg}>
+                <div
+                  className={
+                    "grid h-10 w-10 place-items-center rounded-full text-sm font-bold text-white " +
+                    r.bg
+                  }
+                >
                   {r.pos}
                 </div>
                 <div className="text-[13px] font-bold text-ink-900 text-center">{r.label}</div>
