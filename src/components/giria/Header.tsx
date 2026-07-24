@@ -1,12 +1,21 @@
 import { Link } from "@tanstack/react-router";
 import { Home, Languages, BookOpen, Lightbulb } from "lucide-react";
 
-const tabs = [
+type Tab = {
+  to: "/" | "/ferramentas";
+  hash?: string;
+  label: string;
+  emoji: string;
+  Icon: typeof Home;
+  exact?: boolean;
+};
+
+const tabs: Tab[] = [
   { to: "/", label: "Home", emoji: "🏠", Icon: Home, exact: true },
   { to: "/ferramentas", hash: "tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
   { to: "/ferramentas", hash: "dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
   { to: "/ferramentas", hash: "sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
-] as const;
+];
 
 export function Header() {
   return (
