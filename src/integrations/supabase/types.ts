@@ -14,6 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      dictionary_likes: {
+        Row: {
+          anon_id: string
+          created_at: string
+          id: string
+          word_id: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          id?: string
+          word_id: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          id?: string
+          word_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dictionary_likes_word_id_fkey"
+            columns: ["word_id"]
+            isOneToOne: false
+            referencedRelation: "dictionary_words"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dictionary_words: {
+        Row: {
+          created_at: string
+          example: string | null
+          id: string
+          likes_count: number
+          meaning: string
+          region: string
+          state_uf: string | null
+          word: string
+        }
+        Insert: {
+          created_at?: string
+          example?: string | null
+          id?: string
+          likes_count?: number
+          meaning: string
+          region: string
+          state_uf?: string | null
+          word: string
+        }
+        Update: {
+          created_at?: string
+          example?: string | null
+          id?: string
+          likes_count?: number
+          meaning?: string
+          region?: string
+          state_uf?: string | null
+          word?: string
+        }
+        Relationships: []
+      }
       interactions: {
         Row: {
           anon_id: string
@@ -68,33 +130,96 @@ export type Database = {
       suggestions: {
         Row: {
           anon_id: string
+          city: string | null
           created_at: string
           id: string
           kind: string
           meaning: string | null
           region: string | null
+          state_uf: string | null
           status: string
           word: string
         }
         Insert: {
           anon_id: string
+          city?: string | null
           created_at?: string
           id?: string
           kind: string
           meaning?: string | null
           region?: string | null
+          state_uf?: string | null
           status?: string
           word: string
         }
         Update: {
           anon_id?: string
+          city?: string | null
           created_at?: string
           id?: string
           kind?: string
           meaning?: string | null
           region?: string | null
+          state_uf?: string | null
           status?: string
           word?: string
+        }
+        Relationships: []
+      }
+      translation_usage: {
+        Row: {
+          anon_id: string
+          count: number
+          day: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          anon_id: string
+          count?: number
+          day?: string
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          anon_id?: string
+          count?: number
+          day?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      translations: {
+        Row: {
+          accent_id: string
+          created_at: string
+          id: string
+          mode: string
+          original: string
+          phrase_normalized: string
+          source: string
+          translated: string
+        }
+        Insert: {
+          accent_id: string
+          created_at?: string
+          id?: string
+          mode?: string
+          original: string
+          phrase_normalized: string
+          source?: string
+          translated: string
+        }
+        Update: {
+          accent_id?: string
+          created_at?: string
+          id?: string
+          mode?: string
+          original?: string
+          phrase_normalized?: string
+          source?: string
+          translated?: string
         }
         Relationships: []
       }
