@@ -1,19 +1,24 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
-import { toast } from "sonner";
+import { Link } from "@tanstack/react-router";
 
 const links = [
-  { label: "Sobre", msg: "GíriaFácil — o Brasil todo num tradutor 😎" },
-  { label: "Termos de Uso", msg: "Em breve: termos de uso publicados." },
-  { label: "Privacidade", msg: "Em breve: política de privacidade publicada." },
-  { label: "Contato", msg: "Contato: contato@giriafacil.app" },
-];
+  { to: "/sobre", label: "Sobre" },
+  { to: "/termos", label: "Termos de Uso" },
+  { to: "/privacidade", label: "Privacidade" },
+  { to: "/contato", label: "Contato" },
+] as const;
 
 export function Footer() {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
+    const saved = localStorage.getItem("giria_theme");
+    if (saved === "dark") setDark(true);
+  }, []);
+  useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    localStorage.setItem("giria_theme", dark ? "dark" : "light");
   }, [dark]);
 
   return (
@@ -29,18 +34,13 @@ export function Footer() {
           <span className="font-bold text-white">
             <span className="text-yellow">Gíria</span>Fácil
           </span>
-          <span>© 2026 - Feito com 💜 para todos os brasileiros</span>
+          <span>© 2026 — Feito com 💜 para todos os brasileiros</span>
         </div>
         <div className="flex flex-wrap items-center gap-4 text-[12px] text-ink-400">
           {links.map((l) => (
-            <button
-              key={l.label}
-              type="button"
-              onClick={() => toast.info(l.msg)}
-              className="hover:text-white"
-            >
+            <Link key={l.to} to={l.to} className="hover:text-white">
               {l.label}
-            </button>
+            </Link>
           ))}
           <span className="text-base" aria-hidden="true">
             🇧🇷
@@ -51,7 +51,7 @@ export function Footer() {
             aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}
             className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/20"
           >
-            {dark ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+            {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>
