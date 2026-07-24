@@ -1,61 +1,45 @@
-# Plano: Análise de código da interface GíriaFácil
+# O que falta para o GíriaFácil estar 100% pronto para produção
 
-## Objetivo
-Revisar o código React + Tailwind v4 criado para a interface GíriaFácil, identificando pontos fortes, problemas estruturais, inconsistências visuais e oportunidades de melhoria. A análise cobre todos os componentes da página (Header, Feed, Tradutor, Dicionário, Sugestões, ShareBanner e Footer).
+## 1. Backend / IA — ainda não implementados
+- **Tradutor de frases (IA)**: hoje o card é só UI. Ligar ao Lovable AI Gateway (Gemini) via `createServerFn` para traduzir entre sotaques (Carioca, Mineirês, Nordestino, Gaúcho, Paulista).
+- **Feed de piadas dinâmico**: atualmente as piadas são hardcoded no `FeedSection`. Criar tabela `jokes` (texto, autor, dia, região) + seed inicial, e trocar o array fixo por query real.
+- **Ranking do dia**: hoje é mockado. Derivar do `poll_votes` + `interactions` (contagem por região/anon_id) via view ou server function.
+- **Moderação de sugestões**: `suggestions.status` existe mas não há fluxo para aprovar/rejeitar nem promover para o dicionário.
+- **Dicionário persistente**: as 4 palavras são hardcoded. Criar tabela `dictionary_words` alimentada pelas sugestões aprovadas; curtidas hoje só vivem em `useState`.
 
-## Escopo
-- Componentes em `src/components/giria/`
-- Rota raiz `src/routes/index.tsx`
-- Estilos globais `src/styles.css`
-- Configuração de roteamento `src/router.tsx` e `src/routes/__root.tsx`
+## 2. Autenticação e identidade
+- Hoje tudo usa `anon_id` em localStorage — funciona, mas "Gíria Lover / Nível 5 / sequência 12" no header são valores fake.
+- Decisão pendente: manter 100% anônimo (e remover os stats fake do header) OU adicionar login (Google via Lovable) com perfil real, sequência de dias e nível.
 
-## Critérios de análise
+## 3. Segurança / dados
+- Rodar `security--run_security_scan` e resolver findings críticos antes de publicar.
+- Revisar rate-limit de INSERT em `poll_votes`, `interactions`, `suggestions` (hoje qualquer um pode floodar via anon_id trocado). Adicionar índice único ou trigger que limite N inserts/dia por `anon_id`.
+- Sanitizar texto exibido (piadas, sugestões, respostas) — hoje entra direto no DOM como texto React, o que é seguro, mas confirmar que não há `dangerouslySetInnerHTML`.
 
-### 1. Estrutura e organização
-- Separação de responsabilidades entre componentes.
-- Reuso de código e repetição desnecessária.
-- Uso adequado de props e estado local.
+## 4. Qualidade de código
+- 12 erros de Prettier apontados na análise anterior ainda não corrigidos (`bun run lint`).
+- Acessibilidade: labels/ids faltando em alguns inputs, `type="button"` faltando em alguns botões dentro de forms.
+- Componentizar valores hardcoded (cores de região, listas de sotaques) em constantes compartilhadas.
 
-### 2. Padrões React
-- Uso correto de hooks.
-- Evitar re-renderizações desnecessárias.
-- Componentização lógica.
+## 5. SEO / metadata / PWA
+- `og:image` ausente — gerar imagem social (1200×630) e apontar em `__root.tsx` + `index.tsx`.
+- `favicon.ico` genérico do template — trocar por ícone da marca.
+- Adicionar `robots.txt` e `sitemap.xml`.
+- Opcional: manifest + ícones para instalar como PWA no celular.
 
-### 3. Tailwind v4 e tokens de design
-- Uso das cores/tipografia definidas em `src/styles.css`.
-- Evitar valores hardcoded (cores hex, tamanhos fixos fora do padrão).
-- Classes responsivas e mobile-first.
+## 6. Verificações finais antes do Publish
+- `bun run build` limpo.
+- Teste manual (ou Playwright) de cada aba: votar, enviar interação, buscar gíria, enviar sugestão, compartilhar.
+- Rodar SEO scan (`seo_chat--trigger_scan`) e corrigir findings.
+- Definir visibilidade de publish (público) e slug final do domínio Lovable; opcionalmente conectar domínio próprio.
 
-### 4. Responsividade
-- Comportamento em mobile, tablet e desktop.
-- Uso de `hidden`, `flex`, `grid` e breakpoints.
-- Elementos que podem quebrar em telas pequenas.
+---
 
-### 5. Acessibilidade (a11y)
-- Uso de tags semânticas (`header`, `main`, `section`, `nav`).
-- Botões e inputs com labels/aria adequados.
-- Contraste de cores.
-- Foco visível e navegação por teclado.
+## Sugestão de ordem de execução
+1. Tradutor IA + feed/dicionário dinâmicos (maior valor percebido).
+2. Decidir auth vs. anônimo e ajustar header.
+3. Rate-limit + security scan.
+4. Lint + a11y + og:image + favicon.
+5. Publish.
 
-### 6. Performance
-- Uso de listas sem `key` ou com índices como key.
-- Imagens/ícones desnecessários.
-- Código morto ou imports não utilizados.
-
-### 7. Consistência visual
-- Alinhamento com a imagem de referência.
-- Espaçamentos, bordas, sombras e tipografia uniformes.
-- Estados ativos/hover/foco consistentes.
-
-## Entregáveis
-1. Relatório escrito com achados por categoria.
-2. Lista priorizada de ajustes (crítico / médio / baixo).
-3. Sugestões concretas de refatoração, com exemplos de código quando relevante.
-
-## Não está no escopo
-- Alterar arquivos de backend.
-- Adicionar novas funcionalidades.
-- Realizar deploy ou publicação.
-
-## Próximos passos
-Após aprovação do plano, executo a análise e entrego o relatório completo.
+Me diga por onde quer começar (ou "faz tudo na ordem acima") que eu monto o plano detalhado da próxima etapa.
