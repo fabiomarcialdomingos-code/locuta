@@ -78,11 +78,15 @@ export function SuggestionsSection() {
         {/* Left */}
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xl" aria-hidden="true">💡</span>
+            <span className="text-xl" aria-hidden="true">
+              💡
+            </span>
             <h2 className="text-lg md:text-xl font-extrabold text-ink-900">
               Sugira e Ajude a Crescer!
             </h2>
-            <span className="text-xl" aria-hidden="true">💡</span>
+            <span className="text-xl" aria-hidden="true">
+              💡
+            </span>
           </div>
           <p className="text-[13px] text-ink-500 mb-4">
             Sua sugestão pode virar destaque no GíriaFácil
@@ -122,7 +126,10 @@ export function SuggestionsSection() {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div>
-                <label htmlFor="sug-word" className="block text-[12px] font-semibold text-ink-700 mb-1.5">
+                <label
+                  htmlFor="sug-word"
+                  className="block text-[12px] font-semibold text-ink-700 mb-1.5"
+                >
                   {wordLabel}
                 </label>
                 <input
@@ -136,7 +143,10 @@ export function SuggestionsSection() {
                 />
               </div>
               <div>
-                <label htmlFor="sug-region" className="block text-[12px] font-semibold text-ink-700 mb-1.5">
+                <label
+                  htmlFor="sug-region"
+                  className="block text-[12px] font-semibold text-ink-700 mb-1.5"
+                >
                   De qual região?
                 </label>
                 <select
@@ -154,7 +164,10 @@ export function SuggestionsSection() {
                 </select>
               </div>
               <div>
-                <label htmlFor="sug-meaning" className="block text-[12px] font-semibold text-ink-700 mb-1.5">
+                <label
+                  htmlFor="sug-meaning"
+                  className="block text-[12px] font-semibold text-ink-700 mb-1.5"
+                >
                   Significado {active === "piada" ? "(contexto)" : ""}
                 </label>
                 <input
@@ -174,7 +187,11 @@ export function SuggestionsSection() {
               disabled={mutation.isPending}
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-orange px-5 py-2.5 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-60"
             >
-              {mutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              {mutation.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Send className="h-4 w-4" />
+              )}
               Enviar sugestão
             </button>
           </form>
@@ -185,7 +202,9 @@ export function SuggestionsSection() {
           <h3 className="text-sm font-extrabold text-ink-900 mb-4">Últimas sugestões enviadas</h3>
           <div className="space-y-3">
             {(listQuery.data ?? []).length === 0 && (
-              <div className="text-[12px] text-ink-500">Nenhuma sugestão ainda. Seja o primeiro!</div>
+              <div className="text-[12px] text-ink-500">
+                Nenhuma sugestão ainda. Seja o primeiro!
+              </div>
             )}
             {listQuery.data?.map((r) => (
               <div

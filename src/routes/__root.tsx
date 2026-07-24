@@ -13,7 +13,6 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,10 +79,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "GíriaFácil — A forma que você fala, do seu jeito!" },
-      { name: "description", content: "Traduza, descubra e compartilhe gírias brasileiras de todos os sotaques. Piadas do dia, dicionário, votação e muito mais." },
+      {
+        name: "description",
+        content:
+          "Traduza, descubra e compartilhe gírias brasileiras de todos os sotaques. Piadas do dia, dicionário, votação e muito mais.",
+      },
       { name: "author", content: "GíriaFácil" },
       { property: "og:title", content: "GíriaFácil — Gírias brasileiras de todos os sotaques" },
-      { property: "og:description", content: "Traduza frases entre sotaques regionais, veja piadas do dia e explore o dicionário de gírias." },
+      {
+        property: "og:description",
+        content:
+          "Traduza frases entre sotaques regionais, veja piadas do dia e explore o dicionário de gírias.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -94,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -129,4 +139,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

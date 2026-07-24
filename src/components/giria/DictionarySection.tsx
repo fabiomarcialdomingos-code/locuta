@@ -14,10 +14,38 @@ type Word = {
 };
 
 const initialWords: Word[] = [
-  { word: "Mermão", region: "Carioca", tone: "bg-green-soft text-green", def: "Forma carinhosa de chamar alguém. Usado entre amigos.", example: "E aí mermão, beleza?", likes: 1200 },
-  { word: "Oxente", region: "Nordestino", tone: "bg-green-soft text-green", def: "Expressão de surpresa ou espanto.", example: "Oxente! Que isso?", likes: 982 },
-  { word: "Brabo", region: "Geral", tone: "bg-surface-alt text-ink-500", def: "Algo muito bom, impressionante.", example: "Esse jogo foi brabo!", likes: 1500 },
-  { word: "Bah", region: "Gaúcho", tone: "bg-yellow-soft text-orange", def: "Expressão de admiração, surpresa ou concordância.", example: "Bah, que baita ideia!", likes: 875 },
+  {
+    word: "Mermão",
+    region: "Carioca",
+    tone: "bg-green-soft text-green",
+    def: "Forma carinhosa de chamar alguém. Usado entre amigos.",
+    example: "E aí mermão, beleza?",
+    likes: 1200,
+  },
+  {
+    word: "Oxente",
+    region: "Nordestino",
+    tone: "bg-green-soft text-green",
+    def: "Expressão de surpresa ou espanto.",
+    example: "Oxente! Que isso?",
+    likes: 982,
+  },
+  {
+    word: "Brabo",
+    region: "Geral",
+    tone: "bg-surface-alt text-ink-500",
+    def: "Algo muito bom, impressionante.",
+    example: "Esse jogo foi brabo!",
+    likes: 1500,
+  },
+  {
+    word: "Bah",
+    region: "Gaúcho",
+    tone: "bg-yellow-soft text-orange",
+    def: "Expressão de admiração, surpresa ou concordância.",
+    example: "Bah, que baita ideia!",
+    likes: 875,
+  },
 ];
 
 function fmt(n: number) {
@@ -32,9 +60,7 @@ export function DictionarySection() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return words;
-    return words.filter(
-      (w) => w.word.toLowerCase().includes(q) || w.def.toLowerCase().includes(q),
-    );
+    return words.filter((w) => w.word.toLowerCase().includes(q) || w.def.toLowerCase().includes(q));
   }, [words, query]);
 
   const toggleLike = (word: string) => {
@@ -46,9 +72,7 @@ export function DictionarySection() {
     });
     setWords((prev) =>
       prev.map((w) =>
-        w.word === word
-          ? { ...w, likes: w.likes + (liked.has(word) ? -1 : 1) }
-          : w,
+        w.word === word ? { ...w, likes: w.likes + (liked.has(word) ? -1 : 1) } : w,
       ),
     );
   };
@@ -66,7 +90,9 @@ export function DictionarySection() {
           </div>
         </div>
         <div className="relative">
-          <label htmlFor="dict-search" className="sr-only">Buscar gíria</label>
+          <label htmlFor="dict-search" className="sr-only">
+            Buscar gíria
+          </label>
           <input
             id="dict-search"
             type="text"
@@ -105,7 +131,9 @@ export function DictionarySection() {
               <div key={w.word} className="card-surface p-4 flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-2">
                   <h4 className="text-base font-extrabold text-ink-900">{w.word}</h4>
-                  <span className={"rounded-full px-2.5 py-0.5 text-[10px] font-semibold " + w.tone}>
+                  <span
+                    className={"rounded-full px-2.5 py-0.5 text-[10px] font-semibold " + w.tone}
+                  >
                     {w.region}
                   </span>
                 </div>
@@ -139,4 +167,3 @@ export function DictionarySection() {
     </section>
   );
 }
-

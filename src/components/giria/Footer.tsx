@@ -20,7 +20,12 @@ export function Footer() {
     <footer className="bg-ink-900 rounded-2xl px-5 py-4 md:px-6 text-white">
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
         <div className="flex items-center gap-2 text-[12px] text-ink-400">
-          <div className="grid h-6 w-6 place-items-center rounded-full bg-yellow text-sm" aria-hidden="true">😎</div>
+          <div
+            className="grid h-6 w-6 place-items-center rounded-full bg-yellow text-sm"
+            aria-hidden="true"
+          >
+            😎
+          </div>
           <span className="font-bold text-white">
             <span className="text-yellow">Gíria</span>Fácil
           </span>
@@ -37,7 +42,9 @@ export function Footer() {
               {l.label}
             </button>
           ))}
-          <span className="text-base" aria-hidden="true">🇧🇷</span>
+          <span className="text-base" aria-hidden="true">
+            🇧🇷
+          </span>
           <button
             type="button"
             onClick={() => setDark((d) => !d)}

@@ -19,11 +19,16 @@ const translate = (phrase: string, sotaque: SotaqueId) => {
   if (!p) return "";
   switch (sotaque) {
     case "mineires":
-      return p.replace(/\bvoc[êe]\b/gi, "cê").replace(/\bamigo\b/gi, "uai sô").replace(/tudo bem\??/gi, "cê tá bão?");
+      return p
+        .replace(/\bvoc[êe]\b/gi, "cê")
+        .replace(/\bamigo\b/gi, "uai sô")
+        .replace(/tudo bem\??/gi, "cê tá bão?");
     case "carioca":
       return p.replace(/\bamigo\b/gi, "mermão").replace(/tudo bem\??/gi, "suave, irmão?");
     case "nordestino":
-      return "Oxente! " + p.replace(/\bamigo\b/gi, "meu rei").replace(/tudo bem\??/gi, "tá bom visse?");
+      return (
+        "Oxente! " + p.replace(/\bamigo\b/gi, "meu rei").replace(/tudo bem\??/gi, "tá bom visse?")
+      );
     case "gaucho":
       return "Bah, " + p.replace(/\bamigo\b/gi, "tchê").replace(/tudo bem\??/gi, "tá tri?");
     case "paraibes":
@@ -144,16 +149,32 @@ export function TranslatorSection() {
             {translated || "—"}
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => copyText(translated)} className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt">
+            <button
+              type="button"
+              onClick={() => copyText(translated)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+            >
               <Copy className="h-4 w-4" /> Copiar
             </button>
-            <button type="button" onClick={() => shareTo("whatsapp", translated)} className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt">
+            <button
+              type="button"
+              onClick={() => shareTo("whatsapp", translated)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+            >
               <span aria-hidden="true">🟢</span> WhatsApp
             </button>
-            <button type="button" onClick={() => shareTo("instagram", translated)} className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt">
+            <button
+              type="button"
+              onClick={() => shareTo("instagram", translated)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+            >
               <span aria-hidden="true">📸</span> Instagram
             </button>
-            <button type="button" onClick={() => shareTo("native", translated)} className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt">
+            <button
+              type="button"
+              onClick={() => shareTo("native", translated)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+            >
               <Share2 className="h-4 w-4" /> Compartilhar
             </button>
           </div>
@@ -170,4 +191,3 @@ export function TranslatorSection() {
     </section>
   );
 }
-

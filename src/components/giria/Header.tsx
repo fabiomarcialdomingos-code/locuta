@@ -20,7 +20,10 @@ export function Header({ active, onChange }: HeaderProps) {
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:flex lg:justify-between">
         {/* Logo */}
         <div className="flex min-w-0 items-center gap-3">
-          <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-yellow text-2xl" aria-hidden="true">
+          <div
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-yellow text-2xl"
+            aria-hidden="true"
+          >
             😎
           </div>
           <div className="min-w-0">
@@ -51,7 +54,9 @@ export function Header({ active, onChange }: HeaderProps) {
                     : "text-white hover:bg-white/5")
                 }
               >
-                <span className="text-base leading-none" aria-hidden="true">{t.emoji}</span>
+                <span className="text-base leading-none" aria-hidden="true">
+                  {t.emoji}
+                </span>
                 {t.label}
               </button>
             );
@@ -61,14 +66,19 @@ export function Header({ active, onChange }: HeaderProps) {
         {/* Right */}
         <div className="flex items-center gap-3 md:gap-4">
           <div className="hidden md:flex items-center gap-2 pr-3 border-r border-white/10">
-            <span className="text-lg" aria-hidden="true">🔥</span>
+            <span className="text-lg" aria-hidden="true">
+              🔥
+            </span>
             <div className="leading-tight">
               <div className="text-sm font-bold">12</div>
               <div className="text-[10px] text-ink-400">Sequência</div>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-xl" aria-hidden="true">
+            <div
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-xl"
+              aria-hidden="true"
+            >
               😎
             </div>
             <div className="hidden sm:block leading-tight">
@@ -95,7 +105,9 @@ export function Header({ active, onChange }: HeaderProps) {
                 (isActive ? "bg-yellow text-ink-900" : "text-white hover:bg-white/5")
               }
             >
-              <span className="text-sm" aria-hidden="true">{t.emoji}</span>
+              <span className="text-sm" aria-hidden="true">
+                {t.emoji}
+              </span>
               <span className="truncate max-w-full">{t.label}</span>
             </button>
           );

@@ -12,9 +12,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "GíriaFácil — Traduza e descubra gírias do Brasil" },
-      { name: "description", content: "Feed diário de piadas, tradutor de sotaques regionais, dicionário de gírias e sugestões da comunidade." },
+      {
+        name: "description",
+        content:
+          "Feed diário de piadas, tradutor de sotaques regionais, dicionário de gírias e sugestões da comunidade.",
+      },
       { property: "og:title", content: "GíriaFácil — Traduza e descubra gírias do Brasil" },
-      { property: "og:description", content: "Feed diário de piadas, tradutor de sotaques regionais, dicionário de gírias e sugestões da comunidade." },
+      {
+        property: "og:description",
+        content:
+          "Feed diário de piadas, tradutor de sotaques regionais, dicionário de gírias e sugestões da comunidade.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
