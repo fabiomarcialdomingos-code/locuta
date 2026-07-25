@@ -52,6 +52,8 @@ export function SuggestionsSection() {
         kind: active,
         word: word.trim(),
         region: region || null,
+        state_uf: stateUf || null,
+        city: city.trim() || null,
         meaning: meaning.trim() || null,
         anon_id: anonId,
       });
@@ -61,6 +63,8 @@ export function SuggestionsSection() {
       toast.success("Sugestão enviada! Obrigado 💜");
       setWord("");
       setRegion("");
+      setStateUf("");
+      setCity("");
       setMeaning("");
       qc.invalidateQueries({ queryKey: ["suggestions"] });
     },
