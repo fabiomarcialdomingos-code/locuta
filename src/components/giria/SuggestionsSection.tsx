@@ -26,6 +26,8 @@ export function SuggestionsSection() {
   const [active, setActive] = useState<Kind>("giria");
   const [word, setWord] = useState("");
   const [region, setRegion] = useState("");
+  const [stateUf, setStateUf] = useState("");
+  const [city, setCity] = useState("");
   const [meaning, setMeaning] = useState("");
   const [anonId, setAnonId] = useState("");
 
