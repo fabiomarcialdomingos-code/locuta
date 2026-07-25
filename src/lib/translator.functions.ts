@@ -21,42 +21,17 @@ const Input = z.object({
   anonId: z.string().min(8).max(64),
 });
 
-const MODE_INSTRUCTIONS: Record<TranslatorMode, string> = {
-  default: "Reescreva no sotaque escolhido de forma natural, curta e engraçada.",
-  delivery:
-    "Reescreva como se fosse uma mensagem pra entregador de comida no sotaque escolhido — direta e amigável, com emoji de comida.",
-  banco:
-    "Reescreva como se fosse atendimento de banco/atendente muito educado, mas mantendo o sotaque escolhido — soar cordial.",
-  role: "Reescreva como se estivesse combinando um rolê com amigos, no sotaque escolhido, animado, com um emoji de festa.",
-  sarcastico:
-    "Reescreva de forma sarcástica e debochada, no sotaque escolhido, com pitada de ironia.",
-  formal:
-    "Reescreva em tom formal e polido, mantendo apenas leves traços do sotaque escolhido.",
-  caotico:
-    "Reescreva de forma exagerada, caótica e cheia de gírias no sotaque escolhido — modo caos total.",
-};
-
-const ACCENT_HINT: Record<SotaqueId, string> = {
-  carioca: "Carioca (Rio de Janeiro): use gírias como 'mermão', 'suave', 'irmão', 'caraca', 'maneiro'.",
-  nordestino:
-    "Nordestino (Pernambuco/Bahia/Ceará): use 'oxente', 'visse', 'meu rei', 'arretado', 'massa'.",
-  mineires: "Mineirês (Minas Gerais): use 'uai', 'sô', 'trem', 'cê', 'trem bão'.",
-  gaucho: "Gauchês (Rio Grande do Sul): use 'bah', 'tchê', 'tri', 'guri'.",
-  paulista: "Paulistês (São Paulo): use 'mano', 'meu', 'trampo', 'da hora', 'zoar'.",
-  baianes: "Baianês (Bahia): use 'meu rei', 'painho', 'vixe', 'oxente', com jeito manso.",
-};
-
 export const translatePhrase = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => Input.parse(data))
   .handler(async ({ data }) => {
     const { phrase, accentId, mode, anonId } = data;
     const normalized = normalizePhrase(phrase);
-
-    // 1) Rate-limit + cache lookup via admin client (server-only).
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-
-    // Check daily quota
     const today = new Date().toISOString().slice(0, 10);
+
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { MODE_INSTRUCTIONS, ACCENT_HINT, bumpUsage } = await import("./translator.server");
+
+    // 1) Daily quota check.
     const { data: usage } = await supabaseAdmin
       .from("translation_usage")
       .select("count")
@@ -69,7 +44,7 @@ export const translatePhrase = createServerFn({ method: "POST" })
       );
     }
 
-    // 2) Cache lookup
+    // 2) Cache lookup.
     const { data: cached } = await supabaseAdmin
       .from("translations")
       .select("translated, source")
@@ -80,10 +55,13 @@ export const translatePhrase = createServerFn({ method: "POST" })
 
     if (cached) {
       await bumpUsage(supabaseAdmin, anonId, today);
-      return { translated: cached.translated, source: cached.source as "seed" | "ai" | "cache" };
+      return {
+        translated: cached.translated,
+        source: cached.source as "seed" | "ai" | "cache",
+      };
     }
 
-    // 3) AI fallback
+    // 3) AI fallback via Lovable AI Gateway.
     const apiKey = process.env.LOVABLE_API_KEY;
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
@@ -95,7 +73,8 @@ export const translatePhrase = createServerFn({ method: "POST" })
     const prompt = [
       `Você é um tradutor de sotaques regionais do Brasil. ${ACCENT_HINT[accentId]}`,
       MODE_INSTRUCTIONS[mode],
-      `Traduza a frase original mantendo o mesmo sentido, MAX 200 caracteres. Responda APENAS a frase traduzida, sem aspas, sem explicação.`,
+      `Traduza a frase original mantendo o mesmo sentido. Limite: 240 caracteres.`,
+      `Responda APENAS a frase traduzida — sem aspas, sem prefixo, sem explicação.`,
       ``,
       `Frase original: "${phrase}"`,
       `Sotaque destino: ${accentLabel}`,
@@ -104,13 +83,17 @@ export const translatePhrase = createServerFn({ method: "POST" })
     let translated = "";
     try {
       const result = await generateText({
-        model: gateway("google/gemini-3.6-flash"),
+        model: gateway("google/gemini-2.5-flash"),
         prompt,
       });
-      translated = result.text.trim().replace(/^["']|["']$/g, "").slice(0, 300);
+      translated = result.text
+        .trim()
+        .replace(/^["']|["']$/g, "")
+        .slice(0, 300);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Erro desconhecido";
-      if (msg.includes("429")) throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
+      if (msg.includes("429"))
+        throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
       if (msg.includes("402"))
         throw new Error("Créditos de IA esgotados. Avise o admin do site.");
       throw new Error("Não consegui traduzir agora. Tenta de novo!");
@@ -118,7 +101,7 @@ export const translatePhrase = createServerFn({ method: "POST" })
 
     if (!translated) throw new Error("Tradução vazia. Tenta outra frase.");
 
-    // 4) Cache + usage
+    // 4) Cache + usage.
     await supabaseAdmin.from("translations").insert({
       phrase_normalized: normalized,
       accent_id: accentId,
@@ -131,28 +114,3 @@ export const translatePhrase = createServerFn({ method: "POST" })
 
     return { translated, source: "ai" as const };
   });
-
-async function bumpUsage(
-  admin: Awaited<
-    ReturnType<typeof import("@/integrations/supabase/client.server").supabaseAdmin.rpc>
-  > extends never
-    ? never
-    : import("@supabase/supabase-js").SupabaseClient,
-  anonId: string,
-  day: string,
-) {
-  const { data: existing } = await admin
-    .from("translation_usage")
-    .select("id, count")
-    .eq("anon_id", anonId)
-    .eq("day", day)
-    .maybeSingle();
-  if (existing) {
-    await admin
-      .from("translation_usage")
-      .update({ count: existing.count + 1, updated_at: new Date().toISOString() })
-      .eq("id", existing.id);
-  } else {
-    await admin.from("translation_usage").insert({ anon_id: anonId, day, count: 1 });
-  }
-}
