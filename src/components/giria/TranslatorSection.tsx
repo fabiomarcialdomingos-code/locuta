@@ -1,42 +1,19 @@
-import { useMemo, useState } from "react";
-import { Languages, Send, Copy, Share2, ChevronDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Languages, Send, Copy, Share2, Loader2 } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
-const sotaques = [
-  { id: "mineires", label: "Mineirês", emoji: "🔺" },
-  { id: "carioca", label: "Carioca", emoji: "🏖️" },
-  { id: "nordestino", label: "Nordestino", emoji: "🌵" },
-  { id: "gaucho", label: "Gaúcho", emoji: "🤠" },
-  { id: "paraibes", label: "Paraibês", emoji: "🎯" },
-  { id: "amazonida", label: "Amazônida", emoji: "🌿" },
-] as const;
+import { translatePhrase } from "@/lib/translator.functions";
+import {
+  SOTAQUES,
+  TRANSLATOR_MODES,
+  type SotaqueId,
+  type TranslatorMode,
+} from "@/lib/br-states";
+import { getAnonId } from "@/lib/anon-id";
 
-type SotaqueId = (typeof sotaques)[number]["id"];
-
-// Simple placeholder rule-based "translations" — swap for AI later.
-const translate = (phrase: string, sotaque: SotaqueId) => {
-  const p = phrase.trim();
-  if (!p) return "";
-  switch (sotaque) {
-    case "mineires":
-      return p
-        .replace(/\bvoc[êe]\b/gi, "cê")
-        .replace(/\bamigo\b/gi, "uai sô")
-        .replace(/tudo bem\??/gi, "cê tá bão?");
-    case "carioca":
-      return p.replace(/\bamigo\b/gi, "mermão").replace(/tudo bem\??/gi, "suave, irmão?");
-    case "nordestino":
-      return (
-        "Oxente! " + p.replace(/\bamigo\b/gi, "meu rei").replace(/tudo bem\??/gi, "tá bom visse?")
-      );
-    case "gaucho":
-      return "Bah, " + p.replace(/\bamigo\b/gi, "tchê").replace(/tudo bem\??/gi, "tá tri?");
-    case "paraibes":
-      return p.replace(/\bamigo\b/gi, "mah rapaz").replace(/tudo bem\??/gi, "tá bonito?");
-    case "amazonida":
-      return p.replace(/\bamigo\b/gi, "maninho").replace(/tudo bem\??/gi, "tá tranquilo, égua?");
-  }
-};
+const MAX_LEN = 200;
 
 async function copyText(text: string) {
   try {
@@ -48,26 +25,46 @@ async function copyText(text: string) {
 }
 
 function shareTo(target: "whatsapp" | "instagram" | "native", text: string) {
-  const encoded = encodeURIComponent(text);
+  if (!text) return toast.error("Traduza uma frase primeiro");
+  const withTag = `${text}\n\n— traduzido no GíriaFácil 🇧🇷`;
+  const encoded = encodeURIComponent(withTag);
   if (target === "whatsapp") {
     window.open(`https://wa.me/?text=${encoded}`, "_blank", "noopener");
   } else if (target === "instagram") {
-    copyText(text);
+    copyText(withTag);
     toast.info("Texto copiado — cole no seu story do Instagram");
   } else if (typeof navigator.share === "function") {
-    navigator.share({ text }).catch(() => {});
+    navigator.share({ text: withTag }).catch(() => {});
   } else {
-    copyText(text);
+    copyText(withTag);
   }
 }
 
 export function TranslatorSection() {
-  const [active, setActive] = useState<SotaqueId>("mineires");
+  const [accentId, setAccentId] = useState<SotaqueId>("carioca");
+  const [mode, setMode] = useState<TranslatorMode>("default");
   const [phrase, setPhrase] = useState("E aí amigo, tudo bem?");
-  const [submitted, setSubmitted] = useState("E aí amigo, tudo bem?");
+  const [original, setOriginal] = useState("");
+  const [translated, setTranslated] = useState("");
+  const [source, setSource] = useState<"seed" | "ai" | "cache" | null>(null);
+  const [anonId, setAnonId] = useState("");
 
-  const translated = useMemo(() => translate(submitted, active), [submitted, active]);
-  const activeLabel = sotaques.find((s) => s.id === active)?.label ?? "";
+  useEffect(() => setAnonId(getAnonId()), []);
+
+  const translateFn = useServerFn(translatePhrase);
+  const mutation = useMutation({
+    mutationFn: (input: { phrase: string; accentId: SotaqueId; mode: TranslatorMode }) =>
+      translateFn({ data: { ...input, anonId } }),
+    onSuccess: (res, vars) => {
+      setOriginal(vars.phrase);
+      setTranslated(res.translated);
+      setSource(res.source);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const activeLabel = SOTAQUES.find((s) => s.id === accentId)?.label ?? "";
+  const remaining = MAX_LEN - phrase.length;
 
   return (
     <section className="card-surface soft-shadow rounded-[20px] p-5 md:p-6">
@@ -75,105 +72,174 @@ export function TranslatorSection() {
         <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-purple-soft text-purple">
           <Languages className="h-5 w-5" />
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="text-lg md:text-xl font-extrabold text-ink-900">Tradutor de Frases</h2>
           <p className="text-[13px] text-ink-500">
-            Digite uma frase e veja como ela fica em diferentes sotaques
+            Digite uma frase e traduza para o sotaque brasileiro que quiser — com ajuda de IA
           </p>
         </div>
       </div>
 
       <form
-        className="flex flex-col sm:flex-row gap-3 mb-4"
+        className="flex flex-col gap-2 mb-4"
         onSubmit={(e) => {
           e.preventDefault();
           const t = phrase.trim();
           if (!t) return toast.error("Digite uma frase primeiro");
-          setSubmitted(t);
+          if (!anonId) return toast.error("Aguarde um instante e tente de novo");
+          mutation.mutate({ phrase: t, accentId, mode });
         }}
       >
-        <input
-          type="text"
-          value={phrase}
-          onChange={(e) => setPhrase(e.target.value)}
-          placeholder="Digite sua frase aqui..."
-          className="flex-1 h-14 rounded-xl border border-border bg-white px-4 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
-        />
-        <button
-          type="submit"
-          className="h-14 rounded-xl bg-purple px-6 text-sm font-semibold text-white hover:brightness-95 inline-flex items-center justify-center gap-2"
-        >
-          Traduzir <Send className="h-4 w-4" />
-        </button>
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex-1 relative">
+            <input
+              type="text"
+              value={phrase}
+              onChange={(e) => setPhrase(e.target.value.slice(0, MAX_LEN))}
+              maxLength={MAX_LEN}
+              placeholder="Digite sua frase aqui... (máx. 200 caracteres)"
+              className="w-full h-14 rounded-xl border border-border bg-white px-4 pr-16 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
+              aria-label="Frase original"
+            />
+            <span
+              className={
+                "absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-semibold " +
+                (remaining < 20 ? "text-orange" : "text-ink-400")
+              }
+              aria-live="polite"
+            >
+              {remaining}
+            </span>
+          </div>
+          <button
+            type="submit"
+            disabled={mutation.isPending}
+            className="h-14 rounded-xl bg-purple px-6 text-sm font-semibold text-white hover:brightness-95 disabled:opacity-60 inline-flex items-center justify-center gap-2"
+          >
+            {mutation.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Send className="h-4 w-4" />
+            )}
+            Traduzir
+          </button>
+        </div>
       </form>
 
-      <div className="flex flex-wrap gap-2 mb-5">
-        {sotaques.map((s) => {
-          const isActive = s.id === active;
-          return (
-            <button
-              type="button"
-              key={s.id}
-              onClick={() => setActive(s.id)}
-              className={
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition " +
-                (isActive
-                  ? "bg-purple-soft text-purple"
-                  : "bg-surface-alt text-ink-700 hover:bg-border")
-              }
-            >
-              <span aria-hidden="true">{s.emoji}</span>
-              {s.label}
-            </button>
-          );
-        })}
+      <div className="mb-3">
+        <div className="text-[11px] font-semibold text-ink-500 mb-1.5 uppercase tracking-wide">
+          Sotaque
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {SOTAQUES.map((s) => {
+            const isActive = s.id === accentId;
+            return (
+              <button
+                type="button"
+                key={s.id}
+                onClick={() => setAccentId(s.id)}
+                className={
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition " +
+                  (isActive
+                    ? "bg-purple-soft text-purple"
+                    : "bg-surface-alt text-ink-700 hover:bg-border")
+                }
+              >
+                <span aria-hidden="true">{s.emoji}</span>
+                {s.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="rounded-xl bg-surface-alt p-4 mb-3 relative">
-        <div className="text-[11px] text-ink-500 mb-1">Original:</div>
-        <div className="text-sm font-semibold text-ink-900 pr-8">{submitted}</div>
-        <button
-          type="button"
-          onClick={() => copyText(submitted)}
-          aria-label="Copiar original"
-          className="absolute top-3 right-3 text-ink-400 hover:text-ink-700"
-        >
-          <Copy className="h-4 w-4" />
-        </button>
+      <div className="mb-5">
+        <div className="text-[11px] font-semibold text-ink-500 mb-1.5 uppercase tracking-wide">
+          Modo
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {TRANSLATOR_MODES.map((m) => {
+            const isActive = m.id === mode;
+            return (
+              <button
+                type="button"
+                key={m.id}
+                onClick={() => setMode(m.id)}
+                className={
+                  "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition " +
+                  (isActive
+                    ? "bg-ink-900 text-white"
+                    : "bg-surface-alt text-ink-700 hover:bg-border")
+                }
+              >
+                <span aria-hidden="true">{m.emoji}</span>
+                {m.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="rounded-xl bg-purple-soft/60 p-4">
-        <div className="text-[11px] text-purple font-semibold mb-1">{activeLabel}:</div>
+      {original && (
+        <div className="rounded-xl bg-surface-alt p-4 mb-3 relative">
+          <div className="text-[11px] text-ink-500 mb-1">Original:</div>
+          <div className="text-sm font-semibold text-ink-900 pr-8">{original}</div>
+          <button
+            type="button"
+            onClick={() => copyText(original)}
+            aria-label="Copiar original"
+            className="absolute top-3 right-3 text-ink-400 hover:text-ink-700"
+          >
+            <Copy className="h-4 w-4" />
+          </button>
+        </div>
+      )}
+
+      <div className="rounded-xl bg-purple-soft/60 p-4 min-h-[96px]">
+        <div className="flex items-center justify-between mb-1">
+          <div className="text-[11px] text-purple font-semibold">{activeLabel}:</div>
+          {source && (
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-purple/70">
+              {source === "ai" ? "🤖 IA" : source === "cache" ? "⚡ cache" : "📚 curado"}
+            </span>
+          )}
+        </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="text-base font-bold text-ink-900 flex-1 min-w-[200px]">
-            {translated || "—"}
+            {mutation.isPending
+              ? "Traduzindo..."
+              : translated || "Sua tradução vai aparecer aqui."}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => copyText(translated)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+              disabled={!translated}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <Copy className="h-4 w-4" /> Copiar
             </button>
             <button
               type="button"
               onClick={() => shareTo("whatsapp", translated)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+              disabled={!translated}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <span aria-hidden="true">🟢</span> WhatsApp
             </button>
             <button
               type="button"
               onClick={() => shareTo("instagram", translated)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+              disabled={!translated}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <span aria-hidden="true">📸</span> Instagram
             </button>
             <button
               type="button"
               onClick={() => shareTo("native", translated)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt"
+              disabled={!translated}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <Share2 className="h-4 w-4" /> Compartilhar
             </button>
@@ -181,13 +247,9 @@ export function TranslatorSection() {
         </div>
       </div>
 
-      <button
-        type="button"
-        onClick={() => toast.info("Em breve: comparar todos os sotaques lado a lado")}
-        className="mt-4 mx-auto flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
-      >
-        Ver outras versões <ChevronDown className="h-3.5 w-3.5" />
-      </button>
+      <p className="mt-3 text-[11px] text-ink-400 text-center">
+        Limite: 20 traduções por dia · máx. 200 caracteres por frase
+      </p>
     </section>
   );
 }

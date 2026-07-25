@@ -5,6 +5,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import { getAnonId } from "@/lib/anon-id";
+import { BR_STATES } from "@/lib/br-states";
 
 const tabs = [
   { id: "giria", label: "Sugerir Gíria", icon: Lightbulb },
@@ -25,6 +26,8 @@ export function SuggestionsSection() {
   const [active, setActive] = useState<Kind>("giria");
   const [word, setWord] = useState("");
   const [region, setRegion] = useState("");
+  const [stateUf, setStateUf] = useState("");
+  const [city, setCity] = useState("");
   const [meaning, setMeaning] = useState("");
   const [anonId, setAnonId] = useState("");
 
@@ -49,6 +52,8 @@ export function SuggestionsSection() {
         kind: active,
         word: word.trim(),
         region: region || null,
+        state_uf: stateUf || null,
+        city: city.trim() || null,
         meaning: meaning.trim() || null,
         anon_id: anonId,
       });
@@ -58,6 +63,8 @@ export function SuggestionsSection() {
       toast.success("Sugestão enviada! Obrigado 💜");
       setWord("");
       setRegion("");
+      setStateUf("");
+      setCity("");
       setMeaning("");
       qc.invalidateQueries({ queryKey: ["suggestions"] });
     },
@@ -124,8 +131,8 @@ export function SuggestionsSection() {
               mutation.mutate();
             }}
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="md:col-span-2">
                 <label
                   htmlFor="sug-word"
                   className="block text-[12px] font-semibold text-ink-700 mb-1.5"
@@ -147,7 +154,7 @@ export function SuggestionsSection() {
                   htmlFor="sug-region"
                   className="block text-[12px] font-semibold text-ink-700 mb-1.5"
                 >
-                  De qual região?
+                  Região
                 </label>
                 <select
                   id="sug-region"
@@ -165,6 +172,44 @@ export function SuggestionsSection() {
               </div>
               <div>
                 <label
+                  htmlFor="sug-uf"
+                  className="block text-[12px] font-semibold text-ink-700 mb-1.5"
+                >
+                  Estado (UF)
+                </label>
+                <select
+                  id="sug-uf"
+                  value={stateUf}
+                  onChange={(e) => setStateUf(e.target.value)}
+                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
+                >
+                  <option value="">Selecione o estado</option>
+                  {BR_STATES.map((s) => (
+                    <option key={s.uf} value={s.uf}>
+                      {s.uf} — {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="sug-city"
+                  className="block text-[12px] font-semibold text-ink-700 mb-1.5"
+                >
+                  Cidade (opcional)
+                </label>
+                <input
+                  id="sug-city"
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  maxLength={80}
+                  placeholder="Ex.: Recife, Belo Horizonte..."
+                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label
                   htmlFor="sug-meaning"
                   className="block text-[12px] font-semibold text-ink-700 mb-1.5"
                 >
@@ -181,6 +226,7 @@ export function SuggestionsSection() {
                 />
               </div>
             </div>
+
 
             <button
               type="submit"
