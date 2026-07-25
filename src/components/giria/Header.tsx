@@ -68,7 +68,7 @@ export function Header() {
             key={`m-${t.to}#${t.hash ?? ""}`}
             to={t.to}
             hash={t.hash}
-            activeOptions={{ exact: t.exact ?? false }}
+            activeOptions={{ exact: t.exact ?? false, includeHash: !!t.hash }}
             className="flex flex-col items-center gap-0.5 px-1 py-2 rounded-lg text-[11px] font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-ink-900"
           >
             <span className="text-sm" aria-hidden="true">
