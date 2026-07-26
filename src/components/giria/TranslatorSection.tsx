@@ -5,15 +5,21 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
 import { translatePhrase } from "@/lib/translator.functions";
-import {
-  SOTAQUES,
-  TRANSLATOR_MODES,
-  type SotaqueId,
-  type TranslatorMode,
-} from "@/lib/br-states";
+import { SOTAQUES, TRANSLATOR_MODES, type SotaqueId, type TranslatorMode } from "@/lib/br-states";
 import { getAnonId } from "@/lib/anon-id";
 
 const MAX_LEN = 200;
+
+const FEATURED_IDS: SotaqueId[] = [
+  "paulista",
+  "carioca",
+  "baianes",
+  "mineires",
+  "gaucho",
+  "ceara",
+  "para",
+  "brasilia",
+];
 
 async function copyText(text: string) {
   try {
@@ -42,6 +48,7 @@ function shareTo(target: "whatsapp" | "instagram" | "native", text: string) {
 
 export function TranslatorSection() {
   const [accentId, setAccentId] = useState<SotaqueId>("carioca");
+  const [showAllAccents, setShowAllAccents] = useState(false);
   const [mode, setMode] = useState<TranslatorMode>("default");
   const [phrase, setPhrase] = useState("E aí amigo, tudo bem?");
   const [original, setOriginal] = useState("");
@@ -130,8 +137,9 @@ export function TranslatorSection() {
         <div className="text-[11px] font-semibold text-ink-500 mb-1.5 uppercase tracking-wide">
           Sotaque
         </div>
-        <div className="flex flex-wrap gap-2">
-          {SOTAQUES.map((s) => {
+        <div className="flex flex-wrap items-center gap-2">
+          {FEATURED_IDS.map((id) => {
+            const s = SOTAQUES.find((x) => x.id === id)!;
             const isActive = s.id === accentId;
             return (
               <button
@@ -150,6 +158,47 @@ export function TranslatorSection() {
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => setShowAllAccents((v) => !v)}
+            className={
+              "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition ml-auto " +
+              (showAllAccents
+                ? "bg-ink-900 text-white hover:bg-ink-700"
+                : "bg-white border border-purple text-purple hover:bg-purple-soft")
+            }
+            aria-expanded={showAllAccents}
+          >
+            {showAllAccents ? "Ver menos" : "Ver mais sotaques 🇧🇷"}
+          </button>
+        </div>
+
+        <div
+          className={`grid transition-all duration-300 ease-out ${
+            showAllAccents ? "grid-rows-[1fr] mt-3" : "grid-rows-[0fr]"
+          }`}
+        >
+          <div className="overflow-hidden flex flex-wrap gap-2">
+            {SOTAQUES.filter((s) => !FEATURED_IDS.includes(s.id)).map((s) => {
+              const isActive = s.id === accentId;
+              return (
+                <button
+                  type="button"
+                  key={s.id}
+                  onClick={() => setAccentId(s.id)}
+                  className={
+                    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition " +
+                    (isActive
+                      ? "bg-purple-soft text-purple"
+                      : "bg-surface-alt text-ink-700 hover:bg-border")
+                  }
+                >
+                  <span aria-hidden="true">{s.emoji}</span>
+                  {s.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -206,9 +255,7 @@ export function TranslatorSection() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="text-base font-bold text-ink-900 flex-1 min-w-[200px]">
-            {mutation.isPending
-              ? "Traduzindo..."
-              : translated || "Sua tradução vai aparecer aqui."}
+            {mutation.isPending ? "Traduzindo..." : translated || "Sua tradução vai aparecer aqui."}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
