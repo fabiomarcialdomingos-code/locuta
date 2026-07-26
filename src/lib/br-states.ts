@@ -29,12 +29,40 @@ export const BR_STATES = [
 ] as const;
 
 export const SOTAQUES = [
-  { id: "carioca", label: "Carioquês", uf: "RJ", emoji: "🏖️" },
-  { id: "nordestino", label: "Nordestês", uf: "NE", emoji: "🌵" },
-  { id: "mineires", label: "Mineirês", uf: "MG", emoji: "⛰️" },
-  { id: "gaucho", label: "Gauchês", uf: "RS", emoji: "🤠" },
-  { id: "paulista", label: "Paulistês", uf: "SP", emoji: "🏙️" },
+  // Norte
+  { id: "acre", label: "Acreês", uf: "AC", emoji: "🌳" },
+  { id: "rondonia", label: "Rondoniês", uf: "RO", emoji: "🌳" },
+  { id: "amazonas", label: "Amazonês", uf: "AM", emoji: "🌳" },
+  { id: "para", label: "Paraensês", uf: "PA", emoji: "🐟" },
+  { id: "amapa", label: "Amapaês", uf: "AP", emoji: "🌿" },
+  { id: "tocantins", label: "Tocantinês", uf: "TO", emoji: "🌊" },
+  // Nordeste
+  { id: "maranhao", label: "Maranhensês", uf: "MA", emoji: "🌴" },
+  { id: "piaui", label: "Piauiês", uf: "PI", emoji: "🌵" },
+  { id: "ceara", label: "Cearensês", uf: "CE", emoji: "🌵" },
+  { id: "rio-grande-do-norte", label: "Potiguarês", uf: "RN", emoji: "🦀" },
+  { id: "paraiba", label: "Paraibês", uf: "PB", emoji: "🏖️" },
+  { id: "pernambuco", label: "Pernambuquês", uf: "PE", emoji: "🦀" },
+  { id: "alagoas", label: "Alagoanês", uf: "AL", emoji: "🌊" },
+  { id: "sergipe", label: "Sergipanês", uf: "SE", emoji: "🌴" },
   { id: "baianes", label: "Baianês", uf: "BA", emoji: "🌴" },
+  // Centro-Oeste
+  { id: "mato-grosso", label: "Mato-Grossês", uf: "MT", emoji: "🌾" },
+  { id: "mato-grosso-do-sul", label: "Sul-Mato-Grossês", uf: "MS", emoji: "🐄" },
+  { id: "goias", label: "Goianês", uf: "GO", emoji: "🌾" },
+  { id: "brasilia", label: "Brasilianês", uf: "DF", emoji: "🏛️" },
+  // Sudeste
+  { id: "paulista", label: "Paulistês", uf: "SP", emoji: "🏙️" },
+  { id: "carioca", label: "Carioquês", uf: "RJ", emoji: "🏖️" },
+  { id: "fluminense", label: "Fluminensês", uf: "RJ", emoji: "🏖️" },
+  { id: "mineires", label: "Mineirês", uf: "MG", emoji: "⛰️" },
+  { id: "capixaba", label: "Capixabês", uf: "ES", emoji: "☕" },
+  // Sul
+  { id: "parana", label: "Paranaensês", uf: "PR", emoji: "🌲" },
+  { id: "santa-catarina", label: "Catarinensês", uf: "SC", emoji: "❄️" },
+  { id: "gaucho", label: "Gauchês", uf: "RS", emoji: "🤠" },
+  // Geral (mantido por compatibilidade)
+  { id: "nordestino", label: "Nordestês", uf: "NE", emoji: "🌵" },
 ] as const;
 
 export type SotaqueId = (typeof SOTAQUES)[number]["id"];
