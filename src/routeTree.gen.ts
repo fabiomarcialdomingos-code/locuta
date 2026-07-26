@@ -9,16 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TradutorRouteImport } from './routes/tradutor'
 import { Route as TermosRouteImport } from './routes/termos'
+import { Route as SugestoesRouteImport } from './routes/sugestoes'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
-import { Route as FerramentasRouteImport } from './routes/ferramentas'
+import { Route as DicionarioRouteImport } from './routes/dicionario'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TradutorRoute = TradutorRouteImport.update({
+  id: '/tradutor',
+  path: '/tradutor',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermosRoute = TermosRouteImport.update({
   id: '/termos',
   path: '/termos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SugestoesRoute = SugestoesRouteImport.update({
+  id: '/sugestoes',
+  path: '/sugestoes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SobreRoute = SobreRouteImport.update({
@@ -31,9 +43,9 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const FerramentasRoute = FerramentasRouteImport.update({
-  id: '/ferramentas',
-  path: '/ferramentas',
+const DicionarioRoute = DicionarioRouteImport.update({
+  id: '/dicionario',
+  path: '/dicionario',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -50,65 +62,99 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/ferramentas': typeof FerramentasRoute
+  '/dicionario': typeof DicionarioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/tradutor': typeof TradutorRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/ferramentas': typeof FerramentasRoute
+  '/dicionario': typeof DicionarioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/tradutor': typeof TradutorRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/ferramentas': typeof FerramentasRoute
+  '/dicionario': typeof DicionarioRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
+  '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/tradutor': typeof TradutorRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/contato'
-    | '/ferramentas'
+    | '/dicionario'
     | '/privacidade'
     | '/sobre'
+    | '/sugestoes'
     | '/termos'
+    | '/tradutor'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contato' | '/ferramentas' | '/privacidade' | '/sobre' | '/termos'
+  to:
+    | '/'
+    | '/contato'
+    | '/dicionario'
+    | '/privacidade'
+    | '/sobre'
+    | '/sugestoes'
+    | '/termos'
+    | '/tradutor'
   id:
     | '__root__'
     | '/'
     | '/contato'
-    | '/ferramentas'
+    | '/dicionario'
     | '/privacidade'
     | '/sobre'
+    | '/sugestoes'
     | '/termos'
+    | '/tradutor'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
-  FerramentasRoute: typeof FerramentasRoute
+  DicionarioRoute: typeof DicionarioRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
+  SugestoesRoute: typeof SugestoesRoute
   TermosRoute: typeof TermosRoute
+  TradutorRoute: typeof TradutorRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/tradutor': {
+      id: '/tradutor'
+      path: '/tradutor'
+      fullPath: '/tradutor'
+      preLoaderRoute: typeof TradutorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/termos': {
       id: '/termos'
       path: '/termos'
       fullPath: '/termos'
       preLoaderRoute: typeof TermosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sugestoes': {
+      id: '/sugestoes'
+      path: '/sugestoes'
+      fullPath: '/sugestoes'
+      preLoaderRoute: typeof SugestoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sobre': {
@@ -125,11 +171,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ferramentas': {
-      id: '/ferramentas'
-      path: '/ferramentas'
-      fullPath: '/ferramentas'
-      preLoaderRoute: typeof FerramentasRouteImport
+    '/dicionario': {
+      id: '/dicionario'
+      path: '/dicionario'
+      fullPath: '/dicionario'
+      preLoaderRoute: typeof DicionarioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -152,10 +198,12 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
-  FerramentasRoute: FerramentasRoute,
+  DicionarioRoute: DicionarioRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
+  SugestoesRoute: SugestoesRoute,
   TermosRoute: TermosRoute,
+  TradutorRoute: TradutorRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
