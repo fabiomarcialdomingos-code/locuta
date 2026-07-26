@@ -11,8 +11,7 @@ export const MODE_INSTRUCTIONS: Record<TranslatorMode, string> = {
   role: "Reescreva como se estivesse combinando um rolê com amigos, no sotaque escolhido, animado, com um emoji de festa.",
   sarcastico:
     "Reescreva de forma sarcástica e debochada, no sotaque escolhido, com pitada de ironia.",
-  formal:
-    "Reescreva em tom formal e polido, mantendo apenas leves traços do sotaque escolhido.",
+  formal: "Reescreva em tom formal e polido, mantendo apenas leves traços do sotaque escolhido.",
   caotico:
     "Reescreva de forma exagerada, caótica e cheia de gírias no sotaque escolhido — modo caos total.",
 };
@@ -29,7 +28,8 @@ export const ACCENT_HINT: Record<SotaqueId, string> = {
   maranhao: "Maranhensês (Maranhão): use 'oxente', 'meu rei', 'arretado', 'visse'.",
   piaui: "Piauiês (Piauí): use 'oxente', 'meu rei', 'visse', 'arretado'.",
   ceara: "Cearensês (Ceará): use 'oxente', 'meu rei', 'arretado', 'massa'.",
-  "rio-grande-do-norte": "Potiguarês (Rio Grande do Norte): use 'meu rei', 'oxente', 'arretado', 'visse'.",
+  "rio-grande-do-norte":
+    "Potiguarês (Rio Grande do Norte): use 'meu rei', 'oxente', 'arretado', 'visse'.",
   paraiba: "Paraibês (Paraíba): use 'oxente', 'meu rei', 'arretado', 'visse'.",
   pernambuco: "Pernambuquês (Pernambuco): use 'oxente', 'meu rei', 'arretado', 'visse'.",
   alagoas: "Alagoanês (Alagoas): use 'oxente', 'meu rei', 'arretado', 'visse'.",
@@ -37,7 +37,8 @@ export const ACCENT_HINT: Record<SotaqueId, string> = {
   baianes: "Baianês (Bahia): use 'meu rei', 'painho', 'vixe', 'oxente', com jeito manso.",
   // Centro-Oeste
   "mato-grosso": "Mato-Grossês (Mato Grosso): use 'tchê', 'bah', 'suave', 'guri'.",
-  "mato-grosso-do-sul": "Sul-Mato-Grossês (Mato Grosso do Sul): use 'tchê', 'bah', 'suave', 'guri'.",
+  "mato-grosso-do-sul":
+    "Sul-Mato-Grossês (Mato Grosso do Sul): use 'tchê', 'bah', 'suave', 'guri'.",
   goias: "Goianês (Goiás): use 'uai', 'sô', 'trem', 'trem bão'.",
   brasilia: "Brasilianês (Distrito Federal): use 'mano', 'meu', 'da hora', 'suave'.",
   // Sudeste
@@ -56,11 +57,7 @@ export const ACCENT_HINT: Record<SotaqueId, string> = {
     "Nordestino (Pernambuco/Bahia/Ceará): use 'oxente', 'visse', 'meu rei', 'arretado', 'massa'.",
 };
 
-export async function bumpUsage(
-  admin: SupabaseClient<Database>,
-  anonId: string,
-  day: string,
-) {
+export async function bumpUsage(admin: SupabaseClient<Database>, anonId: string, day: string) {
   const { data: existing } = await admin
     .from("translation_usage")
     .select("id, count")

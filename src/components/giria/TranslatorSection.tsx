@@ -5,12 +5,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
 import { translatePhrase } from "@/lib/translator.functions";
-import {
-  SOTAQUES,
-  TRANSLATOR_MODES,
-  type SotaqueId,
-  type TranslatorMode,
-} from "@/lib/br-states";
+import { SOTAQUES, TRANSLATOR_MODES, type SotaqueId, type TranslatorMode } from "@/lib/br-states";
 import { getAnonId } from "@/lib/anon-id";
 
 const MAX_LEN = 200;
@@ -260,9 +255,7 @@ export function TranslatorSection() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="text-base font-bold text-ink-900 flex-1 min-w-[200px]">
-            {mutation.isPending
-              ? "Traduzindo..."
-              : translated || "Sua tradução vai aparecer aqui."}
+            {mutation.isPending ? "Traduzindo..." : translated || "Sua tradução vai aparecer aqui."}
           </div>
           <div className="flex flex-wrap gap-2">
             <button
