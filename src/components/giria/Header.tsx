@@ -2,8 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Home, Languages, BookOpen, Lightbulb } from "lucide-react";
 
 type Tab = {
-  to: "/" | "/ferramentas";
-  hash?: string;
+  to: "/" | "/tradutor" | "/dicionario" | "/sugestoes";
   label: string;
   emoji: string;
   Icon: typeof Home;
@@ -12,9 +11,9 @@ type Tab = {
 
 const tabs: Tab[] = [
   { to: "/", label: "Home", emoji: "🏠", Icon: Home, exact: true },
-  { to: "/ferramentas", hash: "tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
-  { to: "/ferramentas", hash: "dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
-  { to: "/ferramentas", hash: "sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
+  { to: "/tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
+  { to: "/dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
+  { to: "/sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
 ];
 
 export function Header() {
@@ -42,10 +41,9 @@ export function Header() {
         <nav className="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
           {tabs.map((t) => (
             <Link
-              key={`${t.to}#${t.hash ?? ""}`}
+              key={t.to}
               to={t.to}
-              hash={t.hash}
-              activeOptions={{ exact: t.exact ?? false, includeHash: !!t.hash }}
+              activeOptions={{ exact: t.exact ?? false }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-ink-900"
             >
               <span className="text-base leading-none" aria-hidden="true">
@@ -65,10 +63,9 @@ export function Header() {
       <nav className="lg:hidden mt-3 grid grid-cols-4 gap-1" aria-label="Navegação mobile">
         {tabs.map((t) => (
           <Link
-            key={`m-${t.to}#${t.hash ?? ""}`}
+            key={`m-${t.to}`}
             to={t.to}
-            hash={t.hash}
-            activeOptions={{ exact: t.exact ?? false, includeHash: !!t.hash }}
+            activeOptions={{ exact: t.exact ?? false }}
             className="flex flex-col items-center gap-0.5 px-1 py-2 rounded-lg text-[11px] font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-ink-900"
           >
             <span className="text-sm" aria-hidden="true">
