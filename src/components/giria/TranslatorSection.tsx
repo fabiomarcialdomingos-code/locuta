@@ -46,15 +46,16 @@ function shareTo(target: "whatsapp" | "instagram" | "native", text: string) {
   }
 }
 
-export function TranslatorSection() {
+export function TranslatorSection({ initialPhrase }: { initialPhrase?: string }) {
   const [accentId, setAccentId] = useState<SotaqueId>("carioca");
   const [showAllAccents, setShowAllAccents] = useState(false);
   const [mode, setMode] = useState<TranslatorMode>("default");
-  const [phrase, setPhrase] = useState("E aí amigo, tudo bem?");
+  const [phrase, setPhrase] = useState(initialPhrase?.slice(0, MAX_LEN) || "E aí amigo, tudo bem?");
   const [original, setOriginal] = useState("");
   const [translated, setTranslated] = useState("");
   const [source, setSource] = useState<"seed" | "ai" | "cache" | null>(null);
   const [anonId, setAnonId] = useState("");
+  const [lastPhrase, setLastPhrase] = useState<string | null>(null);
 
   useEffect(() => setAnonId(getAnonId()), []);
 
@@ -66,9 +67,22 @@ export function TranslatorSection() {
       setOriginal(vars.phrase);
       setTranslated(res.translated);
       setSource(res.source);
+      setLastPhrase(vars.phrase);
     },
     onError: (e: Error) => toast.error(e.message),
   });
+
+  const mutate = mutation.mutate;
+  const isPending = mutation.isPending;
+
+  // Re-traduz automaticamente ao trocar sotaque/modo (sem precisar clicar de novo).
+  useEffect(() => {
+    if (!lastPhrase || !anonId || isPending) return;
+    if (phrase.trim() !== lastPhrase) return;
+    mutate({ phrase: lastPhrase, accentId, mode });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [accentId, mode]);
+
 
   const activeLabel = SOTAQUES.find((s) => s.id === accentId)?.label ?? "";
   const remaining = MAX_LEN - phrase.length;
