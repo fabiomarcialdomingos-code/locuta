@@ -194,7 +194,10 @@ export function SuggestionsSection() {
                 <select
                   id="sug-uf"
                   value={stateUf}
-                  onChange={(e) => setStateUf(e.target.value)}
+                  onChange={(e) => {
+                    setStateUf(e.target.value);
+                    setCity("");
+                  }}
                   className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
                 >
                   <option value="">Selecione o estado</option>
