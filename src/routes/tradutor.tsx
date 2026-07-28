@@ -5,6 +5,9 @@ import { TranslatorSection } from "@/components/giria/TranslatorSection";
 import { ShareBanner } from "@/components/giria/ShareBanner";
 
 export const Route = createFileRoute("/tradutor")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    frase: typeof search.frase === "string" ? search.frase.slice(0, 200) : undefined,
+  }),
   head: () => ({
     meta: [
       { title: "Tradutor de Sotaques do Brasil | GíriaFácil" },
