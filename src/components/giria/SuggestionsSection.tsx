@@ -255,7 +255,6 @@ export function SuggestionsSection() {
               </div>
             </div>
 
-
             <button
               type="submit"
               disabled={mutation.isPending}

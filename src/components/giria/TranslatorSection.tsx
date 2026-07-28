@@ -83,7 +83,6 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accentId, mode]);
 
-
   const activeLabel = SOTAQUES.find((s) => s.id === accentId)?.label ?? "";
   const remaining = MAX_LEN - phrase.length;
 
