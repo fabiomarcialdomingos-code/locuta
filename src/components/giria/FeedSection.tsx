@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Send, Loader2 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
