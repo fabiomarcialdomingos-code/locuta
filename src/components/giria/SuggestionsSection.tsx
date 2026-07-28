@@ -33,6 +33,20 @@ export function SuggestionsSection() {
 
   useEffect(() => setAnonId(getAnonId()), []);
 
+  const citiesQuery = useQuery({
+    queryKey: ["ibge-cities", stateUf],
+    enabled: !!stateUf,
+    staleTime: 1000 * 60 * 60,
+    queryFn: async (): Promise<string[]> => {
+      const res = await fetch(
+        `https://servicosdados.ibge.gov.br/api/v1/localidades/estados/${stateUf}/municipios`,
+      );
+      if (!res.ok) throw new Error("Não foi possível carregar as cidades");
+      const json = (await res.json()) as Array<{ nome: string }>;
+      return json.map((m) => m.nome);
+    },
+  });
+
   const listQuery = useQuery({
     queryKey: ["suggestions"],
     queryFn: async () => {
@@ -180,7 +194,10 @@ export function SuggestionsSection() {
                 <select
                   id="sug-uf"
                   value={stateUf}
-                  onChange={(e) => setStateUf(e.target.value)}
+                  onChange={(e) => {
+                    setStateUf(e.target.value);
+                    setCity("");
+                  }}
                   className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
                 >
                   <option value="">Selecione o estado</option>
@@ -198,15 +215,26 @@ export function SuggestionsSection() {
                 >
                   Cidade (opcional)
                 </label>
-                <input
+                <select
                   id="sug-city"
-                  type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  maxLength={80}
-                  placeholder="Ex.: Recife, Belo Horizonte..."
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
-                />
+                  disabled={!stateUf || citiesQuery.isLoading}
+                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange disabled:opacity-60"
+                >
+                  <option value="">
+                    {!stateUf
+                      ? "Selecione o estado primeiro"
+                      : citiesQuery.isLoading
+                        ? "Carregando cidades..."
+                        : "Selecione a cidade"}
+                  </option>
+                  {(citiesQuery.data ?? []).map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
               </div>
               <div className="md:col-span-2">
                 <label
@@ -226,7 +254,6 @@ export function SuggestionsSection() {
                 />
               </div>
             </div>
-
 
             <button
               type="submit"
