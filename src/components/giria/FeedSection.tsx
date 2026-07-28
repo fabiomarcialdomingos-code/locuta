@@ -165,15 +165,13 @@ export function FeedSection() {
                 <p className="text-[13px] leading-relaxed text-ink-700 min-h-[70px] transition-colors duration-300 group-hover:text-ink-900">
                   {j.text}
                 </p>
-                <button
-                  type="button"
-                  onClick={() =>
-                    toast.info("Abra a aba Tradutor para ver essa piada em outros sotaques 😉")
-                  }
-                  className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-[13px] font-bold text-ink-900 hover:brightness-95 transition"
+                <Link
+                  to="/tradutor"
+                  search={{ frase: j.text }}
+                  className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-center text-[13px] font-bold text-ink-900 hover:brightness-95 transition"
                 >
                   Traduzir piada
-                </button>
+                </Link>
               </div>
             ))}
           </div>
