@@ -74,7 +74,8 @@ export function SuggestionsSection() {
       if (error) throw error;
     },
     onSuccess: () => {
-      toast.success("Sugestão enviada! Obrigado 💜");
+      toast.success("Sugestão enviada! Ela aparece na lista após a moderação 💜");
+
       setWord("");
       setRegion("");
       setStateUf("");

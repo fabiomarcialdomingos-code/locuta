@@ -53,31 +53,20 @@ export function DictionarySection() {
   const { data: likedIds = [] } = useQuery({
     queryKey: ["dictionary_likes", anonId],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("dictionary_likes")
-        .select("word_id")
-        .eq("anon_id", anonId);
+      const { data, error } = await supabase.rpc("my_dictionary_likes", { _anon_id: anonId });
       if (error) throw error;
-      return data.map((r) => r.word_id);
+      return (data ?? []).map((r: { word_id: string }) => r.word_id);
     },
   });
   const liked = useMemo(() => new Set(likedIds), [likedIds]);
 
   const toggleLike = useMutation({
     mutationFn: async (wordId: string) => {
-      if (liked.has(wordId)) {
-        const { error } = await supabase
-          .from("dictionary_likes")
-          .delete()
-          .eq("word_id", wordId)
-          .eq("anon_id", anonId);
-        if (error) throw error;
-      } else {
-        const { error } = await supabase
-          .from("dictionary_likes")
-          .insert({ word_id: wordId, anon_id: anonId });
-        if (error) throw error;
-      }
+      const { error } = await supabase.rpc("toggle_dictionary_like", {
+        _word_id: wordId,
+        _anon_id: anonId,
+      });
+      if (error) throw error;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["dictionary_words"] });
@@ -199,9 +188,7 @@ export function DictionarySection() {
           className="mt-4 mx-auto flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
         >
           {showAll ? "Ver menos" : `Ver mais gírias (${filtered.length - 8})`}{" "}
-          <ChevronDown
-            className={"h-3.5 w-3.5 transition " + (showAll ? "rotate-180" : "")}
-          />
+          <ChevronDown className={"h-3.5 w-3.5 transition " + (showAll ? "rotate-180" : "")} />
         </button>
       )}
     </section>

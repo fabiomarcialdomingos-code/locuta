@@ -10,9 +10,7 @@ import {
 } from "./br-states";
 
 const SotaqueEnum = z.enum(SOTAQUES.map((s) => s.id) as [SotaqueId, ...SotaqueId[]]);
-const ModeEnum = z.enum(
-  TRANSLATOR_MODES.map((m) => m.id) as [TranslatorMode, ...TranslatorMode[]],
-);
+const ModeEnum = z.enum(TRANSLATOR_MODES.map((m) => m.id) as [TranslatorMode, ...TranslatorMode[]]);
 
 const Input = z.object({
   phrase: z.string().trim().min(1).max(200),
@@ -92,10 +90,8 @@ export const translatePhrase = createServerFn({ method: "POST" })
         .slice(0, 300);
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Erro desconhecido";
-      if (msg.includes("429"))
-        throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
-      if (msg.includes("402"))
-        throw new Error("Créditos de IA esgotados. Avise o admin do site.");
+      if (msg.includes("429")) throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
+      if (msg.includes("402")) throw new Error("Créditos de IA esgotados. Avise o admin do site.");
       throw new Error("Não consegui traduzir agora. Tenta de novo!");
     }
 

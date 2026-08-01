@@ -14,7 +14,9 @@ export const Route = createFileRoute("/termos")({
       { property: "og:title", content: "Termos de Uso — GíriaFácil" },
       { property: "og:description", content: "Termos e condições de uso do GíriaFácil." },
       { name: "robots", content: "index,follow" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/termos" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/termos" }],
   }),
   component: TermosPage,
 });
@@ -42,8 +44,8 @@ function TermosPage() {
           </p>
           <h3>Limitações</h3>
           <p>
-            O tradutor usa inteligência artificial e pode conter erros ou interpretações
-            culturais imprecisas. Use o serviço com bom humor e senso crítico.
+            O tradutor usa inteligência artificial e pode conter erros ou interpretações culturais
+            imprecisas. Use o serviço com bom humor e senso crítico.
           </p>
           <h3>Alterações</h3>
           <p>Podemos atualizar estes termos a qualquer momento. A versão vigente é sempre esta.</p>

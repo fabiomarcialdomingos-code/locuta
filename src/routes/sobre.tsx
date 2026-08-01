@@ -19,7 +19,9 @@ export const Route = createFileRoute("/sobre")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/sobre" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/sobre" }],
   }),
   component: SobrePage,
 });
@@ -37,8 +39,8 @@ function SobrePage() {
           </p>
           <p>
             Nosso tradutor entende Carioquês, Baianês, Mineirês, Gauchês, Paulistês e Nordestês. O
-            dicionário reúne palavras que fazem parte do dia a dia de cada estado. E as sugestões
-            da comunidade fazem o acervo crescer todo dia.
+            dicionário reúne palavras que fazem parte do dia a dia de cada estado. E as sugestões da
+            comunidade fazem o acervo crescer todo dia.
           </p>
           <p>
             É de graça, é anônimo e é feito com muito carinho pra quem gosta do jeitinho brasileiro
