@@ -148,7 +148,7 @@ export function FeedSection() {
   });
 
   const rankingSorted = useMemo(() => {
-    const arr = TODAY_POLL.options
+    const arr = pollOptions
       .map((label) => ({ label, count: counts.get(label) ?? 0 }))
       .sort((a, b) => b.count - a.count);
     return arr.map((r, i) => ({
@@ -157,7 +157,7 @@ export function FeedSection() {
       pct: total ? Math.round((r.count / total) * 100) : 0,
       bg: RANK_STYLES[i] ?? "bg-ink-400",
     }));
-  }, [counts, total]);
+  }, [counts, total, pollOptions]);
 
   return (
     <section className="card-surface soft-shadow rounded-[20px] p-5 md:p-6 space-y-5">
@@ -174,10 +174,10 @@ export function FeedSection() {
             </h2>
             <button
               type="button"
-              onClick={() => toast.info("Em breve: catálogo completo de piadas")}
+              onClick={() => setShowAllJokes((v) => !v)}
               className="row-span-2 sm:row-span-1 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-surface-alt shrink-0"
             >
-              Ver todas
+              {showAllJokes ? "Ver menos" : "Ver todas"}
             </button>
             <span className="text-xs md:text-sm text-ink-500 col-start-2 sm:col-start-2">
               {new Date().toLocaleDateString("pt-BR", {
@@ -190,7 +190,7 @@ export function FeedSection() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {jokes.map((j) => (
               <div
-                key={j.n}
+                key={j.id}
                 className="card-surface p-4 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-purple/40 group"
               >
                 <div className="flex items-start justify-between">
@@ -227,9 +227,9 @@ export function FeedSection() {
             </span>
             <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação do dia</h3>
           </div>
-          <p className="text-[13px] text-ink-500 mb-4">{TODAY_POLL.question}</p>
+          <p className="text-[13px] text-ink-500 mb-4">{pollQuestion}</p>
           <div className="space-y-3">
-            {TODAY_POLL.options.map((label) => {
+            {pollOptions.map((label) => {
               const count = counts.get(label) ?? 0;
               const pct = total ? Math.round((count / total) * 100) : 0;
               const isMine = myVote === label;
