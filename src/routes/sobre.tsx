@@ -19,7 +19,9 @@ export const Route = createFileRoute("/sobre")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/sobre" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/sobre" }],
   }),
   component: SobrePage,
 });
