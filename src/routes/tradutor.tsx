@@ -23,7 +23,11 @@ export const Route = createFileRoute("/tradutor")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/tradutor" },
+      { property: "og:image", content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg" },
+      { name: "twitter:image", content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/tradutor" }],
   }),
   component: TradutorPage,
 });
