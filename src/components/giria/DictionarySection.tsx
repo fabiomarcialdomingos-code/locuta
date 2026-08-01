@@ -75,7 +75,6 @@ export function DictionarySection() {
     onError: () => toast.error("Não foi possível registrar sua curtida"),
   });
 
-
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return words;

@@ -9,7 +9,6 @@ import { getAnonId, TODAY_POLL, TODAY_INTERACTION_PROMPT } from "@/lib/anon-id";
 
 const FALLBACK_POLL_OPTIONS = ["Mano", "Mermão", "Meu rei", "Tchê"];
 
-
 const RANK_STYLES = ["bg-yellow", "bg-ink-400", "bg-orange"];
 
 function todayISO() {
