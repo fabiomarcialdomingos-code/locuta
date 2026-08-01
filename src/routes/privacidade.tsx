@@ -14,7 +14,9 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:title", content: "Política de Privacidade — GíriaFácil" },
       { property: "og:description", content: "Como o GíriaFácil trata os dados de quem visita." },
       { name: "robots", content: "index,follow" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/privacidade" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/privacidade" }],
   }),
   component: PrivacidadePage,
 });

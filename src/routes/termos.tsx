@@ -14,7 +14,9 @@ export const Route = createFileRoute("/termos")({
       { property: "og:title", content: "Termos de Uso — GíriaFácil" },
       { property: "og:description", content: "Termos e condições de uso do GíriaFácil." },
       { name: "robots", content: "index,follow" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/termos" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/termos" }],
   }),
   component: TermosPage,
 });

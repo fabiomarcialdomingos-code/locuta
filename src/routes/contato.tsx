@@ -11,7 +11,9 @@ export const Route = createFileRoute("/contato")({
       { property: "og:title", content: "Contato — GíriaFácil" },
       { property: "og:description", content: "Fale com o time do GíriaFácil." },
       { name: "robots", content: "index,follow" },
+      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/contato" },
     ],
+    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/contato" }],
   }),
   component: ContatoPage,
 });
