@@ -199,9 +199,7 @@ export function DictionarySection() {
           className="mt-4 mx-auto flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
         >
           {showAll ? "Ver menos" : `Ver mais gírias (${filtered.length - 8})`}{" "}
-          <ChevronDown
-            className={"h-3.5 w-3.5 transition " + (showAll ? "rotate-180" : "")}
-          />
+          <ChevronDown className={"h-3.5 w-3.5 transition " + (showAll ? "rotate-180" : "")} />
         </button>
       )}
     </section>

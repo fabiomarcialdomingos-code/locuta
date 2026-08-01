@@ -32,8 +32,8 @@ function ContatoPage() {
               <a href="mailto:contato@giriafacil.app">contato@giriafacil.app</a>
             </li>
             <li>
-              <strong>Sugestões de conteúdo:</strong> use o formulário da aba{" "}
-              <em>Sugestões</em> na página de Ferramentas.
+              <strong>Sugestões de conteúdo:</strong> use o formulário da aba <em>Sugestões</em> na
+              página de Ferramentas.
             </li>
           </ul>
           <p>Respondemos em até 3 dias úteis. 💛</p>
