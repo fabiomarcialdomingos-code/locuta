@@ -20,10 +20,56 @@ export function FeedSection() {
   const qc = useQueryClient();
   const [anonId, setAnonId] = useState<string>("");
   const [response, setResponse] = useState("");
+  const [showAllJokes, setShowAllJokes] = useState(false);
 
   useEffect(() => {
     setAnonId(getAnonId());
   }, []);
+
+  // Piadas do dia (banco)
+  const jokesQuery = useQuery({
+    queryKey: ["jokes"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("jokes")
+        .select("id, text")
+        .eq("is_active", true)
+        .order("created_at", { ascending: true });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const allJokes = jokesQuery.data ?? [];
+  const jokes = useMemo(() => {
+    if (showAllJokes) return allJokes.map((j, i) => ({ ...j, n: i + 1 }));
+    if (allJokes.length === 0) return [];
+    const dayIndex = Math.floor(Date.parse(todayISO()) / 86_400_000);
+    return [0, 1, 2].map((k) => {
+      const j = allJokes[(dayIndex * 3 + k) % allJokes.length]!;
+      return { ...j, n: k + 1 };
+    });
+  }, [allJokes, showAllJokes]);
+
+  // Enquete do dia (banco)
+  const pollQuery = useQuery({
+    queryKey: ["daily_poll", todayISO()],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("daily_polls")
+        .select("question, options")
+        .eq("day", todayISO())
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  const pollQuestion = pollQuery.data?.question ?? TODAY_POLL.question;
+  const pollOptions = useMemo(
+    () => pollQuery.data?.options ?? FALLBACK_POLL_OPTIONS,
+    [pollQuery.data],
+  );
 
   // Poll data
   const votesQuery = useQuery({
@@ -41,7 +87,8 @@ export function FeedSection() {
   const { counts, total, myVote } = useMemo(() => {
     const rows = votesQuery.data ?? [];
     const counts = new Map<string, number>();
-    TODAY_POLL.options.forEach((o) => counts.set(o, 0));
+    pollOptions.forEach((o) => counts.set(o, 0));
+
     let mine: string | null = null;
     for (const r of rows) {
       counts.set(r.option, (counts.get(r.option) ?? 0) + 1);
