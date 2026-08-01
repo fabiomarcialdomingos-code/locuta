@@ -7,14 +7,8 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { getAnonId, TODAY_POLL, TODAY_INTERACTION_PROMPT } from "@/lib/anon-id";
 
-const jokes = [
-  {
-    n: 1,
-    text: "Fui começar dieta hoje... mas achei melhor começar amanhã pra não ir com pressa.",
-  },
-  { n: 2, text: "O cara era tão preguiçoso que bocejava antes de dormir." },
-  { n: 3, text: "Abri a geladeira só pra ver se a luz tava funcionando... missão cumprida." },
-];
+const FALLBACK_POLL_OPTIONS = ["Mano", "Mermão", "Meu rei", "Tchê"];
+
 
 const RANK_STYLES = ["bg-yellow", "bg-ink-400", "bg-orange"];
 
