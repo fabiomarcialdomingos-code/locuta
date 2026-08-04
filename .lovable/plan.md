@@ -1,58 +1,31 @@
-# Plano — Acesso e gestão do banco de dados
+# Plano — Corrigir carregamento de cidades na página Sugestões
 
-## Situação atual
+## Diagnóstico (confirmado)
 
-O projeto usa o **Lovable Cloud** como backend (Supabase gerenciado). As tabelas já existem e estão populadas:
+O campo "Cidade" já está programado para carregar as cidades do estado escolhido, buscando a lista direto no serviço público do IBGE pelo navegador. Testei essa chamada dentro do preview e ela **falha** (`Failed to fetch`) — o navegador bloqueia a requisição para o domínio externo do IBGE.
 
-- `dictionary_words` — gírias, significados, exemplos, UF/região e likes
-- `jokes` — piadas para rotação diária
-- `daily_polls` — enquetes agendadas por dia
-- `suggestions` — sugestões enviadas pela comunidade
-- `translations` / `translation_usage` — cache do tradutor e controle de uso
+Resultado prático: ao escolher o estado, a busca falha silenciosamente, a lista fica vazia e o campo continua mostrando apenas "Selecione a cidade", sem nenhuma opção e sem mensagem de erro.
 
-Você **não tem acesso direto ao dashboard do Supabase** (isso é proposital no Lovable Cloud). Portanto, a forma mais prática de você mesmo atualizar esse conteúdo é através de um **painel de administração dentro do próprio site**.
+## Correção proposta
 
-## Opções de acesso
+Parar de chamar o IBGE direto do navegador e passar a servir a lista pelo próprio site.
 
-| Opção | Prós | Contras |
-|-------|------|---------|
-| **A. Painel admin no site** (recomendado) | Você edita tudo pelo navegador, em qualquer lugar, sem código | Precisa de uma senha de admin (env var) |
-| **B. Eu atualizo via migration/insert** | Rápido para mim fazer | Você depende de mim para cada alteração |
-| **C. Importar CSV via script** | Bom para grandes volumes de uma vez | Requer preparar o arquivo e rodar no sandbox |
+1. **Buscar as cidades pelo servidor do site**, não pelo navegador. Crio uma função de servidor que consulta o IBGE e devolve apenas os nomes das cidades do estado pedido. Como a chamada sai do servidor (mesma origem para o navegador), o bloqueio deixa de existir.
+2. **Cache** do resultado por estado (em memória no servidor + cache do React Query no cliente), para não repetir a consulta a cada troca de estado.
+3. **Plano B embutido**: se o IBGE estiver fora do ar ou demorar, o campo Cidade vira automaticamente um campo de texto livre, com aviso discreto ("não foi possível carregar a lista, digite a cidade"). Assim o formulário nunca trava.
+4. **Estados visuais corretos** no campo Cidade:
+   - sem estado escolhido → desabilitado, "Selecione o estado primeiro"
+   - carregando → "Carregando cidades..." com indicador
+   - carregado → lista completa ordenada alfabeticamente
+   - erro → campo de texto livre + aviso
+5. **Limpeza** da cidade sempre que o estado mudar (já existe, mantenho).
 
-## Proposta — Painel de administração (`/admin`)
+## Detalhes técnicos
 
-Criar uma rota protegida por senha de ambiente (`ADMIN_PASSWORD`) com as seguintes telas:
+- Nova função `getCitiesByUf` em `src/lib/locations.functions.ts` (`createServerFn`, valida a UF contra a lista das 27 UFs com Zod, chama a API do IBGE e retorna `string[]` ordenado).
+- `SuggestionsSection.tsx`: o `useQuery` de `ibge-cities` passa a chamar essa função em vez do `fetch` direto; adiciono tratamento de erro com fallback para input de texto.
+- Sem mudança de banco de dados — os campos `city` e `state_uf` da tabela de sugestões já existem e continuam sendo gravados igual.
 
-1. **Dashboard** — contadores: gírias, piadas, enquetes, sugestões pendentes.
-2. **Gerenciar gírias** — listar, buscar, adicionar, editar e remover verbetes.
-   - Campos: palavra, região, estado (UF), cidade, significado, exemplo, ativo/inativo.
-3. **Gerenciar piadas** — listar, adicionar, editar, remover e marcar como ativa/inativa.
-4. **Gerenciar enquetes** — listar por data, adicionar/editar pergunta e opções.
-5. **Moderação de sugestões** — visualizar sugestões pendentes, aprovar ou rejeitar com um clique.
-6. **Importação em lote** — textarea/colagem de múltiplas gírias/piadas no formato JSON ou CSV simples para inserção massiva.
+## Validação
 
-## Segurança
-
-- A rota `/admin` não aparecerá no header.
-- Acesso por senha guardada com segurança no backend (`ADMIN_PASSWORD`). Assim que você aprovar o plano, abro um formulário seguro para você digitar a senha que quiser — ela nunca fica no código nem aparece no navegador.
-- A comparação da senha é feita no servidor (timing-safe) e o desbloqueio fica numa sessão criptografada em cookie, então você não precisa digitar a cada página.
-- Todas as operações no banco serão feitas por `createServerFn` usando `supabaseAdmin` (service role).
-
-## Entregáveis
-
-- Rota `/admin` com login por senha.
-- CRUD completo para `dictionary_words`, `jokes`, `daily_polls`.
-- Tela de moderação de `suggestions` (aprovar, rejeitar e editar antes de aprovar).
-- Importador em lote (colar CSV/JSON) para `dictionary_words` e `jokes`.
-- Sem link visível no site — acesso apenas digitando `/admin` na URL.
-
-## Decisões restantes (posso assumir os padrões abaixo)
-
-1. **Senha**: você digita a sua no formulário seguro logo após aprovar.
-2. **Rota**: `/admin`.
-3. **Importador em lote**: incluído já nesta versão.
-4. **Moderação**: com edição antes de aprovar.
-
-
-Responda com "pode ir" (ou ajustes) que eu implemento o painel.
+Depois de implementar, abro a página `/sugestoes` no navegador de teste, seleciono alguns estados (SP, BA, AC) e confirmo que a lista de cidades aparece preenchida e que o envio da sugestão grava cidade e UF corretamente.
