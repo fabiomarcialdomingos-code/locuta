@@ -35,23 +35,24 @@ Criar uma rota protegida por senha de ambiente (`ADMIN_PASSWORD`) com as seguint
 ## Segurança
 
 - A rota `/admin` não aparecerá no header.
-- Acesso via senha definida em variável de ambiente (`ADMIN_PASSWORD`) — você me informa a senha ou eu gero uma e guardo no secrets.
+- Acesso por senha guardada com segurança no backend (`ADMIN_PASSWORD`). Assim que você aprovar o plano, abro um formulário seguro para você digitar a senha que quiser — ela nunca fica no código nem aparece no navegador.
+- A comparação da senha é feita no servidor (timing-safe) e o desbloqueio fica numa sessão criptografada em cookie, então você não precisa digitar a cada página.
 - Todas as operações no banco serão feitas por `createServerFn` usando `supabaseAdmin` (service role).
-- Nenhum dado sensível de admin será exposto no client.
 
 ## Entregáveis
 
 - Rota `/admin` com login por senha.
 - CRUD completo para `dictionary_words`, `jokes`, `daily_polls`.
-- Tela de moderação de `suggestions`.
-- Importador em lote (CSV/JSON) para `dictionary_words` e `jokes`.
-- Link discreto no footer tipo "Admin" (opcional — pode ficar oculto também).
+- Tela de moderação de `suggestions` (aprovar, rejeitar e editar antes de aprovar).
+- Importador em lote (colar CSV/JSON) para `dictionary_words` e `jokes`.
+- Sem link visível no site — acesso apenas digitando `/admin` na URL.
 
-## Decisões que preciso confirmar
+## Decisões restantes (posso assumir os padrões abaixo)
 
-1. **Senha de admin**: você quer definir uma senha agora ou prefere que eu gere uma automática e guarde nos secrets?
-2. **Rota de acesso**: `/admin` está bom ou prefere outro caminho (ex: `/gestao`, `/painel`)?
-3. **Importador em lote**: precisa já nesta primeira versão ou pode ficar para depois?
-4. **Moderação de sugestões**: quer poder editar a sugestão antes de aprovar (ex: corrigir ortografia) ou só aprovar/rejeitar?
+1. **Senha**: você digita a sua no formulário seguro logo após aprovar.
+2. **Rota**: `/admin`.
+3. **Importador em lote**: incluído já nesta versão.
+4. **Moderação**: com edição antes de aprovar.
+
 
 Responda com "pode ir" (ou ajustes) que eu implemento o painel.
