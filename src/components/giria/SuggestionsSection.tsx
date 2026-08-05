@@ -37,15 +37,12 @@ export function SuggestionsSection() {
     queryKey: ["ibge-cities", stateUf],
     enabled: !!stateUf,
     staleTime: 1000 * 60 * 60,
-    queryFn: async (): Promise<string[]> => {
-      const res = await fetch(
-        `https://servicosdados.ibge.gov.br/api/v1/localidades/estados/${stateUf}/municipios`,
-      );
-      if (!res.ok) throw new Error("Não foi possível carregar as cidades");
-      const json = (await res.json()) as Array<{ nome: string }>;
-      return json.map((m) => m.nome);
-    },
+    retry: 1,
+    queryFn: () => getCitiesByUf({ data: { uf: stateUf } }),
   });
+
+  const citiesFailed = !!stateUf && citiesQuery.isError;
+
 
   const listQuery = useQuery({
     queryKey: ["suggestions"],
