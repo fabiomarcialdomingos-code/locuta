@@ -44,7 +44,6 @@ export function SuggestionsSection() {
 
   const citiesFailed = !!stateUf && citiesQuery.isError;
 
-
   const listQuery = useQuery({
     queryKey: ["suggestions"],
     queryFn: async () => {
@@ -249,7 +248,6 @@ export function SuggestionsSection() {
                     ))}
                   </select>
                 )}
-
               </div>
               <div className="md:col-span-2">
                 <label
