@@ -6,7 +6,8 @@ export async function getCitiesByUf(uf: string): Promise<string[]> {
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const { carregarMunicipios } = await import("municipios-brasil");
+  const { carregarMunicipios, ehUf } = await import("municipios-brasil");
+  if (!ehUf(key)) return [];
   const api = await carregarMunicipios();
   const cities = api
     .porEstado(key)
