@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getAnonId } from "@/lib/anon-id";
 import { BR_STATES } from "@/lib/br-states";
+import { getCitiesByUf } from "@/lib/locations";
 
 const tabs = [
   { id: "giria", label: "Sugerir Gíria", icon: Lightbulb },
@@ -37,15 +38,11 @@ export function SuggestionsSection() {
     queryKey: ["ibge-cities", stateUf],
     enabled: !!stateUf,
     staleTime: 1000 * 60 * 60,
-    queryFn: async (): Promise<string[]> => {
-      const res = await fetch(
-        `https://servicosdados.ibge.gov.br/api/v1/localidades/estados/${stateUf}/municipios`,
-      );
-      if (!res.ok) throw new Error("Não foi possível carregar as cidades");
-      const json = (await res.json()) as Array<{ nome: string }>;
-      return json.map((m) => m.nome);
-    },
+    retry: 1,
+    queryFn: () => getCitiesByUf(stateUf),
   });
+
+  const citiesFailed = !!stateUf && citiesQuery.isError;
 
   const listQuery = useQuery({
     queryKey: ["suggestions"],
@@ -216,26 +213,41 @@ export function SuggestionsSection() {
                 >
                   Cidade (opcional)
                 </label>
-                <select
-                  id="sug-city"
-                  value={city}
-                  onChange={(e) => setCity(e.target.value)}
-                  disabled={!stateUf || citiesQuery.isLoading}
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange disabled:opacity-60"
-                >
-                  <option value="">
-                    {!stateUf
-                      ? "Selecione o estado primeiro"
-                      : citiesQuery.isLoading
-                        ? "Carregando cidades..."
-                        : "Selecione a cidade"}
-                  </option>
-                  {(citiesQuery.data ?? []).map((c) => (
-                    <option key={c} value={c}>
-                      {c}
+                {citiesFailed ? (
+                  <>
+                    <input
+                      id="sug-city"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="Digite a cidade"
+                      className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
+                    />
+                    <p className="mt-1 text-[11px] text-ink-500">
+                      Não foi possível carregar a lista de cidades — digite o nome.
+                    </p>
+                  </>
+                ) : (
+                  <select
+                    id="sug-city"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    disabled={!stateUf || citiesQuery.isLoading}
+                    className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange disabled:opacity-60"
+                  >
+                    <option value="">
+                      {!stateUf
+                        ? "Selecione o estado primeiro"
+                        : citiesQuery.isLoading
+                          ? "Carregando cidades..."
+                          : "Selecione a cidade"}
                     </option>
-                  ))}
-                </select>
+                    {(citiesQuery.data ?? []).map((c: string) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
               <div className="md:col-span-2">
                 <label
