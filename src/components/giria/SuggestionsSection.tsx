@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getAnonId } from "@/lib/anon-id";
 import { BR_STATES } from "@/lib/br-states";
+import { getCitiesByUf } from "@/lib/locations.functions";
 
 const tabs = [
   { id: "giria", label: "Sugerir Gíria", icon: Lightbulb },
