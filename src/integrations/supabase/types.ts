@@ -339,6 +339,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_streak: {
+        Args: { _anon_id: string }
+        Returns: {
+          last_played: string
+          streak: number
+        }[]
+      }
       my_dictionary_likes: {
         Args: { _anon_id: string }
         Returns: {
@@ -348,6 +355,10 @@ export type Database = {
       toggle_dictionary_like: {
         Args: { _anon_id: string; _word_id: string }
         Returns: boolean
+      }
+      upsert_streak: {
+        Args: { _anon_id: string; _last_played: string; _streak: number }
+        Returns: undefined
       }
     }
     Enums: {
