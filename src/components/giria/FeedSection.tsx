@@ -277,7 +277,7 @@ export function FeedSection() {
             })}
           </div>
           <div className="mt-4 pt-3 border-t border-border text-[11px] text-ink-400 text-right">
-            {myVote ? "Você já votou hoje. " : "Clique numa opção para votar. "}
+            {myVote ? "Você já votou esta semana. " : "Clique numa opção para votar. "}
             Total de votos: {total.toLocaleString("pt-BR")}
           </div>
         </div>
