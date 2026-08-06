@@ -15,9 +15,11 @@ import { Route as SugestoesRouteImport } from './routes/sugestoes'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as DicionarioRouteImport } from './routes/dicionario'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MapaUfRouteImport } from './routes/mapa.$uf'
 
 const TradutorRoute = TradutorRouteImport.update({
   id: '/tradutor',
@@ -49,6 +51,11 @@ const PrivacidadeRoute = PrivacidadeRouteImport.update({
   path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DicionarioRoute = DicionarioRouteImport.update({
   id: '/dicionario',
   path: '/dicionario',
@@ -64,40 +71,51 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapaUfRoute = MapaUfRouteImport.update({
+  id: '/$uf',
+  path: '/$uf',
+  getParentRoute: () => MapaRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/dicionario': typeof DicionarioRoute
+  '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
+  '/mapa/$uf': typeof MapaUfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/dicionario': typeof DicionarioRoute
+  '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
+  '/mapa/$uf': typeof MapaUfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/dicionario': typeof DicionarioRoute
+  '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
+  '/mapa/$uf': typeof MapaUfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,40 +123,47 @@ export interface FileRouteTypes {
     | '/'
     | '/contato'
     | '/dicionario'
+    | '/mapa'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
     | '/tradutor'
+    | '/mapa/$uf'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contato'
     | '/dicionario'
+    | '/mapa'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
     | '/tradutor'
+    | '/mapa/$uf'
   id:
     | '__root__'
     | '/'
     | '/contato'
     | '/dicionario'
+    | '/mapa'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
     | '/tradutor'
+    | '/mapa/$uf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
   DicionarioRoute: typeof DicionarioRoute
+  MapaRoute: typeof MapaRouteWithChildren
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
@@ -191,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dicionario': {
       id: '/dicionario'
       path: '/dicionario'
@@ -212,13 +244,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mapa/$uf': {
+      id: '/mapa/$uf'
+      path: '/$uf'
+      fullPath: '/mapa/$uf'
+      preLoaderRoute: typeof MapaUfRouteImport
+      parentRoute: typeof MapaRoute
+    }
   }
 }
+
+interface MapaRouteChildren {
+  MapaUfRoute: typeof MapaUfRoute
+}
+
+const MapaRouteChildren: MapaRouteChildren = {
+  MapaUfRoute: MapaUfRoute,
+}
+
+const MapaRouteWithChildren = MapaRoute._addFileChildren(MapaRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
   DicionarioRoute: DicionarioRoute,
+  MapaRoute: MapaRouteWithChildren,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
@@ -229,13 +279,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
