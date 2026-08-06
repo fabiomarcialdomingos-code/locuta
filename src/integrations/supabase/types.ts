@@ -14,6 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
+      challenge_streaks: {
+        Row: {
+          anon_id: string
+          created_at: string
+          id: string
+          last_played: string | null
+          streak: number
+          updated_at: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          id?: string
+          last_played?: string | null
+          streak?: number
+          updated_at?: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          id?: string
+          last_played?: string | null
+          streak?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_challenges: {
+        Row: {
+          correct_option: string
+          created_at: string
+          day: string
+          explanation: string | null
+          id: string
+          options: string[]
+          phrase: string
+          updated_at: string
+        }
+        Insert: {
+          correct_option: string
+          created_at?: string
+          day: string
+          explanation?: string | null
+          id?: string
+          options: string[]
+          phrase: string
+          updated_at?: string
+        }
+        Update: {
+          correct_option?: string
+          created_at?: string
+          day?: string
+          explanation?: string | null
+          id?: string
+          options?: string[]
+          phrase?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       daily_polls: {
         Row: {
           created_at: string
