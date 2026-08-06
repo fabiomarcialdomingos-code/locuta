@@ -15,6 +15,15 @@ function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function weekStartISO(date = new Date()) {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  d.setDate(diff);
+  d.setHours(0, 0, 0, 0);
+  return d.toISOString().slice(0, 10);
+}
+
 export function FeedSection() {
   const qc = useQueryClient();
   const [anonId, setAnonId] = useState<string>("");
