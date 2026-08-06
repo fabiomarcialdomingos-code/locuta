@@ -19,6 +19,7 @@ import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as DicionarioRouteImport } from './routes/dicionario'
 import { Route as DesafioRouteImport } from './routes/desafio'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MapaUfRouteImport } from './routes/mapa.$uf'
 
@@ -72,6 +73,11 @@ const ContatoRoute = ContatoRouteImport.update({
   path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompararRoute = CompararRouteImport.update({
+  id: '/comparar',
+  path: '/comparar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -85,6 +91,7 @@ const MapaUfRoute = MapaUfRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
@@ -114,6 +122,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comparar': typeof CompararRoute
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/comparar'
     | '/contato'
     | '/desafio'
     | '/dicionario'
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/comparar'
     | '/contato'
     | '/desafio'
     | '/dicionario'
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/comparar'
     | '/contato'
     | '/desafio'
     | '/dicionario'
@@ -173,6 +185,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompararRoute: typeof CompararRoute
   ContatoRoute: typeof ContatoRoute
   DesafioRoute: typeof DesafioRoute
   DicionarioRoute: typeof DicionarioRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comparar': {
+      id: '/comparar'
+      path: '/comparar'
+      fullPath: '/comparar'
+      preLoaderRoute: typeof CompararRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -286,6 +306,7 @@ const MapaRouteWithChildren = MapaRoute._addFileChildren(MapaRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompararRoute: CompararRoute,
   ContatoRoute: ContatoRoute,
   DesafioRoute: DesafioRoute,
   DicionarioRoute: DicionarioRoute,
