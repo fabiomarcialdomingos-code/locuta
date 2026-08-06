@@ -345,7 +345,7 @@ export function FeedSection() {
             <h3 className="font-extrabold text-ink-900">Ranking do dia</h3>
             <button
               type="button"
-              onClick={() => qc.invalidateQueries({ queryKey: ["poll_votes", todayISO()] })}
+              onClick={() => qc.invalidateQueries({ queryKey: ["poll_votes", pollWeekStart] })}
               className="ml-auto text-xs font-semibold text-purple hover:underline"
             >
               Atualizar
