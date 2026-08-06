@@ -59,14 +59,15 @@ export function FeedSection() {
     });
   }, [allJokes, showAllJokes]);
 
-  // Enquete do dia (banco)
+  // Enquete da semana (banco)
+  const pollWeekStart = weekStartISO();
   const pollQuery = useQuery({
-    queryKey: ["daily_poll", todayISO()],
+    queryKey: ["daily_poll", pollWeekStart],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("daily_polls")
         .select("question, options")
-        .eq("day", todayISO())
+        .eq("week_start", pollWeekStart)
         .maybeSingle();
       if (error) throw error;
       return data;
