@@ -63,7 +63,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav className="lg:hidden mt-3 grid grid-cols-6 gap-1" aria-label="Navegação mobile">
+      <nav className="lg:hidden mt-3 grid grid-cols-7 gap-1" aria-label="Navegação mobile">
         {tabs.map((t) => (
           <Link
             key={`m-${t.to}`}
