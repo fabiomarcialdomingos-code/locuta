@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Home, Languages, BookOpen, Lightbulb } from "lucide-react";
+import { Home, Languages, BookOpen, Lightbulb, Map } from "lucide-react";
 
 type Tab = {
-  to: "/" | "/tradutor" | "/dicionario" | "/sugestoes";
+  to: "/" | "/tradutor" | "/dicionario" | "/mapa" | "/sugestoes";
   label: string;
   emoji: string;
   Icon: typeof Home;
@@ -13,6 +13,7 @@ const tabs: Tab[] = [
   { to: "/", label: "Home", emoji: "🏠", Icon: Home, exact: true },
   { to: "/tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
   { to: "/dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
+  { to: "/mapa", label: "Mapa", emoji: "🗺️", Icon: Map },
   { to: "/sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
 ];
 
