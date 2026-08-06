@@ -234,7 +234,7 @@ export function FeedSection() {
             <span className="text-xl" aria-hidden="true">
               🗳️
             </span>
-            <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação do dia</h3>
+            <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação da semana</h3>
           </div>
           <p className="text-[13px] text-ink-500 mb-4">{pollQuestion}</p>
           <div className="space-y-3">
