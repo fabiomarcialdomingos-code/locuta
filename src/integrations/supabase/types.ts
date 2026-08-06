@@ -77,27 +77,27 @@ export type Database = {
       daily_polls: {
         Row: {
           created_at: string
-          day: string
+          day: string | null
           id: string
           options: string[]
           question: string
-          week_start: string | null
+          week_start: string
         }
         Insert: {
           created_at?: string
-          day: string
+          day?: string | null
           id?: string
           options: string[]
           question: string
-          week_start?: string | null
+          week_start: string
         }
         Update: {
           created_at?: string
-          day?: string
+          day?: string | null
           id?: string
           options?: string[]
           question?: string
-          week_start?: string | null
+          week_start?: string
         }
         Relationships: []
       }
