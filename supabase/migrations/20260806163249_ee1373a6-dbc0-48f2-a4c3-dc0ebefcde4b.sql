@@ -1,0 +1,1 @@
+ALTER TABLE public.daily_polls ADD CONSTRAINT daily_polls_week_start_unique UNIQUE (week_start);
