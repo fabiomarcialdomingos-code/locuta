@@ -17,6 +17,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as DicionarioRouteImport } from './routes/dicionario'
+import { Route as DesafioRouteImport } from './routes/desafio'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MapaUfRouteImport } from './routes/mapa.$uf'
@@ -61,6 +62,11 @@ const DicionarioRoute = DicionarioRouteImport.update({
   path: '/dicionario',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesafioRoute = DesafioRouteImport.update({
+  id: '/desafio',
+  path: '/desafio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
@@ -80,6 +86,7 @@ const MapaUfRoute = MapaUfRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
   '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
   '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
+  '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
   '/mapa': typeof MapaRouteWithChildren
   '/privacidade': typeof PrivacidadeRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/contato'
+    | '/desafio'
     | '/dicionario'
     | '/mapa'
     | '/privacidade'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/contato'
+    | '/desafio'
     | '/dicionario'
     | '/mapa'
     | '/privacidade'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/contato'
+    | '/desafio'
     | '/dicionario'
     | '/mapa'
     | '/privacidade'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
+  DesafioRoute: typeof DesafioRoute
   DicionarioRoute: typeof DicionarioRoute
   MapaRoute: typeof MapaRouteWithChildren
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -230,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DicionarioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/desafio': {
+      id: '/desafio'
+      path: '/desafio'
+      fullPath: '/desafio'
+      preLoaderRoute: typeof DesafioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contato': {
       id: '/contato'
       path: '/contato'
@@ -267,6 +287,7 @@ const MapaRouteWithChildren = MapaRoute._addFileChildren(MapaRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
+  DesafioRoute: DesafioRoute,
   DicionarioRoute: DicionarioRoute,
   MapaRoute: MapaRouteWithChildren,
   PrivacidadeRoute: PrivacidadeRoute,
@@ -279,13 +300,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
