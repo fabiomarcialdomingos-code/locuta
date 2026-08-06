@@ -82,12 +82,12 @@ export function FeedSection() {
 
   // Poll data
   const votesQuery = useQuery({
-    queryKey: ["poll_votes", todayISO()],
+    queryKey: ["poll_votes", pollWeekStart],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("poll_votes")
         .select("option, anon_id")
-        .eq("day", todayISO());
+        .eq("day", pollWeekStart);
       if (error) throw error;
       return data ?? [];
     },
