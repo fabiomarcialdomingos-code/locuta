@@ -110,15 +110,15 @@ export function FeedSection() {
     mutationFn: async (option: string) => {
       const { error } = await supabase
         .from("poll_votes")
-        .insert({ option, anon_id: anonId, day: todayISO() });
+        .insert({ option, anon_id: anonId, day: pollWeekStart });
       if (error) throw error;
     },
     onSuccess: () => {
       toast.success("Voto registrado!");
-      qc.invalidateQueries({ queryKey: ["poll_votes", todayISO()] });
+      qc.invalidateQueries({ queryKey: ["poll_votes", pollWeekStart] });
     },
     onError: (e: Error) => {
-      const msg = e.message.includes("duplicate") ? "Você já votou hoje 😉" : e.message;
+      const msg = e.message.includes("duplicate") ? "Você já votou esta semana 😉" : e.message;
       toast.error(msg);
     },
   });
