@@ -21,6 +21,7 @@ export type Database = {
           id: string
           options: string[]
           question: string
+          week_start: string | null
         }
         Insert: {
           created_at?: string
@@ -28,6 +29,7 @@ export type Database = {
           id?: string
           options: string[]
           question: string
+          week_start?: string | null
         }
         Update: {
           created_at?: string
@@ -35,6 +37,7 @@ export type Database = {
           id?: string
           options?: string[]
           question?: string
+          week_start?: string | null
         }
         Relationships: []
       }
