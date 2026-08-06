@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { Home, Languages, BookOpen, Lightbulb } from "lucide-react";
+import { Home, Languages, BookOpen, Lightbulb, Map, Trophy, Split } from "lucide-react";
 
 type Tab = {
-  to: "/" | "/tradutor" | "/dicionario" | "/sugestoes";
+  to: "/" | "/tradutor" | "/dicionario" | "/mapa" | "/desafio" | "/comparar" | "/sugestoes";
   label: string;
   emoji: string;
   Icon: typeof Home;
@@ -13,6 +13,9 @@ const tabs: Tab[] = [
   { to: "/", label: "Home", emoji: "🏠", Icon: Home, exact: true },
   { to: "/tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
   { to: "/dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
+  { to: "/mapa", label: "Mapa", emoji: "🗺️", Icon: Map },
+  { to: "/desafio", label: "Desafio", emoji: "🏆", Icon: Trophy },
+  { to: "/comparar", label: "Comparar", emoji: "⚖️", Icon: Split },
   { to: "/sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
 ];
 
@@ -60,7 +63,7 @@ export function Header() {
         </div>
       </div>
 
-      <nav className="lg:hidden mt-3 grid grid-cols-4 gap-1" aria-label="Navegação mobile">
+      <nav className="lg:hidden mt-3 grid grid-cols-7 gap-1" aria-label="Navegação mobile">
         {tabs.map((t) => (
           <Link
             key={`m-${t.to}`}

@@ -14,27 +14,90 @@ export type Database = {
   }
   public: {
     Tables: {
+      challenge_streaks: {
+        Row: {
+          anon_id: string
+          created_at: string
+          id: string
+          last_played: string | null
+          streak: number
+          updated_at: string
+        }
+        Insert: {
+          anon_id: string
+          created_at?: string
+          id?: string
+          last_played?: string | null
+          streak?: number
+          updated_at?: string
+        }
+        Update: {
+          anon_id?: string
+          created_at?: string
+          id?: string
+          last_played?: string | null
+          streak?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      daily_challenges: {
+        Row: {
+          correct_option: string
+          created_at: string
+          day: string
+          explanation: string | null
+          id: string
+          options: string[]
+          phrase: string
+          updated_at: string
+        }
+        Insert: {
+          correct_option: string
+          created_at?: string
+          day: string
+          explanation?: string | null
+          id?: string
+          options: string[]
+          phrase: string
+          updated_at?: string
+        }
+        Update: {
+          correct_option?: string
+          created_at?: string
+          day?: string
+          explanation?: string | null
+          id?: string
+          options?: string[]
+          phrase?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       daily_polls: {
         Row: {
           created_at: string
-          day: string
+          day: string | null
           id: string
           options: string[]
           question: string
+          week_start: string
         }
         Insert: {
           created_at?: string
-          day: string
+          day?: string | null
           id?: string
           options: string[]
           question: string
+          week_start: string
         }
         Update: {
           created_at?: string
-          day?: string
+          day?: string | null
           id?: string
           options?: string[]
           question?: string
+          week_start?: string
         }
         Relationships: []
       }
@@ -276,6 +339,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_streak: {
+        Args: { _anon_id: string }
+        Returns: {
+          last_played: string
+          streak: number
+        }[]
+      }
       my_dictionary_likes: {
         Args: { _anon_id: string }
         Returns: {
@@ -285,6 +355,10 @@ export type Database = {
       toggle_dictionary_like: {
         Args: { _anon_id: string; _word_id: string }
         Returns: boolean
+      }
+      upsert_streak: {
+        Args: { _anon_id: string; _last_played: string; _streak: number }
+        Returns: undefined
       }
     }
     Enums: {

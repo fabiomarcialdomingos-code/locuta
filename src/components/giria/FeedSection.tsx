@@ -15,6 +15,15 @@ function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
+function weekStartISO(date = new Date()) {
+  const d = new Date(date);
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  d.setDate(diff);
+  d.setHours(0, 0, 0, 0);
+  return d.toISOString().slice(0, 10);
+}
+
 export function FeedSection() {
   const qc = useQueryClient();
   const [anonId, setAnonId] = useState<string>("");
@@ -50,14 +59,15 @@ export function FeedSection() {
     });
   }, [allJokes, showAllJokes]);
 
-  // Enquete do dia (banco)
+  // Enquete da semana (banco)
+  const pollWeekStart = weekStartISO();
   const pollQuery = useQuery({
-    queryKey: ["daily_poll", todayISO()],
+    queryKey: ["daily_poll", pollWeekStart],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("daily_polls")
         .select("question, options")
-        .eq("day", todayISO())
+        .eq("week_start", pollWeekStart)
         .maybeSingle();
       if (error) throw error;
       return data;
@@ -72,12 +82,12 @@ export function FeedSection() {
 
   // Poll data
   const votesQuery = useQuery({
-    queryKey: ["poll_votes", todayISO()],
+    queryKey: ["poll_votes", pollWeekStart],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("poll_votes")
         .select("option, anon_id")
-        .eq("day", todayISO());
+        .eq("day", pollWeekStart);
       if (error) throw error;
       return data ?? [];
     },
@@ -100,15 +110,15 @@ export function FeedSection() {
     mutationFn: async (option: string) => {
       const { error } = await supabase
         .from("poll_votes")
-        .insert({ option, anon_id: anonId, day: todayISO() });
+        .insert({ option, anon_id: anonId, day: pollWeekStart });
       if (error) throw error;
     },
     onSuccess: () => {
       toast.success("Voto registrado!");
-      qc.invalidateQueries({ queryKey: ["poll_votes", todayISO()] });
+      qc.invalidateQueries({ queryKey: ["poll_votes", pollWeekStart] });
     },
     onError: (e: Error) => {
-      const msg = e.message.includes("duplicate") ? "Você já votou hoje 😉" : e.message;
+      const msg = e.message.includes("duplicate") ? "Você já votou esta semana 😉" : e.message;
       toast.error(msg);
     },
   });
@@ -224,7 +234,7 @@ export function FeedSection() {
             <span className="text-xl" aria-hidden="true">
               🗳️
             </span>
-            <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação do dia</h3>
+            <h3 className="text-base md:text-lg font-extrabold text-ink-900">Votação da semana</h3>
           </div>
           <p className="text-[13px] text-ink-500 mb-4">{pollQuestion}</p>
           <div className="space-y-3">
@@ -267,7 +277,7 @@ export function FeedSection() {
             })}
           </div>
           <div className="mt-4 pt-3 border-t border-border text-[11px] text-ink-400 text-right">
-            {myVote ? "Você já votou hoje. " : "Clique numa opção para votar. "}
+            {myVote ? "Você já votou esta semana. " : "Clique numa opção para votar. "}
             Total de votos: {total.toLocaleString("pt-BR")}
           </div>
         </div>
@@ -335,7 +345,7 @@ export function FeedSection() {
             <h3 className="font-extrabold text-ink-900">Ranking do dia</h3>
             <button
               type="button"
-              onClick={() => qc.invalidateQueries({ queryKey: ["poll_votes", todayISO()] })}
+              onClick={() => qc.invalidateQueries({ queryKey: ["poll_votes", pollWeekStart] })}
               className="ml-auto text-xs font-semibold text-purple hover:underline"
             >
               Atualizar
