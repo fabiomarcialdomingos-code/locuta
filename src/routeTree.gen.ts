@@ -22,7 +22,6 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CompararRouteImport } from './routes/comparar'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as MapaUfRouteImport } from './routes/mapa.$uf'
-import { Route as ApiPublicSeedWordsRouteImport } from './routes/api/public/seed-words'
 
 const TradutorRoute = TradutorRouteImport.update({
   id: '/tradutor',
@@ -89,11 +88,6 @@ const MapaUfRoute = MapaUfRouteImport.update({
   path: '/$uf',
   getParentRoute: () => MapaRoute,
 } as any)
-const ApiPublicSeedWordsRoute = ApiPublicSeedWordsRouteImport.update({
-  id: '/api/public/seed-words',
-  path: '/api/public/seed-words',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -109,7 +103,6 @@ export interface FileRoutesByFullPath {
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
   '/mapa/$uf': typeof MapaUfRoute
-  '/api/public/seed-words': typeof ApiPublicSeedWordsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -125,7 +118,6 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
   '/mapa/$uf': typeof MapaUfRoute
-  '/api/public/seed-words': typeof ApiPublicSeedWordsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,7 +134,6 @@ export interface FileRoutesById {
   '/termos': typeof TermosRoute
   '/tradutor': typeof TradutorRoute
   '/mapa/$uf': typeof MapaUfRoute
-  '/api/public/seed-words': typeof ApiPublicSeedWordsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,7 +151,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/tradutor'
     | '/mapa/$uf'
-    | '/api/public/seed-words'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -176,7 +166,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/tradutor'
     | '/mapa/$uf'
-    | '/api/public/seed-words'
   id:
     | '__root__'
     | '/'
@@ -192,7 +181,6 @@ export interface FileRouteTypes {
     | '/termos'
     | '/tradutor'
     | '/mapa/$uf'
-    | '/api/public/seed-words'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -208,7 +196,6 @@ export interface RootRouteChildren {
   SugestoesRoute: typeof SugestoesRoute
   TermosRoute: typeof TermosRoute
   TradutorRoute: typeof TradutorRoute
-  ApiPublicSeedWordsRoute: typeof ApiPublicSeedWordsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -304,13 +291,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapaUfRouteImport
       parentRoute: typeof MapaRoute
     }
-    '/api/public/seed-words': {
-      id: '/api/public/seed-words'
-      path: '/api/public/seed-words'
-      fullPath: '/api/public/seed-words'
-      preLoaderRoute: typeof ApiPublicSeedWordsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -337,7 +317,6 @@ const rootRouteChildren: RootRouteChildren = {
   SugestoesRoute: SugestoesRoute,
   TermosRoute: TermosRoute,
   TradutorRoute: TradutorRoute,
-  ApiPublicSeedWordsRoute: ApiPublicSeedWordsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
