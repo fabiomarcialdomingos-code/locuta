@@ -29,9 +29,17 @@ export function FeedSection() {
   const [anonId, setAnonId] = useState<string>("");
   const [response, setResponse] = useState("");
   const [showAllJokes, setShowAllJokes] = useState(false);
+  const [todayLabel, setTodayLabel] = useState("");
 
   useEffect(() => {
     setAnonId(getAnonId());
+    setTodayLabel(
+      new Date().toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }),
+    );
   }, []);
 
   // Piadas do dia (banco)
