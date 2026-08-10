@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { getAnonId } from "@/lib/anon-id";
+import { SITE_URL } from "@/lib/site";
 
 function todayISO() {
   return new Date().toISOString().slice(0, 10);
@@ -89,7 +90,7 @@ export function ChallengeSection() {
     const text = isCorrect
       ? `🔥 Acertei o Desafio do Sotaque de hoje no GíriaFácil! Sequência: ${streak + 1} dias.`
       : `😅 errei o Desafio do Sotaque de hoje no GíriaFácil. Tenta você também!`;
-    const url = `https://pixel-perfect-clone-15528.lovable.app/desafio`;
+    const url = `${SITE_URL}/desafio`;
     const shareText = `${text}\n${url}`;
     if (navigator.share) {
       navigator.share({ title: "Desafio do Sotaque — GíriaFácil", text: shareText });

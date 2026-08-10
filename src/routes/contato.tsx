@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { InstitutionalPage } from "@/components/giria/InstitutionalPage";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -11,9 +12,9 @@ export const Route = createFileRoute("/contato")({
       { property: "og:title", content: "Contato — GíriaFácil" },
       { property: "og:description", content: "Fale com o time do GíriaFácil." },
       { name: "robots", content: "index,follow" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/contato" },
+      { property: "og:url", content: `${SITE_URL}/contato` },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/contato" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/contato` }],
   }),
   component: ContatoPage,
 });

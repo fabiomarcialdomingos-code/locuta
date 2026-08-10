@@ -3,6 +3,7 @@ import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { TranslatorSection } from "@/components/giria/TranslatorSection";
 import { ShareBanner } from "@/components/giria/ShareBanner";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/tradutor")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -23,17 +24,17 @@ export const Route = createFileRoute("/tradutor")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/tradutor" },
+      { property: "og:url", content: `${SITE_URL}/tradutor` },
       {
         property: "og:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
       {
         name: "twitter:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/tradutor" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/tradutor` }],
   }),
   component: TradutorPage,
 });

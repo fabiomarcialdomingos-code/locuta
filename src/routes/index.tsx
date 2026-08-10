@@ -3,6 +3,7 @@ import { Header } from "@/components/giria/Header";
 import { FeedSection } from "@/components/giria/FeedSection";
 import { ShareBanner } from "@/components/giria/ShareBanner";
 import { Footer } from "@/components/giria/Footer";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -20,17 +21,17 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/" },
+      { property: "og:url", content: `${SITE_URL}/` },
       {
         property: "og:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
       {
         name: "twitter:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
   }),
   component: HomePage,
 });

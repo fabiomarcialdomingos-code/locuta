@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { InstitutionalPage } from "@/components/giria/InstitutionalPage";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/sobre")({
   head: () => ({
@@ -19,9 +20,9 @@ export const Route = createFileRoute("/sobre")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/sobre" },
+      { property: "og:url", content: `${SITE_URL}/sobre` },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/sobre" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/sobre` }],
   }),
   component: SobrePage,
 });

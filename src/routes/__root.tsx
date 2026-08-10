@@ -12,6 +12,9 @@ import { Toaster } from "sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_URL } from "@/lib/site";
+
+const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
 
 function NotFoundComponent() {
   return (
@@ -116,12 +119,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "GíriaFácil",
-          url: "https://pixel-perfect-clone-15528.lovable.app",
+          url: `${SITE_URL}`,
           inLanguage: "pt-BR",
           description:
             "Tradutor de sotaques, dicionário de gírias, piadas e votações da comunidade brasileira.",
         }),
       },
+      ...(GA_MEASUREMENT_ID
+        ? [
+            {
+              src: `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`,
+              async: true,
+            },
+            {
+              children: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`,
+            },
+          ]
+        : []),
     ],
   }),
   shellComponent: RootShell,

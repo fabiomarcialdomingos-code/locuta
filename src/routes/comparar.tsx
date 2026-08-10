@@ -3,6 +3,7 @@ import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { AccentComparator } from "@/components/giria/AccentComparator";
 import { ShareBanner } from "@/components/giria/ShareBanner";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/comparar")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -23,17 +24,17 @@ export const Route = createFileRoute("/comparar")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/comparar" },
+      { property: "og:url", content: `${SITE_URL}/comparar` },
       {
         property: "og:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
       {
         name: "twitter:image",
-        content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+        content: `${SITE_URL}/og-image.jpg`,
       },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/comparar" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/comparar` }],
   }),
   component: CompararPage,
 });

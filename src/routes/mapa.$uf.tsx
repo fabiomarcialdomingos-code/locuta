@@ -4,6 +4,7 @@ import { Footer } from "@/components/giria/Footer";
 import { MapSection } from "@/components/giria/MapSection";
 import { ShareBanner } from "@/components/giria/ShareBanner";
 import { BR_STATES } from "@/lib/br-states";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/mapa/$uf")({
   head: ({ params }) => {
@@ -13,7 +14,7 @@ export const Route = createFileRoute("/mapa/$uf")({
     const description = state
       ? `Descubra gírias e expressões típicas de ${state.name}. Origem, significado e exemplos de ${state.name} no GíriaFácil.`
       : "Explore gírias brasileiras por estado e região no mapa interativo do GíriaFácil.";
-    const url = `https://pixel-perfect-clone-15528.lovable.app/mapa/${uf}`;
+    const url = `${SITE_URL}/mapa/${uf}`;
     return {
       meta: [
         { title },
@@ -25,11 +26,11 @@ export const Route = createFileRoute("/mapa/$uf")({
         { property: "og:url", content: url },
         {
           property: "og:image",
-          content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+          content: `${SITE_URL}/og-image.jpg`,
         },
         {
           name: "twitter:image",
-          content: "https://pixel-perfect-clone-15528.lovable.app/og-image.jpg",
+          content: `${SITE_URL}/og-image.jpg`,
         },
       ],
       links: [{ rel: "canonical", href: url }],

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { InstitutionalPage } from "@/components/giria/InstitutionalPage";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/termos")({
   head: () => ({
@@ -14,9 +15,9 @@ export const Route = createFileRoute("/termos")({
       { property: "og:title", content: "Termos de Uso — GíriaFácil" },
       { property: "og:description", content: "Termos e condições de uso do GíriaFácil." },
       { name: "robots", content: "index,follow" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/termos" },
+      { property: "og:url", content: `${SITE_URL}/termos` },
     ],
-    links: [{ rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/termos" }],
+    links: [{ rel: "canonical", href: `${SITE_URL}/termos` }],
   }),
   component: TermosPage,
 });

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/giria/Header";
 import { Footer } from "@/components/giria/Footer";
 import { InstitutionalPage } from "@/components/giria/InstitutionalPage";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
@@ -14,10 +15,10 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:title", content: "Política de Privacidade — GíriaFácil" },
       { property: "og:description", content: "Como o GíriaFácil trata os dados de quem visita." },
       { name: "robots", content: "index,follow" },
-      { property: "og:url", content: "https://pixel-perfect-clone-15528.lovable.app/privacidade" },
+      { property: "og:url", content: `${SITE_URL}/privacidade` },
     ],
     links: [
-      { rel: "canonical", href: "https://pixel-perfect-clone-15528.lovable.app/privacidade" },
+      { rel: "canonical", href: `${SITE_URL}/privacidade` },
     ],
   }),
   component: PrivacidadePage,
