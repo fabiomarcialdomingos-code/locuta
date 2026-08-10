@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Search, ThumbsUp, ChevronDown, MapPin } from "lucide-react";
+import { BookOpen, Search, ThumbsUp, ChevronDown, MapPin, ShieldCheck, ScrollText } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,7 +15,12 @@ type Word = {
   meaning: string;
   example: string | null;
   likes_count: number;
+  locuta_confidence: number | null;
+  locuta_origem: string | null;
+  locuta_validated: boolean | null;
 };
+
+const HISTORIA_PREVIEW_LEN = 130;
 
 function toneFor(region: string): string {
   const r = region.toLowerCase();
@@ -34,6 +39,7 @@ function fmt(n: number) {
 export function DictionarySection() {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
+  const [expandedHistoria, setExpandedHistoria] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
   const anonId = getAnonId();
 
@@ -42,13 +48,24 @@ export function DictionarySection() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("dictionary_words")
-        .select("id, word, region, state_uf, meaning, example, likes_count")
+        .select(
+          "id, word, region, state_uf, meaning, example, likes_count, locuta_confidence, locuta_origem, locuta_validated",
+        )
         .order("likes_count", { ascending: false })
         .order("word", { ascending: true });
       if (error) throw error;
       return data as Word[];
     },
   });
+
+  const toggleHistoria = (id: string) => {
+    setExpandedHistoria((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   const { data: likedIds = [] } = useQuery({
     queryKey: ["dictionary_likes", anonId],
@@ -140,13 +157,37 @@ export function DictionarySection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {visible.map((w) => {
             const isLiked = liked.has(w.id);
+            const isValidated = Boolean(w.locuta_validated);
+            const historiaExpanded = expandedHistoria.has(w.id);
+            const historia = w.locuta_origem?.trim() || null;
+            const historiaIsLong = (historia?.length ?? 0) > HISTORIA_PREVIEW_LEN;
+            const historiaText =
+              historia && historiaIsLong && !historiaExpanded
+                ? historia.slice(0, HISTORIA_PREVIEW_LEN).trimEnd() + "…"
+                : historia;
             return (
               <div key={w.id} className="card-surface p-4 flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="text-base font-extrabold text-ink-900">{w.word}</h4>
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <h4 className="text-base font-extrabold text-ink-900 truncate">{w.word}</h4>
+                    {isValidated && (
+                      <span
+                        title={
+                          w.locuta_confidence != null
+                            ? `Verificado pelo LOCUTA — ${w.locuta_confidence}% de confiança na classificação`
+                            : "Verificado pelo LOCUTA"
+                        }
+                        className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-purple-soft px-2 py-0.5 text-[10px] font-semibold text-purple"
+                      >
+                        <ShieldCheck className="h-3 w-3" />
+                        Verificado
+                      </span>
+                    )}
+                  </div>
                   <span
                     className={
-                      "rounded-full px-2.5 py-0.5 text-[10px] font-semibold " + toneFor(w.region)
+                      "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold " +
+                      toneFor(w.region)
                     }
                   >
                     {w.region}
@@ -161,6 +202,24 @@ export function DictionarySection() {
                 <p className="text-[13px] text-ink-700 leading-relaxed">{w.meaning}</p>
                 {w.example && (
                   <p className="text-[12px] italic text-ink-500">Exemplo: {w.example}</p>
+                )}
+                {historiaText && (
+                  <div className="rounded-lg bg-surface-alt p-2.5 text-[12px] text-ink-500">
+                    <div className="mb-1 flex items-center gap-1 font-semibold text-ink-700">
+                      <ScrollText className="h-3 w-3" />
+                      <span>História</span>
+                    </div>
+                    <p className="leading-relaxed">{historiaText}</p>
+                    {historiaIsLong && (
+                      <button
+                        type="button"
+                        onClick={() => toggleHistoria(w.id)}
+                        className="mt-1 font-semibold text-purple hover:underline"
+                      >
+                        {historiaExpanded ? "Ver menos" : "Ver história completa"}
+                      </button>
+                    )}
+                  </div>
                 )}
                 <button
                   type="button"

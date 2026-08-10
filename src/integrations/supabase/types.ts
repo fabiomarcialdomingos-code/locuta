@@ -136,6 +136,9 @@ export type Database = {
           example: string | null
           id: string
           likes_count: number
+          locuta_confidence: number | null
+          locuta_origem: string | null
+          locuta_validated: boolean | null
           meaning: string
           region: string
           state_uf: string | null
@@ -146,6 +149,9 @@ export type Database = {
           example?: string | null
           id?: string
           likes_count?: number
+          locuta_confidence?: number | null
+          locuta_origem?: string | null
+          locuta_validated?: boolean | null
           meaning: string
           region: string
           state_uf?: string | null
@@ -156,6 +162,9 @@ export type Database = {
           example?: string | null
           id?: string
           likes_count?: number
+          locuta_confidence?: number | null
+          locuta_origem?: string | null
+          locuta_validated?: boolean | null
           meaning?: string
           region?: string
           state_uf?: string | null
