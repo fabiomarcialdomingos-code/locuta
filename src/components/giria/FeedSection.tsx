@@ -29,9 +29,17 @@ export function FeedSection() {
   const [anonId, setAnonId] = useState<string>("");
   const [response, setResponse] = useState("");
   const [showAllJokes, setShowAllJokes] = useState(false);
+  const [todayLabel, setTodayLabel] = useState("");
 
   useEffect(() => {
     setAnonId(getAnonId());
+    setTodayLabel(
+      new Date().toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }),
+    );
   }, []);
 
   // Piadas do dia (banco)
@@ -189,11 +197,7 @@ export function FeedSection() {
               {showAllJokes ? "Ver menos" : "Ver todas"}
             </button>
             <span className="text-xs md:text-sm text-ink-500 col-start-2 sm:col-start-2">
-              {new Date().toLocaleDateString("pt-BR", {
-                day: "2-digit",
-                month: "long",
-                year: "numeric",
-              })}
+              {todayLabel}
             </span>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
