@@ -59,39 +59,58 @@ export const translatePhrase = createServerFn({ method: "POST" })
       };
     }
 
-    // 3) AI fallback via Lovable AI Gateway.
-    const apiKey = process.env.LOVABLE_API_KEY;
+    // 3) AI fallback via Groq (Llama 3.3 70B) - rapido e barato para uma
+    // reescrita curta como essa.
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) throw new Error("Serviço de IA indisponível no momento.");
 
-    const { generateText } = await import("ai");
-    const { createLovableAiGateway } = await import("./ai-gateway.server");
-    const gateway = createLovableAiGateway(apiKey);
-
     const accentLabel = SOTAQUES.find((s) => s.id === accentId)?.label ?? accentId;
-    const prompt = [
+    const systemPrompt = [
       `Você é um tradutor de sotaques regionais do Brasil. ${ACCENT_HINT[accentId]}`,
       MODE_INSTRUCTIONS[mode],
       `Traduza a frase original mantendo o mesmo sentido. Limite: 240 caracteres.`,
       `Responda APENAS a frase traduzida — sem aspas, sem prefixo, sem explicação.`,
-      ``,
+    ].join("\n");
+    const userPrompt = [
       `Frase original: "${phrase}"`,
       `Sotaque destino: ${accentLabel}`,
     ].join("\n");
 
     let translated = "";
     try {
-      const result = await generateText({
-        model: gateway("google/gemini-2.5-flash"),
-        prompt,
+      const groqResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model: "llama-3.3-70b-versatile",
+          max_tokens: 300,
+          temperature: 0.7,
+          messages: [
+            { role: "system", content: systemPrompt },
+            { role: "user", content: userPrompt },
+          ],
+        }),
       });
-      translated = result.text
+
+      if (groqResponse.status === 429) {
+        throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
+      }
+      if (!groqResponse.ok) {
+        throw new Error(`Groq respondeu ${groqResponse.status}`);
+      }
+
+      const payload = (await groqResponse.json()) as {
+        choices?: { message?: { content?: string } }[];
+      };
+      translated = (payload.choices?.[0]?.message?.content ?? "")
         .trim()
         .replace(/^["']|["']$/g, "")
         .slice(0, 300);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Erro desconhecido";
-      if (msg.includes("429")) throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
-      if (msg.includes("402")) throw new Error("Créditos de IA esgotados. Avise o admin do site.");
+      if (err instanceof Error && err.message.includes("Muita gente")) throw err;
       throw new Error("Não consegui traduzir agora. Tenta de novo!");
     }
 
