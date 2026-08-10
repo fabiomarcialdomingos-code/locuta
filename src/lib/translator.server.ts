@@ -1,5 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
+import type { sql as sqlType } from "@/lib/db.server";
 import type { SotaqueId, TranslatorMode } from "./br-states";
 
 export const MODE_INSTRUCTIONS: Record<TranslatorMode, string> = {
@@ -57,19 +56,12 @@ export const ACCENT_HINT: Record<SotaqueId, string> = {
     "Nordestino (Pernambuco/Bahia/Ceará): use 'oxente', 'visse', 'meu rei', 'arretado', 'massa'.",
 };
 
-export async function bumpUsage(admin: SupabaseClient<Database>, anonId: string, day: string) {
-  const { data: existing } = await admin
-    .from("translation_usage")
-    .select("id, count")
-    .eq("anon_id", anonId)
-    .eq("day", day)
-    .maybeSingle();
-  if (existing) {
-    await admin
-      .from("translation_usage")
-      .update({ count: existing.count + 1, updated_at: new Date().toISOString() })
-      .eq("id", existing.id);
-  } else {
-    await admin.from("translation_usage").insert({ anon_id: anonId, day, count: 1 });
-  }
+export async function bumpUsage(sql: typeof sqlType, anonId: string, day: string) {
+  await sql`
+    INSERT INTO site_translation_usage (anon_id, day, count, updated_at)
+    VALUES (${anonId}, ${day}, 1, now())
+    ON CONFLICT (anon_id, day) DO UPDATE SET
+      count = site_translation_usage.count + 1,
+      updated_at = now()
+  `;
 }

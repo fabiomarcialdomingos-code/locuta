@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { Lightbulb, Send, MessageSquare, Languages, Loader2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getSuggestions, submitSuggestion } from "@/lib/suggestions.functions";
 import { getAnonId } from "@/lib/anon-id";
 import { BR_STATES } from "@/lib/br-states";
 import { getCitiesByUf } from "@/lib/locations";
@@ -46,30 +47,23 @@ export function SuggestionsSection() {
 
   const listQuery = useQuery({
     queryKey: ["suggestions"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("suggestions")
-        .select("id, word, region, status, created_at")
-        .order("created_at", { ascending: false })
-        .limit(5);
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () => getSuggestions(),
   });
 
+  const submitSuggestionFn = useServerFn(submitSuggestion);
   const mutation = useMutation({
-    mutationFn: async () => {
-      const { error } = await supabase.from("suggestions").insert({
-        kind: active,
-        word: word.trim(),
-        region: region || null,
-        state_uf: stateUf || null,
-        city: city.trim() || null,
-        meaning: meaning.trim() || null,
-        anon_id: anonId,
-      });
-      if (error) throw error;
-    },
+    mutationFn: () =>
+      submitSuggestionFn({
+        data: {
+          kind: active,
+          word: word.trim(),
+          region: region || null,
+          stateUf: stateUf || null,
+          city: city.trim() || null,
+          meaning: meaning.trim() || null,
+          anonId,
+        },
+      }),
     onSuccess: () => {
       toast.success("Sugestão enviada! Ela aparece na lista após a moderação 💜");
 

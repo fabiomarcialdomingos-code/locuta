@@ -248,17 +248,9 @@ FLUXO OBRIGATÓRIO
 
 --------------------------------------------------
 
-This project was built with [Lovable](https://lovable.dev).
+**Live app**: https://locuta.com.br
 
-**Live app**: https://pixel-perfect-clone-15528.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ca8a0e60-9a4f-42ed-912a-2b5bd4d393a8).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Backend: Neon (Postgres) via `@neondatabase/serverless`. Deploy: Vercel.
 
 ## Development
 

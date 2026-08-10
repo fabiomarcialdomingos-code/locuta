@@ -26,36 +26,31 @@ export const translatePhrase = createServerFn({ method: "POST" })
     const normalized = normalizePhrase(phrase);
     const today = new Date().toISOString().slice(0, 10);
 
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { sql } = await import("@/lib/db.server");
     const { MODE_INSTRUCTIONS, ACCENT_HINT, bumpUsage } = await import("./translator.server");
 
     // 1) Daily quota check.
-    const { data: usage } = await supabaseAdmin
-      .from("translation_usage")
-      .select("count")
-      .eq("anon_id", anonId)
-      .eq("day", today)
-      .maybeSingle();
-    if (usage && usage.count >= DAILY_TRANSLATION_LIMIT) {
+    const [usage] = await sql`
+      SELECT count FROM site_translation_usage WHERE anon_id = ${anonId} AND day = ${today}
+    `;
+    if (usage && (usage as { count: number }).count >= DAILY_TRANSLATION_LIMIT) {
       throw new Error(
         `Limite diário atingido (${DAILY_TRANSLATION_LIMIT} traduções/dia). Volte amanhã 😉`,
       );
     }
 
     // 2) Cache lookup.
-    const { data: cached } = await supabaseAdmin
-      .from("translations")
-      .select("translated, source")
-      .eq("phrase_normalized", normalized)
-      .eq("accent_id", accentId)
-      .eq("mode", mode)
-      .maybeSingle();
+    const [cached] = await sql`
+      SELECT translated, source FROM site_translations
+      WHERE phrase_normalized = ${normalized} AND accent_id = ${accentId} AND mode = ${mode}
+    `;
 
     if (cached) {
-      await bumpUsage(supabaseAdmin, anonId, today);
+      await bumpUsage(sql, anonId, today);
+      const row = cached as { translated: string; source: string };
       return {
-        translated: cached.translated,
-        source: cached.source as "seed" | "ai" | "cache",
+        translated: row.translated,
+        source: row.source as "seed" | "ai" | "cache",
       };
     }
 
@@ -117,15 +112,12 @@ export const translatePhrase = createServerFn({ method: "POST" })
     if (!translated) throw new Error("Tradução vazia. Tenta outra frase.");
 
     // 4) Cache + usage.
-    await supabaseAdmin.from("translations").insert({
-      phrase_normalized: normalized,
-      accent_id: accentId,
-      mode,
-      original: phrase,
-      translated,
-      source: "ai",
-    });
-    await bumpUsage(supabaseAdmin, anonId, today);
+    await sql`
+      INSERT INTO site_translations (phrase_normalized, accent_id, mode, original, translated, source)
+      VALUES (${normalized}, ${accentId}, ${mode}, ${phrase}, ${translated}, 'ai')
+      ON CONFLICT (phrase_normalized, accent_id, mode) DO NOTHING
+    `;
+    await bumpUsage(sql, anonId, today);
 
     return { translated, source: "ai" as const };
   });

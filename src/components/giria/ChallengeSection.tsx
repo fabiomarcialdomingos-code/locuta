@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Trophy, HelpCircle, CheckCircle2, XCircle, Flame, Share2 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { getDailyChallenge, getChallengeStreak, upsertChallengeStreak } from "@/lib/challenge.functions";
 import { getAnonId } from "@/lib/anon-id";
 import { SITE_URL } from "@/lib/site";
 
@@ -10,42 +11,22 @@ function todayISO() {
   return new Date().toISOString().slice(0, 10);
 }
 
-type Challenge = {
-  id: string;
-  day: string;
-  phrase: string;
-  correct_option: string;
-  options: string[];
-  explanation: string | null;
-};
-
 export function ChallengeSection() {
   const anonId = getAnonId();
   const qc = useQueryClient();
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
+  const getDailyChallengeFn = useServerFn(getDailyChallenge);
   const { data: challenge, isLoading } = useQuery({
     queryKey: ["daily_challenge", todayISO()],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("daily_challenges")
-        .select("id, day, phrase, correct_option, options, explanation")
-        .eq("day", todayISO())
-        .maybeSingle();
-      if (error) throw error;
-      return data as Challenge | null;
-    },
+    queryFn: () => getDailyChallengeFn({ data: { day: todayISO() } }),
   });
 
+  const getStreakFn = useServerFn(getChallengeStreak);
   const { data: streakData } = useQuery({
     queryKey: ["challenge_streak", anonId],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_streak", { _anon_id: anonId });
-      if (error) throw error;
-      const row = (data ?? [])[0];
-      return row ? { streak: row.streak ?? 0, lastPlayed: row.last_played } : { streak: 0, lastPlayed: null };
-    },
+    queryFn: () => getStreakFn({ data: { anonId } }),
   });
 
   const streak = streakData?.streak ?? 0;
@@ -57,15 +38,10 @@ export function ChallengeSection() {
     }
   }, [challenge, lastPlayed]);
 
+  const upsertStreakFn = useServerFn(upsertChallengeStreak);
   const saveStreak = useMutation({
-    mutationFn: async ({ streak, lastPlayed }: { streak: number; lastPlayed: string }) => {
-      const { error } = await supabase.rpc("upsert_streak", {
-        _anon_id: anonId,
-        _streak: streak,
-        _last_played: lastPlayed,
-      });
-      if (error) throw error;
-    },
+    mutationFn: ({ streak, lastPlayed }: { streak: number; lastPlayed: string }) =>
+      upsertStreakFn({ data: { anonId, streak, lastPlayed } }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["challenge_streak", anonId] }),
   });
 

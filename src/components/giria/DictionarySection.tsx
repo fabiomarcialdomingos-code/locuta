@@ -1,24 +1,12 @@
 import { useMemo, useState } from "react";
 import { BookOpen, Search, ThumbsUp, ChevronDown, MapPin, ShieldCheck, ScrollText } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
+import { getDictionaryWords, getMyDictionaryLikes, toggleDictionaryLike } from "@/lib/dictionary.functions";
 import { getAnonId } from "@/lib/anon-id";
 
 const hot = ["Mermão", "Oxente", "Brabo", "Visse", "Trem", "Arretado", "Pô", "Bah"];
-
-type Word = {
-  id: string;
-  word: string;
-  region: string;
-  state_uf: string | null;
-  meaning: string;
-  example: string | null;
-  likes_count: number;
-  locuta_confidence: number | null;
-  locuta_origem: string | null;
-  locuta_validated: boolean | null;
-};
 
 const HISTORIA_PREVIEW_LEN = 130;
 
@@ -45,17 +33,7 @@ export function DictionarySection() {
 
   const { data: words = [], isLoading } = useQuery({
     queryKey: ["dictionary_words"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("dictionary_words")
-        .select(
-          "id, word, region, state_uf, meaning, example, likes_count, locuta_confidence, locuta_origem, locuta_validated",
-        )
-        .order("likes_count", { ascending: false })
-        .order("word", { ascending: true });
-      if (error) throw error;
-      return data as Word[];
-    },
+    queryFn: () => getDictionaryWords(),
   });
 
   const toggleHistoria = (id: string) => {
@@ -67,24 +45,16 @@ export function DictionarySection() {
     });
   };
 
+  const getMyLikesFn = useServerFn(getMyDictionaryLikes);
   const { data: likedIds = [] } = useQuery({
     queryKey: ["dictionary_likes", anonId],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("my_dictionary_likes", { _anon_id: anonId });
-      if (error) throw error;
-      return (data ?? []).map((r: { word_id: string }) => r.word_id);
-    },
+    queryFn: () => getMyLikesFn({ data: { anonId } }),
   });
   const liked = useMemo(() => new Set(likedIds), [likedIds]);
 
+  const toggleLikeFn = useServerFn(toggleDictionaryLike);
   const toggleLike = useMutation({
-    mutationFn: async (wordId: string) => {
-      const { error } = await supabase.rpc("toggle_dictionary_like", {
-        _word_id: wordId,
-        _anon_id: anonId,
-      });
-      if (error) throw error;
-    },
+    mutationFn: (wordId: string) => toggleLikeFn({ data: { wordId, anonId } }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["dictionary_words"] });
       qc.invalidateQueries({ queryKey: ["dictionary_likes", anonId] });

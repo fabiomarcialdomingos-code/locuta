@@ -3,8 +3,16 @@ import { Send, Loader2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 
-import { supabase } from "@/integrations/supabase/client";
+import {
+  getJokes,
+  getDailyPoll,
+  getPollVotes,
+  votePoll,
+  getInteractions,
+  submitInteraction,
+} from "@/lib/feed.functions";
 import { getAnonId, TODAY_POLL, TODAY_INTERACTION_PROMPT } from "@/lib/anon-id";
 
 const FALLBACK_POLL_OPTIONS = ["Mano", "Mermão", "Meu rei", "Tchê"];
@@ -45,15 +53,7 @@ export function FeedSection() {
   // Piadas do dia (banco)
   const jokesQuery = useQuery({
     queryKey: ["jokes"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("jokes")
-        .select("id, text")
-        .eq("is_active", true)
-        .order("created_at", { ascending: true });
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () => getJokes(),
   });
 
   const allJokes = jokesQuery.data ?? [];
@@ -69,17 +69,10 @@ export function FeedSection() {
 
   // Enquete da semana (banco)
   const pollWeekStart = weekStartISO();
+  const getDailyPollFn = useServerFn(getDailyPoll);
   const pollQuery = useQuery({
     queryKey: ["daily_poll", pollWeekStart],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("daily_polls")
-        .select("question, options")
-        .eq("week_start", pollWeekStart)
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
+    queryFn: () => getDailyPollFn({ data: { weekStart: pollWeekStart } }),
   });
 
   const pollQuestion = pollQuery.data?.question ?? TODAY_POLL.question;
@@ -89,16 +82,10 @@ export function FeedSection() {
   );
 
   // Poll data
+  const getPollVotesFn = useServerFn(getPollVotes);
   const votesQuery = useQuery({
     queryKey: ["poll_votes", pollWeekStart],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("poll_votes")
-        .select("option, anon_id")
-        .eq("day", pollWeekStart);
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () => getPollVotesFn({ data: { weekStart: pollWeekStart } }),
   });
 
   const { counts, total, myVote } = useMemo(() => {
@@ -114,13 +101,9 @@ export function FeedSection() {
     return { counts, total: rows.length, myVote: mine };
   }, [votesQuery.data, anonId]);
 
+  const votePollFn = useServerFn(votePoll);
   const voteMutation = useMutation({
-    mutationFn: async (option: string) => {
-      const { error } = await supabase
-        .from("poll_votes")
-        .insert({ option, anon_id: anonId, day: pollWeekStart });
-      if (error) throw error;
-    },
+    mutationFn: (option: string) => votePollFn({ data: { option, anonId, weekStart: pollWeekStart } }),
     onSuccess: () => {
       toast.success("Voto registrado!");
       qc.invalidateQueries({ queryKey: ["poll_votes", pollWeekStart] });
@@ -132,30 +115,18 @@ export function FeedSection() {
   });
 
   // Interactions
+  const getInteractionsFn = useServerFn(getInteractions);
   const interactionsQuery = useQuery({
     queryKey: ["interactions", todayISO()],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("interactions")
-        .select("response, created_at")
-        .eq("day", todayISO())
-        .order("created_at", { ascending: false })
-        .limit(5);
-      if (error) throw error;
-      return data ?? [];
-    },
+    queryFn: () => getInteractionsFn({ data: { day: todayISO() } }),
   });
 
+  const submitInteractionFn = useServerFn(submitInteraction);
   const interactionMutation = useMutation({
-    mutationFn: async (text: string) => {
-      const { error } = await supabase.from("interactions").insert({
-        response: text,
-        prompt: TODAY_INTERACTION_PROMPT,
-        anon_id: anonId,
-        day: todayISO(),
-      });
-      if (error) throw error;
-    },
+    mutationFn: (text: string) =>
+      submitInteractionFn({
+        data: { response: text, prompt: TODAY_INTERACTION_PROMPT, anonId, day: todayISO() },
+      }),
     onSuccess: () => {
       toast.success("Resposta enviada!");
       setResponse("");

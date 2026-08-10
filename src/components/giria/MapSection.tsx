@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { MapPin, Search, ThumbsUp, ArrowLeft } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
+import { getDictionaryWords, getMyDictionaryLikes, toggleDictionaryLike } from "@/lib/dictionary.functions";
 import { getAnonId } from "@/lib/anon-id";
 import { BR_STATES } from "@/lib/br-states";
 
@@ -29,16 +30,6 @@ const REGION_LABELS: Record<string, { x: number; y: number }> = {
   CO: { x: 220, y: 240 },
   SE: { x: 340, y: 280 },
   S: { x: 250, y: 360 },
-};
-
-type Word = {
-  id: string;
-  word: string;
-  region: string;
-  state_uf: string | null;
-  meaning: string;
-  example: string | null;
-  likes_count: number;
 };
 
 function toneFor(region: string): string {
@@ -72,35 +63,19 @@ export function MapSection({ initialUf }: Props) {
 
   const { data: words = [], isLoading } = useQuery({
     queryKey: ["dictionary_words"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("dictionary_words")
-        .select("id, word, region, state_uf, meaning, example, likes_count")
-        .order("likes_count", { ascending: false })
-        .order("word", { ascending: true });
-      if (error) throw error;
-      return data as Word[];
-    },
+    queryFn: () => getDictionaryWords(),
   });
 
+  const getMyLikesFn = useServerFn(getMyDictionaryLikes);
   const { data: likedIds = [] } = useQuery({
     queryKey: ["dictionary_likes", anonId],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("my_dictionary_likes", { _anon_id: anonId });
-      if (error) throw error;
-      return (data ?? []).map((r: { word_id: string }) => r.word_id);
-    },
+    queryFn: () => getMyLikesFn({ data: { anonId } }),
   });
   const liked = useMemo(() => new Set(likedIds), [likedIds]);
 
+  const toggleLikeFn = useServerFn(toggleDictionaryLike);
   const toggleLike = useMutation({
-    mutationFn: async (wordId: string) => {
-      const { error } = await supabase.rpc("toggle_dictionary_like", {
-        _word_id: wordId,
-        _anon_id: anonId,
-      });
-      if (error) throw error;
-    },
+    mutationFn: (wordId: string) => toggleLikeFn({ data: { wordId, anonId } }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["dictionary_words"] });
       qc.invalidateQueries({ queryKey: ["dictionary_likes", anonId] });
