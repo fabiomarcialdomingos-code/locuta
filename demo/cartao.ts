@@ -8,6 +8,7 @@ function mostrar(mensagem: string, imagem?: string) {
   const d = document.createElement("dialog");
   d.className =
     "m-auto max-h-[92dvh] w-[min(420px,92vw)] overflow-auto rounded-2xl bg-white p-5 text-onyx backdrop:bg-black/60";
+  d.style.margin = "auto";
   const titulo = document.createElement("h2");
   titulo.className = "text-lg";
   titulo.textContent = "É isto que vai para o WhatsApp";
