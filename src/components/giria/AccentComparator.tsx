@@ -30,7 +30,9 @@ async function copyText(text: string) {
 export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) {
   const [phrase, setPhrase] = useState(initialPhrase?.slice(0, MAX_LEN) || "E aí, beleza?");
   const [mode, setMode] = useState<TranslatorMode>("default");
-  const [results, setResults] = useState<{ accentId: SotaqueId; label: string; emoji: string; text: string }[]>([]);
+  const [results, setResults] = useState<
+    { accentId: SotaqueId; label: string; emoji: string; text: string }[]
+  >([]);
   const translateFn = useServerFn(translatePhrase);
   const anonId = getAnonId();
 
@@ -39,9 +41,11 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
       const rows = await Promise.all(
         COMPARE_ACCENT_IDS.map(async (accentId) => {
           const sotaque = SOTAQUES.find((s) => s.id === accentId)!;
-          const res = await translateFn({ data: { phrase: input.phrase, accentId, mode: input.mode, anonId } });
+          const res = await translateFn({
+            data: { phrase: input.phrase, accentId, mode: input.mode, anonId },
+          });
           return { accentId, label: sotaque.label, emoji: sotaque.emoji, text: res.translated };
-        })
+        }),
       );
       return rows;
     },
@@ -73,7 +77,9 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
             <Split className="h-5 w-5" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-lg md:text-xl font-extrabold text-ink-900">Comparador de Sotaques</h2>
+            <h2 className="text-lg md:text-xl font-extrabold text-ink-900">
+              Comparador de Sotaques
+            </h2>
             <p className="text-[13px] text-ink-500">
               Veja como a mesma frase soa em diferentes cantos do Brasil — de uma só vez.
             </p>
@@ -98,7 +104,9 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
               placeholder="Digite uma frase para comparar..."
               className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-purple/30"
             />
-            <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold ${remaining < 20 ? "text-red-500" : "text-ink-300"}`}>
+            <span
+              className={`absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold ${remaining < 20 ? "text-red-500" : "text-ink-300"}`}
+            >
               {remaining}
             </span>
           </div>
@@ -120,7 +128,11 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
               disabled={mutation.isPending}
               className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-onyx px-5 py-2.5 text-sm font-extrabold text-white shadow-soft hover:bg-onyx/90 disabled:opacity-60"
             >
-              {mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Split className="w-4 h-4" />}
+              {mutation.isPending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Split className="w-4 h-4" />
+              )}
               Comparar sotaques
             </button>
           </div>
@@ -130,10 +142,14 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
       {results.length > 0 && (
         <div className="card-gradient rounded-2xl p-5 md:p-6 shadow-card">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-base md:text-lg font-extrabold text-ink-900">Resultado da comparação</h3>
+            <h3 className="text-base md:text-lg font-extrabold text-ink-900">
+              Resultado da comparação
+            </h3>
             <div className="flex items-center gap-2">
               <button
-                onClick={() => copyText(results.map((r) => `${r.emoji} ${r.label}: ${r.text}`).join("\n"))}
+                onClick={() =>
+                  copyText(results.map((r) => `${r.emoji} ${r.label}: ${r.text}`).join("\n"))
+                }
                 className="p-2 rounded-lg bg-surface border border-border text-ink-500 hover:text-purple transition-colors"
                 title="Copiar comparação"
               >
@@ -156,7 +172,9 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
                 className="bg-surface rounded-xl border border-border p-4 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-200"
               >
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-lg" aria-hidden="true">{r.emoji}</span>
+                  <span className="text-lg" aria-hidden="true">
+                    {r.emoji}
+                  </span>
                   <span className="text-sm font-extrabold text-ink-900">{r.label}</span>
                 </div>
                 <p className="text-sm text-ink-700 leading-relaxed">{r.text}</p>

@@ -8,6 +8,7 @@ import {
   type SotaqueId,
   type TranslatorMode,
 } from "./br-states";
+import { hojeISO } from "./dia";
 
 const SotaqueEnum = z.enum(SOTAQUES.map((s) => s.id) as [SotaqueId, ...SotaqueId[]]);
 const ModeEnum = z.enum(TRANSLATOR_MODES.map((m) => m.id) as [TranslatorMode, ...TranslatorMode[]]);
@@ -24,7 +25,9 @@ export const translatePhrase = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { phrase, accentId, mode, anonId } = data;
     const normalized = normalizePhrase(phrase);
-    const today = new Date().toISOString().slice(0, 10);
+    // Versão 2 das palavras de cada estado: não reaproveita traduções antigas.
+    const chaveCache = `${accentId}:2`;
+    const today = hojeISO();
 
     const { sql } = await import("@/lib/db.server");
     const { MODE_INSTRUCTIONS, ACCENT_HINT, bumpUsage } = await import("./translator.server");
@@ -42,7 +45,7 @@ export const translatePhrase = createServerFn({ method: "POST" })
     // 2) Cache lookup.
     const [cached] = await sql`
       SELECT translated, source FROM site_translations
-      WHERE phrase_normalized = ${normalized} AND accent_id = ${accentId} AND mode = ${mode}
+      WHERE phrase_normalized = ${normalized} AND accent_id = ${chaveCache} AND mode = ${mode}
     `;
 
     if (cached) {
@@ -66,10 +69,9 @@ export const translatePhrase = createServerFn({ method: "POST" })
       `Traduza a frase original mantendo o mesmo sentido. Limite: 240 caracteres.`,
       `Responda APENAS a frase traduzida — sem aspas, sem prefixo, sem explicação.`,
     ].join("\n");
-    const userPrompt = [
-      `Frase original: "${phrase}"`,
-      `Sotaque destino: ${accentLabel}`,
-    ].join("\n");
+    const userPrompt = [`Frase original: "${phrase}"`, `Sotaque destino: ${accentLabel}`].join(
+      "\n",
+    );
 
     let translated = "";
     try {
@@ -114,7 +116,7 @@ export const translatePhrase = createServerFn({ method: "POST" })
     // 4) Cache + usage.
     await sql`
       INSERT INTO site_translations (phrase_normalized, accent_id, mode, original, translated, source)
-      VALUES (${normalized}, ${accentId}, ${mode}, ${phrase}, ${translated}, 'ai')
+      VALUES (${normalized}, ${chaveCache}, ${mode}, ${phrase}, ${translated}, 'ai')
       ON CONFLICT (phrase_normalized, accent_id, mode) DO NOTHING
     `;
     await bumpUsage(sql, anonId, today);

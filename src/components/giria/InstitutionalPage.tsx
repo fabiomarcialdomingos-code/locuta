@@ -8,7 +8,7 @@ interface Props {
 
 export function InstitutionalPage({ title, emoji, children }: Props) {
   return (
-    <main className="card-surface soft-shadow rounded-[20px] p-6 md:p-10">
+    <article className="card-surface soft-shadow rounded-[20px] p-6 md:p-10">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center gap-3 mb-6">
           <div
@@ -23,6 +23,6 @@ export function InstitutionalPage({ title, emoji, children }: Props) {
           {children}
         </div>
       </div>
-    </main>
+    </article>
   );
 }

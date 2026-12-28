@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { BR_STATES } from "@/lib/br-states";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = `${SITE_URL}`;
@@ -12,6 +13,11 @@ interface SitemapEntry {
 
 const entries: SitemapEntry[] = [
   { path: "/", changefreq: "daily", priority: "1.0" },
+  { path: "/hoje", changefreq: "daily", priority: "0.9" },
+  { path: "/teste", changefreq: "monthly", priority: "0.9" },
+  { path: "/desafio", changefreq: "daily", priority: "0.8" },
+  { path: "/mapa", changefreq: "weekly", priority: "0.7" },
+  { path: "/comparar", changefreq: "monthly", priority: "0.5" },
   { path: "/tradutor", changefreq: "weekly", priority: "0.9" },
   { path: "/dicionario", changefreq: "weekly", priority: "0.9" },
   { path: "/sugestoes", changefreq: "weekly", priority: "0.7" },
@@ -25,7 +31,17 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls = entries.map((e) =>
+        const { buscarGirias } = await import("@/lib/dictionary.server");
+        const girias = await buscarGirias();
+        const todas: SitemapEntry[] = [
+          ...entries,
+          ...BR_STATES.map((e) => ({ path: `/mapa/${e.uf}`, priority: "0.6" })),
+          ...[...new Set(girias.map((g) => g.slug))].map((slug) => ({
+            path: `/giria/${slug}`,
+            priority: "0.6",
+          })),
+        ];
+        const urls = todas.map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,

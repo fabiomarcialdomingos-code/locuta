@@ -1,0 +1,1654 @@
+[
+  {
+    "slug": "abara",
+    "palavra": "Abará",
+    "ufs": ["BA"],
+    "significado": "Massa de feijão-fradinho cozida na folha de bananeira",
+    "exemplo": "Prefiro abará a acarajé."
+  },
+  {
+    "slug": "abirobado",
+    "palavra": "Abirobado",
+    "ufs": ["CE", "PE", "PB"],
+    "significado": "Meio doido, sem juízo",
+    "exemplo": "Só um abirobado sai nesse sol sem chapéu."
+  },
+  {
+    "slug": "alma-sebosa",
+    "palavra": "Alma sebosa",
+    "ufs": ["PE"],
+    "significado": "Pessoa ruim, de mau-caráter",
+    "exemplo": "Aquele golpista é uma alma sebosa."
+  },
+  {
+    "slug": "amostrado",
+    "palavra": "Amostrado",
+    "ufs": ["AL", "PE", "PB", "SE", "RN"],
+    "significado": "Que gosta de se exibir",
+    "exemplo": "Comprou o tênis e já ficou todo amostrado."
+  },
+  {
+    "slug": "aneim",
+    "palavra": "Anêim",
+    "ufs": ["GO", "MG"],
+    "significado": "Ah, não! Reclamação com preguiça",
+    "exemplo": "Anêim, já tenho que levantar?"
+  },
+  {
+    "slug": "aperreio",
+    "palavra": "Aperreio",
+    "ufs": ["AL", "PE", "PB", "CE", "RN", "SE"],
+    "significado": "Aflição, preocupação",
+    "exemplo": "Foi um aperreio achar o documento."
+  },
+  {
+    "slug": "apiar",
+    "palavra": "Apiar",
+    "ufs": ["GO", "MG"],
+    "significado": "Descer do carro ou do cavalo",
+    "exemplo": "Vamos apiar e tomar um café."
+  },
+  {
+    "slug": "arengar",
+    "palavra": "Arengar",
+    "ufs": ["RN", "PB", "PE", "CE", "AL"],
+    "significado": "Brigar por bobagem, implicar",
+    "exemplo": "Parem de arengar aí atrás!"
+  },
+  {
+    "slug": "arre-egua",
+    "palavra": "Arre égua",
+    "ufs": ["CE"],
+    "significado": "Exclamação de susto ou impaciência",
+    "exemplo": "Arre égua, essa fila não anda!"
+  },
+  {
+    "slug": "arreda",
+    "palavra": "Arreda",
+    "ufs": ["MG", "GO"],
+    "significado": "Afaste, chegue para o lado",
+    "exemplo": "Arreda um cadim pra eu sentar."
+  },
+  {
+    "slug": "arretado",
+    "palavra": "Arretado",
+    "ufs": ["PE", "PB", "AL", "CE", "BA", "RN", "SE"],
+    "significado": "Muito bom; ou muito irritado, conforme o tom",
+    "exemplo": "Que livro arretado!"
+  },
+  {
+    "slug": "arrodear",
+    "palavra": "Arrodear",
+    "ufs": ["PE", "PB", "AL", "RN", "SE", "BA"],
+    "significado": "Dar a volta, contornar",
+    "exemplo": "A ponte fechou, tem que arrodear."
+  },
+  {
+    "slug": "arrombassi",
+    "palavra": "Arrombassi",
+    "ufs": ["SC"],
+    "significado": "Mandou muito bem, acertou em cheio",
+    "exemplo": "Arrombassi no presente!"
+  },
+  {
+    "slug": "arrumacao",
+    "palavra": "Arrumação",
+    "ufs": ["PI", "CE", "MA"],
+    "significado": "Situação esquisita, invenção de moda",
+    "exemplo": "Que arrumação é essa no meio da sala?"
+  },
+  {
+    "slug": "ate-o-tucupi",
+    "palavra": "Até o tucupi",
+    "ufs": ["AM", "PA"],
+    "significado": "Cheio até o limite",
+    "exemplo": "Comi até o tucupi e ainda pedi sobremesa."
+  },
+  {
+    "slug": "atucanado",
+    "palavra": "Atucanado",
+    "ufs": ["RS"],
+    "significado": "Cheio de preocupação ou de serviço",
+    "exemplo": "Ando atucanado com as provas."
+  },
+  {
+    "slug": "avexado",
+    "palavra": "Avexado",
+    "ufs": ["CE", "PE", "PB", "RN", "PI", "BA"],
+    "significado": "Apressado, afobado",
+    "exemplo": "Não fica avexado que dá tempo."
+  },
+  {
+    "slug": "azuado",
+    "palavra": "Azuado",
+    "ufs": ["SE", "BA", "AL"],
+    "significado": "Zonzo, atordoado com barulho",
+    "exemplo": "Saí do show azuado."
+  },
+  {
+    "slug": "bagual",
+    "palavra": "Bagual",
+    "ufs": ["RS"],
+    "significado": "Muito bom, forte, impressionante",
+    "exemplo": "Que gol bagual!"
+  },
+  {
+    "slug": "bah",
+    "palavra": "Bah",
+    "ufs": ["RS"],
+    "significado": "Exclamação para tudo: susto, pena, alegria",
+    "exemplo": "Bah, que notícia boa!"
+  },
+  {
+    "slug": "baixaria",
+    "palavra": "Baixaria",
+    "ufs": ["AC"],
+    "significado": "Prato de cuscuz, carne moída, ovo e tomate",
+    "exemplo": "No mercado de Rio Branco, peça uma baixaria."
+  },
+  {
+    "slug": "balada",
+    "palavra": "Balada",
+    "ufs": ["SP", "PR"],
+    "significado": "Festa noturna, casa de dança",
+    "exemplo": "A balada acabou de manhã."
+  },
+  {
+    "slug": "banzeiro",
+    "palavra": "Banzeiro",
+    "ufs": ["AM", "PA", "AP"],
+    "significado": "Ondas que o barco provoca no rio",
+    "exemplo": "O banzeiro quase virou a canoa."
+  },
+  {
+    "slug": "barreado",
+    "palavra": "Barreado",
+    "ufs": ["PR"],
+    "significado": "Carne cozida por horas em panela vedada",
+    "exemplo": "Fomos a Morretes comer barreado."
+  },
+  {
+    "slug": "barril",
+    "palavra": "Barril",
+    "ufs": ["BA"],
+    "significado": "Difícil, perigoso ou incrível",
+    "exemplo": "Essa prova foi barril."
+  },
+  {
+    "slug": "barril-dobrado",
+    "palavra": "Barril dobrado",
+    "ufs": ["BA"],
+    "significado": "Difícil demais, o dobro do normal",
+    "exemplo": "Subir a ladeira de salto é barril dobrado."
+  },
+  {
+    "slug": "benca",
+    "palavra": "Bença",
+    "ufs": ["AL", "SE", "PE", "BA", "PB"],
+    "significado": "Pedido de bênção aos mais velhos",
+    "exemplo": "Bença, vó!"
+  },
+  {
+    "slug": "beradeiro",
+    "palavra": "Beradeiro",
+    "ufs": ["RO", "AC", "AM"],
+    "significado": "Quem vive na beira do rio",
+    "exemplo": "O avô dele é beradeiro e conhece cada curva."
+  },
+  {
+    "slug": "berbigao",
+    "palavra": "Berbigão",
+    "ufs": ["SC"],
+    "significado": "Molusco pequeno da praia, comido no pirão",
+    "exemplo": "Catamos berbigão na maré baixa."
+  },
+  {
+    "slug": "bexiga",
+    "palavra": "Bexiga",
+    "ufs": ["PB", "PE"],
+    "significado": "Palavra para reclamar ou reforçar",
+    "exemplo": "Que calor da bexiga!"
+  },
+  {
+    "slug": "bexiga-de-festa",
+    "palavra": "Bexiga de festa",
+    "ufs": ["SP", "PR"],
+    "significado": "Balão de ar para enfeitar aniversário",
+    "exemplo": "Faltou encher as bexigas de festa."
+  },
+  {
+    "slug": "bexiga-lixa",
+    "palavra": "Bexiga lixa",
+    "ufs": ["PB"],
+    "significado": "Exclamação de raiva ou de espanto",
+    "exemplo": "Bexiga lixa, perdi o ônibus!"
+  },
+  {
+    "slug": "bico",
+    "palavra": "Bico",
+    "ufs": ["SP"],
+    "significado": "Trabalho temporário",
+    "exemplo": "Ele faz bico de garçom."
+  },
+  {
+    "slug": "bigu",
+    "palavra": "Bigu",
+    "ufs": ["PE", "PB", "AL"],
+    "significado": "Carona",
+    "exemplo": "Me dá um bigu até a praça?"
+  },
+  {
+    "slug": "bolado",
+    "palavra": "Bolado",
+    "ufs": ["RJ"],
+    "significado": "Chateado ou preocupado",
+    "exemplo": "Fiquei bolado com aquela mensagem."
+  },
+  {
+    "slug": "bolicho",
+    "palavra": "Bolicho",
+    "ufs": ["RS", "MS"],
+    "significado": "Pequeno armazém de beira de estrada",
+    "exemplo": "Parei no bolicho para comprar erva."
+  },
+  {
+    "slug": "botar-boneco",
+    "palavra": "Botar boneco",
+    "ufs": ["CE"],
+    "significado": "Criar confusão, fazer escândalo",
+    "exemplo": "Ela botou boneco porque o pedido atrasou."
+  },
+  {
+    "slug": "boy",
+    "palavra": "Boy",
+    "ufs": ["RN"],
+    "significado": "Pessoa qualquer; rapaz, cara",
+    "exemplo": "Boy, que história é essa?"
+  },
+  {
+    "slug": "brocado",
+    "palavra": "Brocado",
+    "ufs": ["AM", "PA", "AC", "RO"],
+    "significado": "Morrendo de fome",
+    "exemplo": "Vamos almoçar que eu estou brocado."
+  },
+  {
+    "slug": "brocar",
+    "palavra": "Brocar",
+    "ufs": ["BA"],
+    "significado": "Arrasar, fazer muito bem feito",
+    "exemplo": "Ela brocou na apresentação."
+  },
+  {
+    "slug": "buzu",
+    "palavra": "Buzu",
+    "ufs": ["BA"],
+    "significado": "Ônibus",
+    "exemplo": "O buzu passou lotado."
+  },
+  {
+    "slug": "cabrunco",
+    "palavra": "Cabrunco",
+    "ufs": ["SE", "RJ"],
+    "significado": "Palavra usada para praguejar ou exclamar",
+    "exemplo": "Que cabrunco é esse no meu quintal?"
+  },
+  {
+    "slug": "cabuloso",
+    "palavra": "Cabuloso",
+    "ufs": ["PE", "MG", "DF", "SP"],
+    "significado": "Impressionante, para o bem ou para o mal",
+    "exemplo": "O final do filme é cabuloso."
+  },
+  {
+    "slug": "cadim",
+    "palavra": "Cadim",
+    "ufs": ["MG"],
+    "significado": "Um pouquinho",
+    "exemplo": "Põe só um cadim de açúcar."
+  },
+  {
+    "slug": "cair-os-butia-do-bolso",
+    "palavra": "Cair os butiá do bolso",
+    "ufs": ["RS"],
+    "significado": "Ficar muito espantado",
+    "exemplo": "Vi o preço e me caíram os butiá do bolso."
+  },
+  {
+    "slug": "cajuina",
+    "palavra": "Cajuína",
+    "ufs": ["PI", "CE"],
+    "significado": "Bebida clara e doce feita de caju",
+    "exemplo": "Traz uma cajuína bem gelada."
+  },
+  {
+    "slug": "camelo",
+    "palavra": "Camelo",
+    "ufs": ["DF", "RJ"],
+    "significado": "Bicicleta",
+    "exemplo": "Fui de camelo até a Asa Norte."
+  },
+  {
+    "slug": "candango",
+    "palavra": "Candango",
+    "ufs": ["DF"],
+    "significado": "Trabalhador que ergueu a capital",
+    "exemplo": "Meu avô foi candango."
+  },
+  {
+    "slug": "cao",
+    "palavra": "Caô",
+    "ufs": ["RJ"],
+    "significado": "Mentira, conversa fiada",
+    "exemplo": "Isso é caô, ele nem estava lá."
+  },
+  {
+    "slug": "capar-o-gato",
+    "palavra": "Capar o gato",
+    "ufs": ["GO", "TO", "MA"],
+    "significado": "Ir embora",
+    "exemplo": "Está tarde, vou capar o gato."
+  },
+  {
+    "slug": "capaz",
+    "palavra": "Capaz",
+    "ufs": ["RS", "PR", "SC"],
+    "significado": "Imagina! De jeito nenhum!",
+    "exemplo": "Incomodar? Capaz!"
+  },
+  {
+    "slug": "capiau",
+    "palavra": "Capiau",
+    "ufs": ["MG", "SP"],
+    "significado": "Pessoa da roça, caipira",
+    "exemplo": "Meu tio é capiau e faz o melhor queijo."
+  },
+  {
+    "slug": "carapana",
+    "palavra": "Carapanã",
+    "ufs": ["AM", "PA", "AC", "AP", "RO", "RR"],
+    "significado": "Mosquito que pica à noite",
+    "exemplo": "Fecha a janela que está entrando carapanã."
+  },
+  {
+    "slug": "carpir-um-lote",
+    "palavra": "Carpir um lote",
+    "ufs": ["PR", "SP"],
+    "significado": "Arrumar o que fazer, ir trabalhar",
+    "exemplo": "Vai carpir um lote em vez de reclamar!"
+  },
+  {
+    "slug": "casquinha-de-siri",
+    "palavra": "Casquinha de siri",
+    "ufs": ["MA", "BA", "SE"],
+    "significado": "Siri desfiado servido na casca",
+    "exemplo": "Pedimos casquinha de siri na praia."
+  },
+  {
+    "slug": "ce-besta",
+    "palavra": "Cê besta",
+    "ufs": ["MG"],
+    "significado": "Imagina! Que nada!",
+    "exemplo": "Cê besta, não precisava trazer presente."
+  },
+  {
+    "slug": "chambari",
+    "palavra": "Chambari",
+    "ufs": ["TO"],
+    "significado": "Cozido de carne do músculo com osso",
+    "exemplo": "Na feira de Palmas tem chambari."
+  },
+  {
+    "slug": "chineque",
+    "palavra": "Chineque",
+    "ufs": ["SC", "PR"],
+    "significado": "Pão doce em espiral com farofa",
+    "exemplo": "Um chineque e um café preto."
+  },
+  {
+    "slug": "chipa",
+    "palavra": "Chipa",
+    "ufs": ["MS"],
+    "significado": "Pãozinho de queijo em forma de ferradura",
+    "exemplo": "Comprei chipa quentinha na rodoviária."
+  },
+  {
+    "slug": "coe",
+    "palavra": "Coé",
+    "ufs": ["RJ"],
+    "significado": "Qual é? Saudação ou cobrança",
+    "exemplo": "Coé, sumiu por quê?"
+  },
+  {
+    "slug": "cole-de-mermo",
+    "palavra": "Colé de mermo",
+    "ufs": ["BA"],
+    "significado": "E aí, qual é a novidade?",
+    "exemplo": "Colé de mermo, tudo em paz?"
+  },
+  {
+    "slug": "comer-agua",
+    "palavra": "Comer água",
+    "ufs": ["BA"],
+    "significado": "Tomar bebida alcoólica",
+    "exemplo": "A turma foi comer água no Rio Vermelho."
+  },
+  {
+    "slug": "copo-lagoinha",
+    "palavra": "Copo lagoinha",
+    "ufs": ["MG"],
+    "significado": "Copo de vidro canelado de bar",
+    "exemplo": "Cerveja gelada no copo lagoinha."
+  },
+  {
+    "slug": "cuia",
+    "palavra": "Cuia",
+    "ufs": ["RS", "SC", "PR"],
+    "significado": "Recipiente do chimarrão",
+    "exemplo": "Passa a cuia, que é a tua vez."
+  },
+  {
+    "slug": "cunhanta",
+    "palavra": "Cunhantã",
+    "ufs": ["AM", "RR"],
+    "significado": "Menina, moça",
+    "exemplo": "A cunhantã passou de ano com nota boa."
+  },
+  {
+    "slug": "custoso",
+    "palavra": "Custoso",
+    "ufs": ["MG", "GO"],
+    "significado": "Difícil de lidar, levado",
+    "exemplo": "Esse menino é custoso demais."
+  },
+  {
+    "slug": "cuxa",
+    "palavra": "Cuxá",
+    "ufs": ["MA"],
+    "significado": "Molho de vinagreira servido com arroz",
+    "exemplo": "Arroz de cuxá e peixe frito, não precisa de mais nada."
+  },
+  {
+    "slug": "da-hora",
+    "palavra": "Da hora",
+    "ufs": ["SP"],
+    "significado": "Muito legal",
+    "exemplo": "Esse lugar é da hora."
+  },
+  {
+    "slug": "damurida",
+    "palavra": "Damurida",
+    "ufs": ["RR"],
+    "significado": "Caldo indígena de peixe com muita pimenta",
+    "exemplo": "A damurida estava tão forte que chorei."
+  },
+  {
+    "slug": "dar-fe",
+    "palavra": "Dar fé",
+    "ufs": ["PI", "CE", "PB", "RN", "PE"],
+    "significado": "Perceber, notar",
+    "exemplo": "Quando dei fé, já era meia-noite."
+  },
+  {
+    "slug": "dar-o-prego",
+    "palavra": "Dar o prego",
+    "ufs": ["CE", "PI", "RN"],
+    "significado": "Parar de funcionar, enguiçar",
+    "exemplo": "O carro deu o prego na subida."
+  },
+  {
+    "slug": "dar-rata",
+    "palavra": "Dar rata",
+    "ufs": ["GO"],
+    "significado": "Cometer uma gafe",
+    "exemplo": "Dei rata e troquei o nome da noiva."
+  },
+  {
+    "slug": "dazumbanho",
+    "palavra": "Dazumbanho",
+    "ufs": ["SC"],
+    "significado": "Você arrasa, manda muito bem",
+    "exemplo": "Dazumbanho nessa tainha, hein!"
+  },
+  {
+    "slug": "de-bubuia",
+    "palavra": "De bubuia",
+    "ufs": ["AM", "PA"],
+    "significado": "Boiando, à toa, sem pressa",
+    "exemplo": "Passei o domingo de bubuia no rio."
+  },
+  {
+    "slug": "de-rocha",
+    "palavra": "De rocha",
+    "ufs": ["AP", "PA", "AM", "AC"],
+    "significado": "É verdade, pode confiar",
+    "exemplo": "Vou sim, de rocha!"
+  },
+  {
+    "slug": "de-vereda",
+    "palavra": "De vereda",
+    "ufs": ["RS"],
+    "significado": "Imediatamente, de uma vez",
+    "exemplo": "Resolve isso de vereda."
+  },
+  {
+    "slug": "digoreste",
+    "palavra": "Digoreste",
+    "ufs": ["MT"],
+    "significado": "Muito bom, excelente",
+    "exemplo": "O peixe da minha avó é digoreste."
+  },
+  {
+    "slug": "djanho",
+    "palavra": "Djanho",
+    "ufs": ["PR"],
+    "significado": "Diabo, em tom de brincadeira",
+    "exemplo": "Que djanho aconteceu aqui?"
+  },
+  {
+    "slug": "egua",
+    "palavra": "Égua",
+    "ufs": ["PA", "AP"],
+    "significado": "Exclamação de espanto, alegria ou raiva, conforme o tom",
+    "exemplo": "Égua, que calor é esse!"
+  },
+  {
+    "slug": "eguas",
+    "palavra": "Éguas",
+    "ufs": ["MA"],
+    "significado": "Exclamação de surpresa, com um S no fim",
+    "exemplo": "Éguas, tu cresceste muito!"
+  },
+  {
+    "slug": "embacado",
+    "palavra": "Embaçado",
+    "ufs": ["SP"],
+    "significado": "Complicado, difícil",
+    "exemplo": "Estacionar aqui é embaçado."
+  },
+  {
+    "slug": "empadao",
+    "palavra": "Empadão",
+    "ufs": ["GO"],
+    "significado": "Torta individual com frango, linguiça e guariroba",
+    "exemplo": "O empadão de Goiás vale por um almoço."
+  },
+  {
+    "slug": "encanado",
+    "palavra": "Encanado",
+    "ufs": ["SP", "PR"],
+    "significado": "Preocupado com alguma ideia fixa",
+    "exemplo": "Fiquei encanado com o que ela disse."
+  },
+  {
+    "slug": "entrevero",
+    "palavra": "Entrevero",
+    "ufs": ["RS", "SC"],
+    "significado": "Confusão, mistura; e prato de carnes com pinhão",
+    "exemplo": "Deu um entrevero na fila."
+  },
+  {
+    "slug": "enxerido",
+    "palavra": "Enxerido",
+    "ufs": ["PB", "PE", "CE", "RN"],
+    "significado": "Que se mete onde não foi chamado",
+    "exemplo": "Que menino enxerido, ouvindo a conversa!"
+  },
+  {
+    "slug": "esbaforido",
+    "palavra": "Esbaforido",
+    "ufs": ["PB", "PE", "BA"],
+    "significado": "Sem fôlego, de tanta pressa",
+    "exemplo": "Chegou esbaforido, cinco minutos atrasado."
+  },
+  {
+    "slug": "espia-so",
+    "palavra": "Espia só",
+    "ufs": ["MG"],
+    "significado": "Olha só, repara",
+    "exemplo": "Espia só que lua bonita."
+  },
+  {
+    "slug": "espilicute",
+    "palavra": "Espilicute",
+    "ufs": ["CE"],
+    "significado": "Esperta, graciosa e cheia de vida",
+    "exemplo": "A menina é espilicute que só ela."
+  },
+  {
+    "slug": "estribado",
+    "palavra": "Estribado",
+    "ufs": ["CE", "PE", "PB", "RN"],
+    "significado": "Cheio de dinheiro",
+    "exemplo": "Recebeu o décimo terceiro e está estribado."
+  },
+  {
+    "slug": "farol",
+    "palavra": "Farol",
+    "ufs": ["SP"],
+    "significado": "O semáforo",
+    "exemplo": "Vira à direita no segundo farol."
+  },
+  {
+    "slug": "firmeza",
+    "palavra": "Firmeza",
+    "ufs": ["SP"],
+    "significado": "Tudo certo, combinado",
+    "exemplo": "Passo aí às oito, firmeza?"
+  },
+  {
+    "slug": "formou",
+    "palavra": "Formou",
+    "ufs": ["RJ"],
+    "significado": "Está combinado",
+    "exemplo": "Cinema hoje? Formou!"
+  },
+  {
+    "slug": "frescar",
+    "palavra": "Frescar",
+    "ufs": ["CE"],
+    "significado": "Brincar, fazer piada com alguém",
+    "exemplo": "Calma, eu estou só frescando contigo."
+  },
+  {
+    "slug": "fuleragem",
+    "palavra": "Fuleragem",
+    "ufs": ["PE", "CE", "RN", "PB"],
+    "significado": "Coisa sem valor ou brincadeira sem seriedade",
+    "exemplo": "Esse guarda-chuva é fuleragem."
+  },
+  {
+    "slug": "galego",
+    "palavra": "Galego",
+    "ufs": ["RN", "PE", "PB", "CE"],
+    "significado": "Pessoa loira ou de pele clara",
+    "exemplo": "Chama aquele galego de boné."
+  },
+  {
+    "slug": "garrado",
+    "palavra": "Garrado",
+    "ufs": ["MG"],
+    "significado": "Ocupado, preso em uma tarefa ou no trânsito",
+    "exemplo": "Tô garrado no serviço até tarde."
+  },
+  {
+    "slug": "gasosa",
+    "palavra": "Gasosa",
+    "ufs": ["PR", "SC"],
+    "significado": "Refrigerante",
+    "exemplo": "Uma gasosa de framboesa, por favor."
+  },
+  {
+    "slug": "gastura",
+    "palavra": "Gastura",
+    "ufs": ["BA", "MG", "ES", "GO", "CE"],
+    "significado": "Aflição, agonia no corpo",
+    "exemplo": "Unha no quadro me dá gastura."
+  },
+  {
+    "slug": "gauderio",
+    "palavra": "Gaudério",
+    "ufs": ["RS"],
+    "significado": "Gaúcho do campo, apegado às tradições",
+    "exemplo": "O gaudério chegou de bota e bombacha."
+  },
+  {
+    "slug": "ginga-com-tapioca",
+    "palavra": "Ginga com tapioca",
+    "ufs": ["RN"],
+    "significado": "Peixinho frito servido na goma de mandioca",
+    "exemplo": "Na Redinha, peça ginga com tapioca."
+  },
+  {
+    "slug": "guaipeca",
+    "palavra": "Guaipeca",
+    "ufs": ["RS", "SC"],
+    "significado": "Cachorro pequeno sem raça",
+    "exemplo": "O guaipeca dorme no sofá."
+  },
+  {
+    "slug": "guampa",
+    "palavra": "Guampa",
+    "ufs": ["MS", "RS"],
+    "significado": "Copo feito de chifre",
+    "exemplo": "Enche a guampa de gelo."
+  },
+  {
+    "slug": "hein-hein",
+    "palavra": "Hein hein",
+    "ufs": ["MA"],
+    "significado": "Concordância com deboche: é mesmo, né?",
+    "exemplo": "Hein hein, agora ele diz que não foi."
+  },
+  {
+    "slug": "ia",
+    "palavra": "Iá",
+    "ufs": ["ES"],
+    "significado": "Exclamação de espanto",
+    "exemplo": "Iá, você por aqui?"
+  },
+  {
+    "slug": "ilharga",
+    "palavra": "Ilharga",
+    "ufs": ["PA", "AP"],
+    "significado": "Bem ao lado",
+    "exemplo": "A padaria fica na ilharga da igreja."
+  },
+  {
+    "slug": "ingembrado",
+    "palavra": "Ingembrado",
+    "ufs": ["CE", "PB", "RN"],
+    "significado": "Torto, desajeitado",
+    "exemplo": "A estante ficou toda ingembrada."
+  },
+  {
+    "slug": "istepo",
+    "palavra": "Istepô",
+    "ufs": ["SC"],
+    "significado": "Pessoa danada, em tom de bronca ou carinho",
+    "exemplo": "Ô istepô, volta aqui!"
+  },
+  {
+    "slug": "isturdia",
+    "palavra": "Isturdia",
+    "ufs": ["TO", "GO", "MG"],
+    "significado": "Outro dia, um dia desses",
+    "exemplo": "Isturdia eu vi teu irmão na feira."
+  },
+  {
+    "slug": "ja-e",
+    "palavra": "Já é",
+    "ufs": ["RJ"],
+    "significado": "Combinado, fechado",
+    "exemplo": "Praia às nove? Já é!"
+  },
+  {
+    "slug": "jacu",
+    "palavra": "Jacu",
+    "ufs": ["MG", "SP", "PR"],
+    "significado": "Pessoa sem traquejo, desajeitada",
+    "exemplo": "Fiquei igual jacu olhando os prédios."
+  },
+  {
+    "slug": "jaguara",
+    "palavra": "Jaguara",
+    "ufs": ["PR", "SC"],
+    "significado": "Pessoa sem-vergonha, malandra; e cachorro sem raça",
+    "exemplo": "Esse jaguara me deve desde janeiro."
+  },
+  {
+    "slug": "japona",
+    "palavra": "Japona",
+    "ufs": ["PR", "SC"],
+    "significado": "Casaco grosso de frio",
+    "exemplo": "Leva a japona que vai gelar."
+  },
+  {
+    "slug": "kikao",
+    "palavra": "Kikão",
+    "ufs": ["AM"],
+    "significado": "Cachorro-quente",
+    "exemplo": "Comprei um kikão na praça."
+  },
+  {
+    "slug": "la-ele",
+    "palavra": "Lá ele",
+    "ufs": ["BA"],
+    "significado": "Eu não! Frase para escapar de duplo sentido",
+    "exemplo": "Sentou no molhado? Lá ele!"
+  },
+  {
+    "slug": "lagartear",
+    "palavra": "Lagartear",
+    "ufs": ["RS", "SC"],
+    "significado": "Ficar ao sol para se aquecer",
+    "exemplo": "Depois do almoço, vamos lagartear no pátio."
+  },
+  {
+    "slug": "laursa",
+    "palavra": "Laursa",
+    "ufs": ["PE"],
+    "significado": "Urso do Carnaval que pede dinheiro na rua",
+    "exemplo": "A laursa quer dinheiro, quem não dá é pirangueiro."
+  },
+  {
+    "slug": "leso",
+    "palavra": "Leso",
+    "ufs": ["AM", "PA"],
+    "significado": "Bobo, distraído",
+    "exemplo": "Deixa de ser leso, a porta está aberta."
+  },
+  {
+    "slug": "levou-o-farelo",
+    "palavra": "Levou o farelo",
+    "ufs": ["PA"],
+    "significado": "Deu-se mal, acabou",
+    "exemplo": "Foi teimar com a chefe e levou o farelo."
+  },
+  {
+    "slug": "liseira",
+    "palavra": "Liseira",
+    "ufs": ["PI", "CE", "MA"],
+    "significado": "Falta de dinheiro",
+    "exemplo": "Fim de mês é uma liseira danada."
+  },
+  {
+    "slug": "lomba",
+    "palavra": "Lomba",
+    "ufs": ["RS"],
+    "significado": "Ladeira, subida íngreme",
+    "exemplo": "A casa fica no alto da lomba."
+  },
+  {
+    "slug": "loque",
+    "palavra": "Loque",
+    "ufs": ["PR"],
+    "significado": "Bobo, tolo",
+    "exemplo": "Deixa de ser loque e escuta."
+  },
+  {
+    "slug": "maceta",
+    "palavra": "Maceta",
+    "ufs": ["AM"],
+    "significado": "Muito grande",
+    "exemplo": "Pescaram um tambaqui maceta."
+  },
+  {
+    "slug": "macho",
+    "palavra": "Macho",
+    "ufs": ["CE"],
+    "significado": "Jeito de chamar o amigo, qualquer que seja",
+    "exemplo": "Macho, tu não vai acreditar."
+  },
+  {
+    "slug": "macuxi",
+    "palavra": "Macuxi",
+    "ufs": ["RR"],
+    "significado": "Povo indígena e apelido carinhoso de quem é do estado",
+    "exemplo": "Boa Vista é terra de macuxi."
+  },
+  {
+    "slug": "maneiro",
+    "palavra": "Maneiro",
+    "ufs": ["RJ", "ES"],
+    "significado": "Legal, bacana",
+    "exemplo": "Que tênis maneiro!"
+  },
+  {
+    "slug": "manezinho",
+    "palavra": "Manezinho",
+    "ufs": ["SC"],
+    "significado": "Quem nasce na ilha de Florianópolis",
+    "exemplo": "O manezinho fala rápido e cantado."
+  },
+  {
+    "slug": "mangar",
+    "palavra": "Mangar",
+    "ufs": ["PB", "PE", "CE", "RN", "AL", "PI"],
+    "significado": "Zombar, rir de alguém",
+    "exemplo": "Não mangue do sotaque dos outros."
+  },
+  {
+    "slug": "marginal",
+    "palavra": "Marginal",
+    "ufs": ["SP"],
+    "significado": "Avenida que acompanha o rio",
+    "exemplo": "A marginal parou às seis da tarde."
+  },
+  {
+    "slug": "maria-isabel",
+    "palavra": "Maria Isabel",
+    "ufs": ["PI", "MA", "CE"],
+    "significado": "Arroz com carne de sol picada",
+    "exemplo": "Hoje o almoço é Maria Isabel."
+  },
+  {
+    "slug": "marinete",
+    "palavra": "Marinete",
+    "ufs": ["SE", "BA"],
+    "significado": "Ônibus antigo do interior",
+    "exemplo": "A marinete chegava com a poeira da estrada."
+  },
+  {
+    "slug": "marminino",
+    "palavra": "Marminino",
+    "ufs": ["CE", "PI", "MA"],
+    "significado": "Mas, menino! Exclamação de espanto",
+    "exemplo": "Marminino, isso são horas?"
+  },
+  {
+    "slug": "marmota",
+    "palavra": "Marmota",
+    "ufs": ["CE", "PI", "PB"],
+    "significado": "Coisa estranha ou roupa esquisita",
+    "exemplo": "Que marmota é essa que tu vestiu?"
+  },
+  {
+    "slug": "mas-bah",
+    "palavra": "Mas bah",
+    "ufs": ["RS"],
+    "significado": "O bah com reforço, para grandes espantos",
+    "exemplo": "Mas bah, que friaca!"
+  },
+  {
+    "slug": "mate-de-galao",
+    "palavra": "Mate de galão",
+    "ufs": ["RJ"],
+    "significado": "Chá gelado vendido nas areias da praia",
+    "exemplo": "Mate de galão com limão, por favor."
+  },
+  {
+    "slug": "mermao",
+    "palavra": "Mermão",
+    "ufs": ["RJ"],
+    "significado": "Meu irmão, forma de chamar o amigo",
+    "exemplo": "Mermão, que jogo foi aquele!"
+  },
+  {
+    "slug": "meter-o-pe",
+    "palavra": "Meter o pé",
+    "ufs": ["RJ", "ES"],
+    "significado": "Ir embora",
+    "exemplo": "Já é tarde, vou meter o pé."
+  },
+  {
+    "slug": "meu",
+    "palavra": "Meu",
+    "ufs": ["SP"],
+    "significado": "Forma de chamar qualquer pessoa",
+    "exemplo": "Ô meu, olha por onde anda!"
+  },
+  {
+    "slug": "meu-rei",
+    "palavra": "Meu rei",
+    "ufs": ["BA"],
+    "significado": "Forma simpática de chamar alguém",
+    "exemplo": "Diga aí, meu rei, vai querer o quê?"
+  },
+  {
+    "slug": "mina",
+    "palavra": "Mina",
+    "ufs": ["SP"],
+    "significado": "Moça, garota",
+    "exemplo": "Aquela mina toca bateria."
+  },
+  {
+    "slug": "mo",
+    "palavra": "Mó",
+    "ufs": ["RJ", "SP"],
+    "significado": "Muito, grande",
+    "exemplo": "Deu mó trabalho montar isso."
+  },
+  {
+    "slug": "mo-quirido",
+    "palavra": "Mô quirido",
+    "ufs": ["SC"],
+    "significado": "Meu querido, forma de chamar alguém",
+    "exemplo": "Mô quirido, o ônibus já passou."
+  },
+  {
+    "slug": "mofas-com-a-pomba-na-balaia",
+    "palavra": "Mofas com a pomba na balaia",
+    "ufs": ["SC"],
+    "significado": "Vai esperar sentado, porque não vai acontecer",
+    "exemplo": "Achas que ele paga? Mofas com a pomba na balaia."
+  },
+  {
+    "slug": "moi",
+    "palavra": "Mói",
+    "ufs": ["PB", "PE", "RN"],
+    "significado": "Porção, feixe, um tanto de coisas",
+    "exemplo": "Me dá um mói de coentro."
+  },
+  {
+    "slug": "moqueca",
+    "palavra": "Moqueca",
+    "ufs": ["ES", "BA"],
+    "significado": "Ensopado de peixe na panela de barro",
+    "exemplo": "Moqueca sem dendê, por favor."
+  },
+  {
+    "slug": "morgado",
+    "palavra": "Morgado",
+    "ufs": ["DF", "PE", "RN"],
+    "significado": "Sem energia, sem animação",
+    "exemplo": "Fiquei morgado depois do almoço."
+  },
+  {
+    "slug": "mundica",
+    "palavra": "Mundiça",
+    "ufs": ["CE", "AL", "PE"],
+    "significado": "Bagunça de gente mal-educada",
+    "exemplo": "Deixaram lixo na areia, que mundiça!"
+  },
+  {
+    "slug": "munganga",
+    "palavra": "Munganga",
+    "ufs": ["PE", "PB", "AL", "RN"],
+    "significado": "Careta, gesto engraçado",
+    "exemplo": "O bebê ri de qualquer munganga."
+  },
+  {
+    "slug": "niuma",
+    "palavra": "Niuma",
+    "ufs": ["BA"],
+    "significado": "Não tem problema, tudo certo",
+    "exemplo": "Quebrou o copo? É niuma."
+  },
+  {
+    "slug": "no",
+    "palavra": "Nó",
+    "ufs": ["MG"],
+    "significado": "Exclamação, redução de Nossa Senhora",
+    "exemplo": "Nó, que bolo bonito!"
+  },
+  {
+    "slug": "o-loco",
+    "palavra": "Ô loco",
+    "ufs": ["SP", "PR"],
+    "significado": "Exclamação de espanto ou admiração",
+    "exemplo": "Ô loco, quanta gente!"
+  },
+  {
+    "slug": "o-pai-o",
+    "palavra": "Ó paí, ó",
+    "ufs": ["BA"],
+    "significado": "Olhe para isso! Veja só!",
+    "exemplo": "Ó paí, ó, derrubou tudo."
+  },
+  {
+    "slug": "oxente",
+    "palavra": "Oxente",
+    "ufs": ["PB", "PE", "BA", "AL", "SE", "RN", "CE"],
+    "significado": "Ué! Exclamação de estranheza",
+    "exemplo": "Oxente, cadê o povo?"
+  },
+  {
+    "slug": "padoca",
+    "palavra": "Padoca",
+    "ufs": ["SP"],
+    "significado": "Padaria, com carinho",
+    "exemplo": "Café na padoca no domingo cedo."
+  },
+  {
+    "slug": "pai-d-egua",
+    "palavra": "Pai d'égua",
+    "ufs": ["PA", "AP"],
+    "significado": "Muito bom, excelente",
+    "exemplo": "A festa de ontem foi pai d'égua."
+  },
+  {
+    "slug": "paia",
+    "palavra": "Paia",
+    "ufs": ["DF", "GO", "MG"],
+    "significado": "Sem graça, ruim",
+    "exemplo": "A festa estava paia."
+  },
+  {
+    "slug": "painho",
+    "palavra": "Painho",
+    "ufs": ["BA", "PE", "SE", "PB", "AL", "RN"],
+    "significado": "Pai",
+    "exemplo": "Painho chegou da feira."
+  },
+  {
+    "slug": "pantim",
+    "palavra": "Pantim",
+    "ufs": ["RN", "PE", "PB"],
+    "significado": "Exagero, drama desnecessário",
+    "exemplo": "Para de pantim, foi só um arranhão."
+  },
+  {
+    "slug": "pao-de-sal",
+    "palavra": "Pão de sal",
+    "ufs": ["MG", "ES", "BA"],
+    "significado": "O pãozinho comum da padaria",
+    "exemplo": "Traz seis pães de sal bem morenos."
+  },
+  {
+    "slug": "papa-jerimum",
+    "palavra": "Papa-jerimum",
+    "ufs": ["RN"],
+    "significado": "Apelido de quem nasce no estado",
+    "exemplo": "Sou papa-jerimum com muito orgulho."
+  },
+  {
+    "slug": "papoco",
+    "palavra": "Papoco",
+    "ufs": ["CE", "PI", "PB", "RN"],
+    "significado": "Estouro, barulho forte",
+    "exemplo": "Deu um papoco e acabou a luz."
+  },
+  {
+    "slug": "pau-rodado",
+    "palavra": "Pau-rodado",
+    "ufs": ["MT"],
+    "significado": "Pessoa que veio de fora morar na cidade",
+    "exemplo": "Sou pau-rodado, mas já como pacu."
+  },
+  {
+    "slug": "pebado",
+    "palavra": "Pebado",
+    "ufs": ["CE", "PI", "RN"],
+    "significado": "Em apuros, sem saída",
+    "exemplo": "Se a prova for hoje, eu estou pebado."
+  },
+  {
+    "slug": "pechada",
+    "palavra": "Pechada",
+    "ufs": ["RS"],
+    "significado": "Batida entre carros",
+    "exemplo": "Teve uma pechada na esquina."
+  },
+  {
+    "slug": "pedra",
+    "palavra": "Pedra",
+    "ufs": ["MA"],
+    "significado": "Reggae de muito sucesso nas festas",
+    "exemplo": "O DJ tocou só pedra a noite toda."
+  },
+  {
+    "slug": "peia",
+    "palavra": "Peia",
+    "ufs": ["PI", "CE", "MA", "RN"],
+    "significado": "Surra ou derrota feia",
+    "exemplo": "O time levou uma peia de cinco a zero."
+  },
+  {
+    "slug": "peleia",
+    "palavra": "Peleia",
+    "ufs": ["RS"],
+    "significado": "Briga, disputa",
+    "exemplo": "O clássico foi uma peleia até o fim."
+  },
+  {
+    "slug": "pelejar",
+    "palavra": "Pelejar",
+    "ufs": ["MG", "GO"],
+    "significado": "Insistir, tentar muito",
+    "exemplo": "Pelejei, mas a tampa não abriu."
+  },
+  {
+    "slug": "penal",
+    "palavra": "Penal",
+    "ufs": ["PR", "SC"],
+    "significado": "Estojo de lápis",
+    "exemplo": "Esqueci o penal na escola."
+  },
+  {
+    "slug": "pequi",
+    "palavra": "Pequi",
+    "ufs": ["GO", "TO", "MG", "MT"],
+    "significado": "Fruto amarelo do cerrado, com espinhos no caroço",
+    "exemplo": "Não morda o pequi, só roa!"
+  },
+  {
+    "slug": "perua",
+    "palavra": "Perua",
+    "ufs": ["SP"],
+    "significado": "Van que leva passageiros ou alunos",
+    "exemplo": "A perua escolar passa às sete."
+  },
+  {
+    "slug": "pia",
+    "palavra": "Piá",
+    "ufs": ["PR", "SC"],
+    "significado": "Menino",
+    "exemplo": "O piá saiu sem casaco."
+  },
+  {
+    "slug": "pila",
+    "palavra": "Pila",
+    "ufs": ["RS", "SC", "PR"],
+    "significado": "Dinheiro; um real",
+    "exemplo": "Custa dez pila."
+  },
+  {
+    "slug": "piqueno",
+    "palavra": "Piqueno",
+    "ufs": ["MA"],
+    "significado": "Rapaz, garoto, namorado",
+    "exemplo": "Quem é aquele piqueno com tua irmã?"
+  },
+  {
+    "slug": "pirangueiro",
+    "palavra": "Pirangueiro",
+    "ufs": ["PE", "RN", "PB", "AL"],
+    "significado": "Que não gosta de gastar",
+    "exemplo": "É tão pirangueiro que divide o chiclete."
+  },
+  {
+    "slug": "pit-dog",
+    "palavra": "Pit-dog",
+    "ufs": ["GO"],
+    "significado": "Trailer de sanduíches na rua",
+    "exemplo": "Lanchamos no pit-dog da praça."
+  },
+  {
+    "slug": "pitiu",
+    "palavra": "Pitiú",
+    "ufs": ["PA", "AM", "AP"],
+    "significado": "Cheiro forte de peixe",
+    "exemplo": "Lava essa mão que está um pitiú só."
+  },
+  {
+    "slug": "pitoco",
+    "palavra": "Pitoco",
+    "ufs": ["PE", "PB", "RN"],
+    "significado": "Pedaço muito pequeno, toquinho",
+    "exemplo": "Só sobrou um pitoco de lápis."
+  },
+  {
+    "slug": "pivete",
+    "palavra": "Pivete",
+    "ufs": ["BA", "RJ", "SP", "CE"],
+    "significado": "Menino, moleque",
+    "exemplo": "O pivete joga muita bola."
+  },
+  {
+    "slug": "pocar",
+    "palavra": "Pocar",
+    "ufs": ["ES"],
+    "significado": "Estourar, arrebentar; ou ir muito bem",
+    "exemplo": "O balão pocou no meio da festa."
+  },
+  {
+    "slug": "podrao",
+    "palavra": "Podrão",
+    "ufs": ["RJ"],
+    "significado": "Lanche caprichado de barraca de rua",
+    "exemplo": "Depois do baile, um podrão."
+  },
+  {
+    "slug": "pongar",
+    "palavra": "Pongar",
+    "ufs": ["BA", "SE"],
+    "significado": "Subir em veículo em movimento, pegar carona",
+    "exemplo": "Pongou na bicicleta do irmão."
+  },
+  {
+    "slug": "porreta",
+    "palavra": "Porreta",
+    "ufs": ["BA", "PE", "SE"],
+    "significado": "Ótimo, muito legal",
+    "exemplo": "O show foi porreta."
+  },
+  {
+    "slug": "posar",
+    "palavra": "Posar",
+    "ufs": ["PR", "SC", "RS"],
+    "significado": "Dormir na casa de alguém",
+    "exemplo": "Vou posar na casa da minha tia."
+  },
+  {
+    "slug": "prenda",
+    "palavra": "Prenda",
+    "ufs": ["RS"],
+    "significado": "Moça vestida de forma tradicional",
+    "exemplo": "A prenda dançou a noite toda."
+  },
+  {
+    "slug": "quebra-torto",
+    "palavra": "Quebra-torto",
+    "ufs": ["MS", "MT"],
+    "significado": "Café da manhã reforçado do Pantanal",
+    "exemplo": "O quebra-torto tem arroz de carreteiro."
+  },
+  {
+    "slug": "quitanda",
+    "palavra": "Quitanda",
+    "ufs": ["MG", "GO"],
+    "significado": "Bolos, biscoitos e pães caseiros",
+    "exemplo": "Vó fez quitanda para o café da tarde."
+  },
+  {
+    "slug": "radiola",
+    "palavra": "Radiola",
+    "ufs": ["MA"],
+    "significado": "Grande parede de som das festas de reggae",
+    "exemplo": "A radiola tremeu o bairro inteiro."
+  },
+  {
+    "slug": "rebolar-no-mato",
+    "palavra": "Rebolar no mato",
+    "ufs": ["CE", "PI", "RN"],
+    "significado": "Jogar fora",
+    "exemplo": "Essa caixa velha pode rebolar no mato."
+  },
+  {
+    "slug": "rebuca-e-tchuca",
+    "palavra": "Rebuça e tchuça",
+    "ufs": ["MT"],
+    "significado": "Cubra-se e encolha-se, que esfriou",
+    "exemplo": "Friagem chegando: rebuça e tchuça!"
+  },
+  {
+    "slug": "retado",
+    "palavra": "Retado",
+    "ufs": ["BA", "SE"],
+    "significado": "Muito bom ou muito zangado",
+    "exemplo": "A professora ficou retada com a bagunça."
+  },
+  {
+    "slug": "rochedo",
+    "palavra": "Rochedo",
+    "ufs": ["PE"],
+    "significado": "Muito bom, de confiança",
+    "exemplo": "Fica tranquilo que ele é rochedo."
+  },
+  {
+    "slug": "ruma",
+    "palavra": "Ruma",
+    "ufs": ["CE", "PI", "RN", "PB"],
+    "significado": "Um monte, grande quantidade",
+    "exemplo": "Tem uma ruma de louça na pia."
+  },
+  {
+    "slug": "se-plante",
+    "palavra": "Se plante",
+    "ufs": ["BA"],
+    "significado": "Fique quieto, comporte-se",
+    "exemplo": "Se plante aí e espere sua vez."
+  },
+  {
+    "slug": "segue-reto-toda-vida",
+    "palavra": "Segue reto toda vida",
+    "ufs": ["SC", "PR"],
+    "significado": "Continue em frente, sem virar",
+    "exemplo": "Pro centro? Segue reto toda vida."
+  },
+  {
+    "slug": "seringal",
+    "palavra": "Seringal",
+    "ufs": ["AC", "RO", "AM"],
+    "significado": "Floresta onde se extrai o látex",
+    "exemplo": "A bisavó dela nasceu no seringal."
+  },
+  {
+    "slug": "sinistro",
+    "palavra": "Sinistro",
+    "ufs": ["RJ"],
+    "significado": "Impressionante, muito bom ou muito difícil",
+    "exemplo": "O cara joga de um jeito sinistro."
+  },
+  {
+    "slug": "so",
+    "palavra": "Sô",
+    "ufs": ["MG"],
+    "significado": "Redução de senhor, usada no fim da frase",
+    "exemplo": "Entra, sô, a casa é sua."
+  },
+  {
+    "slug": "so-a-gota",
+    "palavra": "Só a gota",
+    "ufs": ["SE", "PB", "AL"],
+    "significado": "Terrível, difícil de aguentar",
+    "exemplo": "Esse trânsito está só a gota."
+  },
+  {
+    "slug": "so-o-creme",
+    "palavra": "Só o creme",
+    "ufs": ["PA"],
+    "significado": "Muito bom ou muito bonito",
+    "exemplo": "Esse vestido ficou só o creme."
+  },
+  {
+    "slug": "sopa-paraguaia",
+    "palavra": "Sopa paraguaia",
+    "ufs": ["MS"],
+    "significado": "Torta salgada de milho e queijo, que se come com garfo",
+    "exemplo": "A sopa paraguaia já saiu do forno."
+  },
+  {
+    "slug": "sururu",
+    "palavra": "Sururu",
+    "ufs": ["AL", "SE"],
+    "significado": "Molusco típico da lagoa; e também confusão",
+    "exemplo": "O caldinho de sururu é de lamber a colher."
+  },
+  {
+    "slug": "tacaca",
+    "palavra": "Tacacá",
+    "ufs": ["PA", "AM", "AP"],
+    "significado": "Caldo quente de tucupi, goma, jambu e camarão",
+    "exemplo": "Fim de tarde pede um tacacá na cuia."
+  },
+  {
+    "slug": "tanso",
+    "palavra": "Tanso",
+    "ufs": ["SC"],
+    "significado": "Bobo, tapado",
+    "exemplo": "Fui tanso de acreditar."
+  },
+  {
+    "slug": "taruira",
+    "palavra": "Taruíra",
+    "ufs": ["ES"],
+    "significado": "Lagartixa",
+    "exemplo": "Tem uma taruíra atrás do quadro."
+  },
+  {
+    "slug": "tcha-por-deus",
+    "palavra": "Tchá por Deus",
+    "ufs": ["MT"],
+    "significado": "Deus me livre! Que susto!",
+    "exemplo": "Tchá por Deus, que chuva é essa?"
+  },
+  {
+    "slug": "tche",
+    "palavra": "Tchê",
+    "ufs": ["RS"],
+    "significado": "Forma de chamar o outro, no começo ou no fim da frase",
+    "exemplo": "Tudo bem contigo, tchê?"
+  },
+  {
+    "slug": "te-mete",
+    "palavra": "Te mete!",
+    "ufs": ["PA"],
+    "significado": "Olha só, que chique! Elogio com ironia",
+    "exemplo": "De carro novo? Te mete!"
+  },
+  {
+    "slug": "teleze",
+    "palavra": "Telezé",
+    "ufs": ["AM"],
+    "significado": "Você está louco? Está falando sério?",
+    "exemplo": "Sair nessa chuva? Telezé?"
+  },
+  {
+    "slug": "terere",
+    "palavra": "Tereré",
+    "ufs": ["MS", "MT"],
+    "significado": "Erva-mate com água gelada",
+    "exemplo": "Roda de tereré na sombra da mangueira."
+  },
+  {
+    "slug": "tesourinha",
+    "palavra": "Tesourinha",
+    "ufs": ["DF"],
+    "significado": "Alça de retorno entre as quadras",
+    "exemplo": "Errei a tesourinha e dei a volta na quadra."
+  },
+  {
+    "slug": "tirar-onda",
+    "palavra": "Tirar onda",
+    "ufs": ["RJ", "BA", "PE"],
+    "significado": "Exibir-se ou zombar",
+    "exemplo": "Está tirando onda de moto nova."
+  },
+  {
+    "slug": "torta-capixaba",
+    "palavra": "Torta capixaba",
+    "ufs": ["ES"],
+    "significado": "Prato de frutos do mar da Semana Santa",
+    "exemplo": "A torta capixaba saiu do forno."
+  },
+  {
+    "slug": "trampo",
+    "palavra": "Trampo",
+    "ufs": ["SP", "PR", "MS"],
+    "significado": "Trabalho, emprego",
+    "exemplo": "Saí do trampo às seis."
+  },
+  {
+    "slug": "trem",
+    "palavra": "Trem",
+    "ufs": ["MG", "GO"],
+    "significado": "Qualquer coisa do mundo",
+    "exemplo": "Pega esse trem aí em cima da mesa."
+  },
+  {
+    "slug": "treme-treme",
+    "palavra": "Treme-treme",
+    "ufs": ["PA"],
+    "significado": "Efeito do jambu na boca, e também dança",
+    "exemplo": "O jambu deixou aquele treme-treme na língua."
+  },
+  {
+    "slug": "treta",
+    "palavra": "Treta",
+    "ufs": ["SP"],
+    "significado": "Briga, confusão",
+    "exemplo": "Deu treta no grupo do condomínio."
+  },
+  {
+    "slug": "tri",
+    "palavra": "Tri",
+    "ufs": ["RS"],
+    "significado": "Muito, muito bom",
+    "exemplo": "O churrasco estava tri bom."
+  },
+  {
+    "slug": "triscar",
+    "palavra": "Triscar",
+    "ufs": ["CE", "PI", "PE", "BA", "RN"],
+    "significado": "Encostar de leve",
+    "exemplo": "Nem trisquei e o copo caiu."
+  },
+  {
+    "slug": "truta",
+    "palavra": "Truta",
+    "ufs": ["SP"],
+    "significado": "Amigo próximo, parceiro",
+    "exemplo": "Ele é meu truta desde a escola."
+  },
+  {
+    "slug": "tucuju",
+    "palavra": "Tucuju",
+    "ufs": ["AP"],
+    "significado": "Quem nasce no Amapá, na fala popular",
+    "exemplo": "Sou tucuju e moro na beira do Amazonas."
+  },
+  {
+    "slug": "uai",
+    "palavra": "Uai",
+    "ufs": ["MG", "GO"],
+    "significado": "Exclamação de surpresa, dúvida ou explicação",
+    "exemplo": "Uai, cê não ia viajar?"
+  },
+  {
+    "slug": "vacilao",
+    "palavra": "Vacilão",
+    "ufs": ["RJ", "SP"],
+    "significado": "Quem falha com os outros",
+    "exemplo": "Esqueceu meu aniversário, vacilão."
+  },
+  {
+    "slug": "varapau",
+    "palavra": "Varapau",
+    "ufs": ["CE", "PI", "MG"],
+    "significado": "Pessoa muito alta e magra",
+    "exemplo": "O filho dela virou um varapau."
+  },
+  {
+    "slug": "vei",
+    "palavra": "Véi",
+    "ufs": ["DF", "BA", "MG"],
+    "significado": "Forma de chamar o amigo",
+    "exemplo": "Véi, que céu é esse?"
+  },
+  {
+    "slug": "vina",
+    "palavra": "Vina",
+    "ufs": ["PR"],
+    "significado": "Salsicha",
+    "exemplo": "Quero um cachorro-quente com duas vinas."
+  },
+  {
+    "slug": "virado",
+    "palavra": "Virado",
+    "ufs": ["SP"],
+    "significado": "Prato com feijão engrossado, bisteca e couve",
+    "exemplo": "Segunda-feira é dia de virado."
+  },
+  {
+    "slug": "virado-no-moi-de-coentro",
+    "palavra": "Virado no mói de coentro",
+    "ufs": ["PE", "PB"],
+    "significado": "Muito agitado ou muito bravo",
+    "exemplo": "O chefe hoje está virado no mói de coentro."
+  },
+  {
+    "slug": "visagem",
+    "palavra": "Visagem",
+    "ufs": ["PA", "AM", "MA"],
+    "significado": "Fantasma, assombração",
+    "exemplo": "Ele jura que viu uma visagem no quintal."
+  },
+  {
+    "slug": "visse",
+    "palavra": "Visse",
+    "ufs": ["PE", "PB", "AL"],
+    "significado": "Ouviu? Entendeu?",
+    "exemplo": "Chega cedo amanhã, visse?"
+  },
+  {
+    "slug": "vote",
+    "palavra": "Vôte",
+    "ufs": ["MT"],
+    "significado": "Exclamação de espanto ou de repulsa",
+    "exemplo": "Vôte, que bicho é esse?"
+  },
+  {
+    "slug": "x9",
+    "palavra": "X9",
+    "ufs": ["RJ", "SP"],
+    "significado": "Quem entrega os outros",
+    "exemplo": "Quem foi o X9 que contou?"
+  },
+  {
+    "slug": "xexeiro",
+    "palavra": "Xexeiro",
+    "ufs": ["PE", "PB", "AL"],
+    "significado": "Quem não paga o que deve",
+    "exemplo": "Não vende fiado para xexeiro."
+  },
+  {
+    "slug": "ximbra",
+    "palavra": "Ximbra",
+    "ufs": ["AL"],
+    "significado": "Bolinha de vidro de brincar",
+    "exemplo": "Ganhei todas as ximbras do recreio."
+  },
+  {
+    "slug": "xis",
+    "palavra": "Xis",
+    "ufs": ["RS"],
+    "significado": "Sanduíche prensado e enorme",
+    "exemplo": "Dividimos um xis coração."
+  },
+  {
+    "slug": "zebrinha",
+    "palavra": "Zebrinha",
+    "ufs": ["DF"],
+    "significado": "Micro-ônibus que circulava entre as quadras",
+    "exemplo": "Peguei a zebrinha para a rodoviária."
+  },
+  {
+    "slug": "zuada",
+    "palavra": "Zuada",
+    "ufs": ["BA", "SE", "PE", "AL", "CE"],
+    "significado": "Barulheira",
+    "exemplo": "Que zuada é essa a esta hora?"
+  }
+]

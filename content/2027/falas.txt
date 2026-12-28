@@ -1,0 +1,149 @@
+# id | pergunta | opção=UFs; opção=UFs (! = palavra do palpite) | curiosidade | marcas (T = serve para o teste, F = apoiada em pesquisa linguística, @MM-DD = data fixa)
+# Grupos: no=AC AM AP PA RO RR, ne=Nordeste, co=GO DF MT MS, sd=Sudeste, su=Sul, *=usada no país todo. Número = peso (padrão 60).
+mandioca|Como você chama a raiz que vira farinha e porção frita?|Mandioca=SP MG co PR TO SC30; Aipim=RJ ES RS SC BA; Macaxeira=no MA PI CE RN PB PE AL SE|É a mesma planta. Macaxeira e aipim vêm do tupi, assim como mandioca.|TF
+tangerina|Como você chama a fruta cítrica que se descasca com a mão?|Tangerina=RR AP RJ AM SE PA CE BA RO AC DF; Mexerica=MG ES SP GO MS MT TO; Bergamota=RS SC; Mimosa=PR; Laranja-cravo=PB PE RN; Tanja=MA PI; Poncã=AL PR30 SP20|No Atlas Linguístico do Brasil, bergamota domina em Porto Alegre e mimosa aparece em Curitiba.|TF
+paofrances|Como você chama o pãozinho de todo dia da padaria?|Pão francês=AC RR AM RN AL PB PE MS MT GO RJ SP PR SC RO TO SE DF ES40; Pão de sal=MG BA ES; Cacetinho=RS90 BA40; Carioquinha=CE90; Pão careca=AP80 PA; Pão massa grossa=MA|No Ceará, "pão carioca" passou de 86% das respostas na pesquisa. No Rio, ninguém chama assim.|TF
+geladinho|Como você chama o suco congelado no saquinho?|Geladinho=SP BA SE MS MT; Sacolé=RJ SC30 AL30; Chup-chup=MG ES PR30; Dindim=CE RN PB PI PE MA30 DF; Gelinho=PR SP30 SC GO30; Laranjinha=GO TO; Suquinho=MA; Chopp=PA AP AM30; Sacolé de fruta=RS30|Um dos nomes que mais mudam no país. Em Belém, "chopp" pode ser de fruta e servido para criança.|T
+semaforo|Como você chama as luzes que mandam o carro parar?|Sinal=RJ MG CE RN PB PE AL PI MA PA AM AP RR ES; !Farol=SP; Semáforo=SP40 GO DF MS MT RO AC TO SE; Sinaleira=RS BA; Sinaleiro=PR SC GO40 MT30|Em São Paulo o carro para no farol. Em Porto Alegre e em Salvador, na sinaleira.|T
+pipa|Como você chama o brinquedo de papel que voa preso na linha?|Pipa=SP RJ DF GO MS MT ES PE SE40 AL RO; Papagaio=MG AM PA AP AC SP20 RO30 TO; Pandorga=RS SC MS20 MT30; Raia=PR BA SP15; Arraia=BA CE SE; Pepeta=AC RO20; Coruja=RN30; Quadrado=MA30 SC15|Em Santa Catarina e no Rio Grande do Sul, soltar pandorga é programa de vento sul.|T
+gude|Como você chama as bolinhas de vidro de jogar no chão?|Bola de gude=RJ BA SP ES DF PE SE20; Bila=CE; Ximbra=AL PB30; Marraio=SE; Peteca=MA PI AM PA AP RR AC RO30; Biloca=RN MG20 GO20; Bolita=RS MS MT RO; Búrica=PR SC; Birosca=MG|Cada capital do Nordeste parece ter batizado a bolinha do seu jeito.|TF
+menino|Como você chama uma criança de uns 7 anos?|Menino=MG ES RJ GO DF ne TO no; Guri=RS MT MS SC40 PR20; !Piá=PR SC30 RS20; Moleque=SP40 GO30 RJ20; Garoto=SP20 MG20 RJ25 ES20; Curumim=AM PA15 RR30|No Paraná, piá ficou à frente de menino na pesquisa. No Rio Grande do Sul, guri lidera.|TF
+bolacha|Como você chama o quadradinho seco e crocante do lanche?|Biscoito=RJ ES MG BA20 DF GO; Bolacha=SP PR SC RS MS MT ne no TO|A embalagem costuma dizer biscoito. A discussão continua.|T
+mosquito|Como você chama o inseto que zumbe no ouvido de noite?|Pernilongo=SP MG PR SC GO MS MT DF ES RS; Muriçoca=ne TO GO30 MT20; Carapanã=no; Mosquito=RJ RS40 SC30|Carapanã apareceu nas seis capitais do Norte pesquisadas. Muriçoca, nas nove do Nordeste.|TF
+estilingue|Como você chama a forquilha com elástico de lançar pedrinha?|Estilingue=SP MG GO MS MT DF PR; Baladeira=MA PI CE RN no TO PB; Bodoque=RS SC MG15; Setra=ES PR; Funda=RS SC; Badogue=BA SE; Peteca=AL PE; Atiradeira=RJ|Baladeira apareceu em todas as localidades pesquisadas do Ceará, do Piauí, do Maranhão e do Rio Grande do Norte.|TF
+amarelinha|Como você chama a brincadeira de pular casas riscadas no chão?|Amarelinha=SP RJ RS GO DF MS MT SC BA40 ES; Marelinha=PR SP25 MS30; Maré=MG RJ20; Macaca=PA AM AP CE RN AC; Academia=PE PB AL; Cancão=MA PI; Sapata=RS30|No interior de São Paulo, muita gente diz marelinha. Perto de Minas, vira maré.|TF
+bala|Como você chama o docinho duro de chupar?|Bala=sd su co TO SE30; Bombom=no MA PI CE; Confeito=RN PB PE AL; Queimado=BA SE|Em Natal, no Recife e em João Pessoa, confeito é a bala. Em Salvador, é queimado.|TF
+angola|Como você chama a ave pintadinha que parece gritar "tô fraco"?|Galinha-d'angola=SP RJ ES RS SC PR DF AM PA; Guiné=ne; Angolista=RS40 SC40 PR30; Capote=CE PI MA; Cocar=MG30 GO30; Angola=MG GO MT MS TO RO|No Ceará e no Piauí, capote também é prato de restaurante.|TF
+libelula|Como você chama o inseto de asas transparentes que pousa na água?|Libélula=SP RJ PR SC RS DF ES; Lavadeira=MG BA GO ES30; Zigue-zigue=ne PA; Helicóptero=SP15 RS20 PR15; Jacinta=AM PA AP CE20; Cavalo-do-cão=PE20 PB20|Zigue-zigue foi registrado em seis capitais do Nordeste.|TF
+abobora|Como você chama o legume laranja do doce e do quibebe?|Abóbora=sd su co BA; !Jerimum=MA PI CE RN PB PE AL SE no TO30; Moranga=RS40 SC30 PR20|Quem nasce no Rio Grande do Norte ganhou o apelido de papa-jerimum.|T
+rotatoria|Como você chama o círculo no meio do cruzamento de ruas?|Rotatória=SP MG GO MS MT TO; Balão=DF PI SP20; Rótula=RS SC BA40 ES; Retorno=MA CE RN; Queijinho=GO20 DF15; Girador=PE PB AL; Rotunda=PA20 AM20; Trevo=PR SC30 SE; Bola=AM PA|Em Manaus as grandes rotatórias são conhecidas como bolas.|F
+lombada|Como você chama a elevação que obriga o carro a frear?|Lombada=SP PR SC PE CE40 MS30; Quebra-molas=RJ MG ES BA GO DF ne no MT MS TO; Tartaruga=SP10; Quebra-mola de asfalto=RS20; Lomba=RS|O nome oficial é ondulação transversal, que ninguém usa.|T
+meiofio|Como você chama a borda que separa a calçada da rua?|Meio-fio=RJ MG ES ne no co PR SC TO; Guia=SP; Cordão=RS|Em Porto Alegre, estaciona-se junto ao cordão da calçada.|T
+calcada|Como você chama a parte da rua feita para o pedestre?|Calçada=SP RJ su CE RN PB PE AL PI MA no co ES TO; Passeio=MG BA SE30|Em Belo Horizonte e em Salvador, carro no passeio é infração.|T
+ponto|Onde você espera o ônibus?|Ponto=SP RJ MG ES BA PR GO SE MS MT; !Parada=RS DF CE RN PB PE AL MA PI no TO|No Recife e em Brasília, é parada.|T
+cobrador|Como você chama quem recebia a passagem no ônibus?|Cobrador=SP PR SC RS BA PE DF AM PA PB AL SE GO MS MT; Trocador=RJ MG CE ES RN PI|Trocador vem de dar o troco.|T
+estojo|Onde você guarda lápis e canetas da escola?|Estojo=SP RJ MG ES RS no co ne TO; Penal=PR SC|Falou penal, entregou que cresceu no Paraná ou em Santa Catarina.|T
+benjamim|Como você chama a pecinha que transforma uma tomada em três?|Benjamim=SP PR PE30 BA30 AL; T=RJ MG ES RS SC co ne no TO; Tê triplo=SP10|O nome benjamim costuma ser ligado a Benjamin Franklin.|
+lagartixa|Como você chama o bichinho que anda na parede atrás de mosquito?|Lagartixa=sd su co ne TO; Osga=PA AM AP RR; Taruíra=ES80; Víbora=CE BA20 RN; Briba=PB PE AL SE; Labigó=PI30 MA20|Taruíra praticamente denuncia um capixaba.|T
+gamba|Como você chama o marsupial que revira o lixo de noite?|Gambá=SP RJ MG SC PR RS co ES; Mucura=no MA TO; Saruê=BA DF30 SP15; Cassaco=CE PE PB; Timbu=RN PE PB AL; Raposa=RS25; Sariguê=BA SE|Timbu é também o mascote de um clube do Recife, o Náutico.|T
+viralata|Como você chama o cachorro sem raça definida?|Vira-lata=*; Guaipeca=RS SC; Cusco=RS; Jaguara=PR SC20; Pé-duro=PI CE MA BA30; Caramelo=SP20|Caramelo virou símbolo nacional na internet.|T
+vagalume|Como você chama o inseto que pisca no escuro?|Vaga-lume=*; Pirilampo=RS20 SC20 MG15; Caga-fogo=CE RN PB PI|
+marmita|Como você chama a comida pronta que vem na embalagem?|Marmita=SP MG PR GO SC MS MT DF; Quentinha=RJ ES ne; Marmitex=SP30 MG30 GO30 TO; Vianda=RS; Marmitinha=no|Vianda também existe no espanhol dos vizinhos.|T
+mistoquente|Como você chama o pão com queijo e presunto na chapa?|Misto-quente=sd PR SC ne co no TO; Torrada=RS90; Tostex=SP15; Bauru=SP10 MG10|Pediu torrada em Porto Alegre, ganhou misto-quente.|T
+brigadeiro|Como você chama a bolinha de chocolate das festas?|Brigadeiro=sd PR SC ne no co TO; Negrinho=RS90; Docinho=SC20|Negrinho é o nome tradicional do doce nas festas gaúchas.|T
+batatabaroa|Como você chama a raiz amarela que lembra cenoura e vira sopa?|Mandioquinha=SP MS MT; Batata-baroa=RJ MG ES GO DF BA PE; Batata-salsa=PR SC; Cenoura-amarela=MG15|No Paraná a batata-salsa é orgulho dos produtores.|T
+bananaterra|Como você chama a banana grande que se come cozida ou frita?|Banana-da-terra=SP RJ MG ES BA PR SC RS co; Banana comprida=PE AL PB RN SE; Pacovã=AM RO RR AC PA30; Banana-grande=PA AP CE|Em Manaus, o x-caboquinho leva pacovã frita com tucumã.|T
+pinha|Como você chama a fruta verde de gomos doces e sementes pretas?|Fruta-do-conde=RJ SP ES RS SC PR MG30; Pinha=BA SE AL PE PB RN MG; Ata=CE PI MA PA AM GO MT TO AP; Condessa=PE15|Três nomes e a mesma fruta.|T
+nespera|Como você chama a frutinha amarela de caroços lisos que dá no quintal?|Nêspera=SP PR RJ; Ameixa=MG GO SC PR40 DF; Ameixa-amarela=RS MG30 SP30|
+tapioca|Como você chama a massinha de goma feita na frigideira?|Tapioca=CE RN PB PE AL SP RJ DF ES PR SC RS GO MG SE; Beiju=BA MA PI SE40 MT MS TO; Tapioquinha=PA AM AP RR AC RO|
+canjica|Como você chama o milho branco cozido com leite e canela?|Canjica=SP RJ MG ES PR SC RS co TO RO AC; !Mungunzá=BA SE AL PE PB RN CE; Mingau de milho=PA AM AP RR MA; Mucunzá=BA30 CE30 PI; Chá-de-burro=PI30 RN10|Peça canjica no Recife e chega um creme amarelo.|T@06-23
+curau|Como você chama o creme amarelo de milho verde com canela?|Curau=SP MS MT GO PR; Canjica=ne no; !Papa de milho=RJ ES MG30; Mingau de milho verde=MG; Corá=MG20 GO20|Canjica no Nordeste e canjica no Sudeste são pratos diferentes.|T@06-24
+carneseca|Como você chama a carne salgada que vai no feijão?|Carne-seca=SP RJ MG ES GO DF; Charque=RS PA AM PE SC PR AP RO AC AL; Jabá=BA PE20 CE20 MA; Carne do sertão=BA30 SE|Charque é palavra de origem quíchua, que chegou pelo Sul.|T
+linguica|Como você chama o embutido do churrasco?|Linguiça=*; Salsichão=RS; Calabresa=BA PE; Toscana=PE20 CE|
+salsicha|Como você chama a salsicha do cachorro-quente?|Salsicha=*; Vina=PR90|Vina vem do alemão Wienerwurst, a salsicha de Viena.|T
+papinha|Como você chama o creme de leite engrossado com amido?|Mingau=*; Papa=PE PB AL RN CE; Gagau=AL20 PE20|
+cafecedo|Como você chama a primeira refeição do dia?|Café da manhã=*; Café=RS SC PR; Quebra-jejum=CE20 PI20 MA20; Quebra-torto=MS MT|O quebra-torto pantaneiro tem arroz, carne e café.|
+lanchetarde|Como você chama a comidinha do meio da tarde?|Lanche=RJ SP DF ES GO AM PR SC; Merenda=CE PI MA PA AP RN BA PB TO; Café da tarde=SP30 PR30 MG30 MS RS; Café=RS30 MG|
+chimarrao|Erva-mate gelada na guampa: qual é o nome?|Tereré=MS MT PR; Mate gelado=RJ SP; Chimarrão frio=RS20; Não faço ideia=ne no|O tereré é patrimônio cultural do povo de Mato Grosso do Sul.|
+refrigerante|Como você chama, na intimidade, o refrigerante?|Refri=*; Refrigerante=ne; Gasosa=PR SC20; Guaraná=RJ20 MA30; Soda=RS15|Gasosa resiste no Paraná.|
+cachaca|Como você chama a cachaça no balcão do bar?|Cachaça=RJ ne no; Pinga=SP MG PR GO MS MT DF TO; Cana=PE PB RN CE; Canha=RS; Branquinha=MG20 BA20|Existem centenas de apelidos registrados.|
+lagarteiro|Como você chama ficar no sol para se esquentar no inverno?|Tomar sol=*; !Lagartear=RS SC PR30; Quentar sol=MG GO BA20; Esquentar o corpo=no|@06-21
+casacofrio|Esfriou. O que você veste?|Blusa=SP MG PR GO; Casaco=RJ ES RS DF BA ne no; Japona=PR30 SC30; Agasalho=SP20 MS MT TO|Para muito carioca, blusa de frio não existe: é casaco.|
+patio|Como você chama a área aberta atrás da casa?|Quintal=sd PR ne no co TO SC; Pátio=RS SC40; Terreiro=MG20 BA20 PB20 CE20|
+quitinete|Como você chama o apartamento de um cômodo só?|Quitinete=SP DF GO PR BA PE CE MS MT; Conjugado=RJ PE20; JK=RS; Studio=SP20; Quarto e sala=BA30 AL SE|JK em Porto Alegre quer dizer janela e kitchenette, segundo a versão mais contada.|
+vasosanitario|Como você chama a louça onde a gente se senta no banheiro?|Vaso=RJ RS BA MG ES DF GO MS MT PA; Privada=SP; Patente=PR SC RS30; Sanitário=ne; Bacio=MG10|
+apagador|Como você chama o botão que acende a luz?|Interruptor=SP RJ RS SC PR DF ne no; Apagador=MG GO SP20 ES; Chave de luz=RS20 SC20; Tomada=MG10 SP10|
+grampocabelo|Como você chama o grampinho de metal que prende o cabelo?|Grampo=SP RJ PR SC RS MG co ES; Ramona=SP30 MG30 BA30; Biliro=PE PB AL RN; Misse=CE PI; Friso=PA AM MA|
+tiara|Como você chama o arco de usar no cabelo?|Tiara=SP PR RS SC MG GO DF; !Arco=RJ ES MG30; Travessa=MG20 PE SP10; Diadema=CE RN PI; Gigolete=BA SE|
+bituca|Como você chama a ponta de cigarro no cinzeiro?|Bituca=SP PR SC MS MT; !Guimba=RJ MG ES GO; Bagana=RS SC30 PA MA AM; Piola=PE PB RN CE; Toco=RS20 GO20 BA; Xepa=SP10 AL|
+cigarropalha|Como você chama o cigarro de fumo enrolado na palha?|Cigarro de palha=*; Paieiro=MG GO; Palheiro=RS SC PR; Pé-duro=PB20 CE20; Porronca=PA AP|
+matarula|Como você chama faltar à aula escondido?|Matar aula=RJ MG ES SP DF GO RS SC MS MT; Cabular=SP; Gazear=PR PE CE PB RN AL; Filar aula=BA SE; Gazetar=PA AM MA PI; Enforcar=RJ20 MG20|
+colar|Como você chama copiar a resposta do colega na prova?|Colar=*; Pescar=BA PI MA SE; Filar=PE PB AL; Passar cola=SP20 RS20|
+queimada|Como você chama o jogo de acertar a bola no adversário?|Queimada=SP MG GO DF MS MT TO ES; Queimado=RJ PE AL ES30 RN PB; Baleado=BA SE; Carimba=CE; Caçador=PR SC RS; Cemitério=PA AM MA PI AP|Um dos melhores testes de origem que existem no pátio da escola.|T
+pegapega|Como você chama a brincadeira de correr atrás e encostar?|Pega-pega=SP PR RS SC MS MT GO BA; Pique-pega=RJ ES MG DF; Pique=GO30 MG20; Tica=RN PB; Manja=PA AM AP PE; Pega=CE PI MA AL SE|
+escondeesconde|Como você chama a brincadeira de se esconder?|Esconde-esconde=SP PR RS SC ne MS MT; Pique-esconde=RJ MG ES GO DF; Pira-esconde=PA AP; Manja-esconde=AM; Trinta e um alerta=PE20 BA10 PB20|Em Belém, quase toda brincadeira de correr é pira: pira-pega, pira-esconde, pira-alta.|T
+pulasela|Como você chama a brincadeira de saltar sobre as costas do amigo?|Pula-sela=SP PR MS MT GO SC; Carniça=RJ MG BA ES; Eixo-badeixo=RN PB PE; Pula-carniça=SP20 RJ30; Sapo=RS20|
+cambalhota|Como você chama rolar o corpo sobre a cabeça?|Cambalhota=*; Cambota=RS SC PR MA PA; Bunda-canastra=CE PI RN; Maria-escombona=PB PE AL; Salto mortal=PA20 AM20|
+pedrinhas|Como você chama o jogo de atirar e catar pedrinhas?|Cinco-marias=SP RS PR SC RJ; Pedrinhas=ne no GO; Jogo das pedras=MG BA; Capitão=BA20 SE; Belisca=MG30 GO20|
+escorrega|Como você chama o brinquedo do parquinho para descer deslizando?|Escorregador=SP PR SC RS MS MT GO MG; Escorrega=RJ ES PE BA; Escorregadeira=BA20 SE AL; Escorrego=CE RN PB PI MA; Tobogã=PR20 DF|
+gangorra|Como você chama o assento pendurado em correntes, para ir e vir?|Balanço=SP RJ PR RS SC DF MG BA; !Balança=SP30 PR30 SC30 GO MT MS; Balanço de corda=no; Gangorra=ne20; Balanga=PE20 PB20 CE20|
+futebolrua|Como você chama o futebol entre amigos?|Pelada=RJ MG DF ES GO PE PB no; Racha=SP CE RN PI MA40; !Baba=BA SE; Fut=SP20 PR SC; Peladinha=AL; Peladão=AM30; Bate-bola=RS|Só na Bahia e em Sergipe chamar homem feito para um baba é normal.|T
+bicicleta|Como você chama a bicicleta?|Bike=*; Magrela=SP MG GO; Camelo=RJ DF; Bici=RS; Zica=SC30 PR30; Bicicleta=ne no|Eduardo e Mônica imortalizou: ele foi de camelo, porque Brasília fala assim.|
+onibus|Como você chama o ônibus no dia a dia?|Busão=SP PR MG GO SC RS RO; Buzu=BA SE; Baú=DF; Ônibus=RJ PE PB CE RN no ES; Coletivo=CE20 PI MA20; Latão=SC15 PR15|
+van|Como você chama o transporte de passageiros em carro grande?|Van=RJ ES MG DF; Perua=SP; Topic=CE PI PE PB; Lotação=RS SP20 MG20; Alternativo=RN AL SE; Besta=BA20 PA|
+carona|Como você chama a carona?|Carona=*; Bigu=PE PB AL SE BA20; Morcegar=BA30; Ponga=BA|Pegar bigu é também se pendurar no ônibus em movimento, o que ninguém recomenda.|
+sacola|Como você chama a sacolinha do supermercado?|Sacola=*; Sacolinha=SP PR; Saco=PE CE RJ30; !Bolsa=RJ BA PB20; Sacola plástica=RS|
+chinelo|Como você chama o chinelo de dedo?|Chinelo=SP RJ PR SC RS MG GO MS MT DF ES; Sandália=ne no TO; Havaiana=*; Chinela=CE PI MA RN PB; Alpercata=PB20 PE20 BA10|
+mochila|Quando criança, você levava os cadernos em quê?|Mochila=*; Pasta=RS SC20; Bolsa=ne no; !Mala=SP SC PR|
+durex|Como você chama a fita adesiva transparente?|Durex=sd su co BA; Fita gomada=CE PE PB; Durex mesmo=ne no; Fita-cola=PE20|
+garoa|Como você chama aquela chuva bem fininha?|Garoa=SP PR SC RS MS; Chuvisco=RJ MG ES GO DF BA MT no; !Neblina=CE RN PB PE; Sereno=AL SE PI MA; Neve=PB10|São Paulo ganhou o apelido de terra da garoa.|T
+neblina|Como você chama a nuvem baixa que cobre a estrada de manhã?|Neblina=SP RJ MG ES GO DF no MT; !Cerração=RS SC PR MS; Nevoeiro=PE BA PB AL SE; Ruço=RJ20; Névoa=CE RN PI MA|
+granizo|Como você chama as pedrinhas de gelo que caem do céu?|Granizo=RJ SP DF PR ne no; !Chuva de pedra=SP30 MG GO PR30 MS MT; Pedra=RS SC; Saraiva=RS15 SC10; Chuva de gelo=ES|
+redemoinho|Como você chama o vento que gira e levanta poeira?|Redemoinho=*; Remoinho=RS SC; Pé de vento=RJ20 PE20 BA20; Rodamoinho=SP MG GO MS|
+arcoiris|Como você chama as cores no céu depois da chuva?|Arco-íris=*; Arco-da-velha=RS SC PR30 MG20; Arco-celeste=PE10 CE10 RN10; Olho-de-boi=PB15 RN15|Coisa do arco-da-velha é coisa espantosa, difícil de acreditar.|
+riacho|Como você chama um rio bem pequeno?|Córrego=MG GO SP MT MS ES DF TO; Riacho=ne PR; Igarapé=no MA30; Arroio=RS; Ribeirão=SP30 MG30; Sanga=RS30 SC15 PR10; Valão=RJ20; Riozinho=RJ SC|Igarapé, em tupi, é caminho de canoa.|T
+nuca|Como você chama a parte de trás do pescoço?|Nuca=*; Cangote=ne; Cogote=RS SP20 MG20 SC; Cachaço=RS15|Cheiro no cangote é declaração de amor nordestina.|
+barriga|Como você chama a barriga depois da feijoada?|Barriga=*; !Bucho=ne no; Pança=SP PR SC RS; Pandu=PE20 CE20; Guampa=RS5|
+axila|Como você chama o que fica debaixo do braço?|Axila=*; Sovaco=RJ SP MG RS; Suvaco=ne no GO; Subaco=BA15 MG10|
+siso|Como você chama o último dente a nascer?|Siso=*; Dente do juízo=SP20 RS; Queiro=ne|
+cambito|Como você chama a perna muito fina?|!Cambito=ne; Gambito=SP MG RJ GO; Canela seca=PA AM; Caniço=RS SC PR|
+pumsilencioso|Como você chama a diarreia, sem perder a compostura?|Piriri=SP RJ MG PR; Caganeira=*; Dor de barriga=ne no; Desando=PE BA PB; Churrio=RS|
+dedodura|Como você chama quem conta tudo para a professora?|Dedo-duro=*; X9=RJ SP30; !Cagueta=SP BA DF; Alcaguete=RS PE; Boca-aberta=no20|
+paodeduro|Como você chama a pessoa que não gasta de jeito nenhum?|Pão-duro=*; Mão de vaca=SP MG PR ne; Pirangueiro=PE RN PB AL; Muquirana=SP PR SC; Canguinha=BA SE; Munheca=RS SC|Pirangueiro, no Recife, não tem nada a ver com pescaria.|T
+fofoca|Como você chama a fofoca?|Fofoca=*; Fuxico=ne; Mexerico=MG GO; Babado=RJ SP; Bochicho=BA20 SP20; Fuá=PE20|
+bagunca|Como você chama uma grande bagunça?|Bagunça=*; Furdunço=BA MG30 SE; Zona=SP RJ PR; Bololô=MG RJ20 GO; Mundiça=CE; Muvuca=RJ BA; Entrevero=RS SC|
+muito|Como você completa: "Isso é bom..."?|pra caramba=SP RJ PR ES; demais da conta=MG GO; que só=CE RN PB PI AL; pra dedéu=RS15 SP10; que dói=SC20 PR20; demais=RS SC BA MS MT; toda vida=MA PA AM PE|T
+legal|Qual destas você usa para dizer que algo é ótimo?|Da hora=SP; Maneiro=RJ ES; Massa=BA PE CE PB PR AL SE DF30; Tri=RS; !Pai d'égua=PA AP; Bacana=MG20 DF; Chibata=AM CE20; Trem bão=MG GO; Tooop=GO30 MS MT|Tri pode vir grudado em qualquer adjetivo: tri bom, tri caro, tri cansado.|T
+espanto|Qual destas escapa quando você leva um susto?|Nossa=SP PR MS MT; Caraca=RJ ES DF; Vixe=ne GO20; Oxe=BA PE PB AL SE RN; Bah=RS; Nó!=MG; Égua=PA AP MA; Capaz!=RS30 SC PR30; Uai=MG GO|T
+amigo|Como você chama um amigo na conversa?|Mano=SP AM30 RO; Mermão=RJ; Véi=DF BA MG; Macho=CE; Boy=RN PE PB; Tchê=RS; Piá=PR; Meu rei=BA20; Sô=MG30 GO; Parente=AM AP RR; Mô quirido=SC; Rapaz=PI MA|T
+saida|Como você avisa que vai embora?|Vou vazar=SP PR; Vou meter o pé=RJ ES; Vou pegar o beco=CE PI MA PA AM; Vou nessa=*; Vou capar o gato=GO MG20 TO RN; Vou chegando=MG; Vou me indo=RS SC; Vou picar a mula=BA MS MT|T
+semdinheiro|Como você diz que está sem dinheiro?|Duro=SP RJ MG PR; Liso=ne no; Quebrado=*; Sem um pila=RS SC30; Na lona=RS20 PR15|Pila é apelido de dinheiro no Sul desde os tempos do político Raul Pilla, segundo a história mais repetida.|T
+dinheiro|Qual é o seu apelido para o dinheiro?|Grana=SP RJ MG DF; Pila=RS SC PR30; Conto=ne no RJ30 GO; Mango=SP10 RS10; Bufunfa=BA10; Pau=SP30 MG30|
+trabalho|Como você chama o trabalho?|Trampo=SP PR MS DF; Serviço=MG GO MT TO; Batente=RJ; Corre=SP30 BA; Lida=RS SC; Trabalho=ne no|
+festa|Como você chama sair para dançar à noite?|Balada=SP PR MS GO SC; Night=RJ; Festa=RS PE BA DF; Rolê=SP20 MG; Reggae=BA20 MA30; Farra=ne; Forrozada=CE20|
+bravo|Como fica quem está com muita raiva?|Pistola=SP RJ; Brabo=RS SC PR BA; Virado=BA40 PE; Invocado=CE PI; Nervoso=MG GO; Injuriado=RJ20 SP20; Com a gota=PB PE20 AL SE; Aporrinhado=RN MA PA|
+preguica|Como você chama aquela moleza de não querer nada?|Preguiça=*; Lombeira=SP MG RS; !Lezeira=PE PB RN AM; Moleza=no; Morgação=DF RJ20; Malemolência=BA20|
+crianca|Como você chama a criança muito levada?|Levada=RJ MG ES; Arteira=SP PR SC RS; Danada=ne; !Custosa=GO MG30 TO; Traquina=BA PE20 CE20; Malina=PI MA PA CE; Pestinha=*|
+magro|Como você chama alguém alto e muito magro?|Varapau=RJ SP MG; Vareta=RS SC; !Galalau=CE PE PA; Bambu=SP20 MT; Espiga=RS20 PR; Vara de cutucar estrela=PB PI20|
+teimoso|Como você chama a pessoa teimosa?|Teimosa=*; Cabeça-dura=SP RJ RS PR; Birrenta=MG GO; Cabeçuda=ne no; Turrona=RS20 SC; !Opiniosa=PB RN CE|
+enjoado|Como você descreve aquela aflição ruim na barriga ou nos nervos?|Gastura=MG BA ES GO CE; Agonia=PE PB RN AL SE; Enjoo=SP RJ; Embrulho=RS SC PR; Azia=*|
+xara|Como você chama quem tem o mesmo nome que você?|Xará=*; Tocaio=RS SC20; Xarapa=PB10 CE10; Tocaia=RS10|Tocaio atravessou a fronteira: no espanhol é tocayo.|
+beijaflor|Como você chama o passarinho que para no ar?|Beija-flor=*; Colibri=RS SC PR30; Cuitelo=SP20 MS MT; Bizunga=PB15 RN15; Cuitelinho=MG20 GO20|Cuitelinho é nome de uma moda tradicional do Pantanal.|
+joaobarro|Como você chama a ave que faz casa de barro?|João-de-barro=*; Forneiro=RS20; !Barreiro=RS30 SC10; Maria-de-barro=BA MG10 CE30|
+marimbondo|Como você chama a vespa que faz casa no telhado?|Marimbondo=RJ MG ES GO BA DF; Vespa=SP PR SC; Maribondo=ne; Caba=no; Camoatim=RS|Caba é da Amazônia e vem do tupi.|T
+cupim|Como você chama o cupim com asas que aparece na luz?|Aleluia=SP MG BA GO; Siriri=SP30 PR MS MT; Bicho-de-luz=RJ RS SC; Tanajura=PE10; Formiga de asa=ne no|
+formigao|Como você chama a formiga gorda que voa e às vezes vai para a panela?|Tanajura=ne MG GO ES RJ; !Içá=SP PR MS; Saúva=SP20 no; Formigão=RS SC|Farofa de içá é tradição no Vale do Paraíba.|T
+caracol|Como você chama o bichinho que carrega a casa nas costas?|Caracol=*; Caramujo=SP MG RJ GO; Lesma=ne; Caragol=RS10 SC10; Aruá=PE20 AL20 SE20|
+peixemiudo|Como você chama a iguaria de peixinhos pequenos fritos?|Manjubinha=SP RJ ES; Lambari frito=MG GO PR MS; Piaba=ne; Manjuba=BA20 SC; Petinga=SE AL; Ginga=RN|Ginga com tapioca é patrimônio de Natal.|
+caldinho|Como você chama a farinha cozida no caldo do peixe?|Pirão=*; Escaldado=CE BA SE; Angu=PE MG10; !Chibé=PA AM AP AC|Chibé, na Amazônia, é a farinha na água fria.|
+angu|Como você chama o creme de fubá salgado?|Angu=MG RJ ES GO; Polenta=SP PR SC RS; Cuscuz mole=PB10; !Xerém=PB PE RN CE; Mingau de fubá=BA|Onde chegaram os italianos, ficou polenta.|T
+cuscuz|Que cuscuz vem à sua cabeça primeiro?|De milho, soltinho, com manteiga=ne no TO; Paulista, com sardinha e enfeites=SP PR MG; De tapioca, com coco=RJ BA20 ES; Marroquino=DF RS SC|
+suspiro|Como você chama o docinho seco de clara e açúcar?|Suspiro=SP RJ MG ES ne no co PR; Merengue=RS SC|
+cueca|Como você chama a massinha doce frita e trançada?|Cueca-virada=PR SC SP; Calça-virada=SC20 RS; Orelha de gato=SP20 MG; Cavaquinho=CE PE20 BA; Grostoli=RS SC30|Grostoli veio com as famílias do norte da Itália.|
+rancho|Como você chama a compra grande do mês?|Compra do mês=SP RJ MG PR SC co ES; Rancho=RS AM PA AC RO; Feira=ne; Despesa=GO20 MG20|No Nordeste, fazer a feira inclui o supermercado.|T
+mercadinho|Como você chama a vendinha do bairro?|Mercadinho=ne SP; Venda=MG BA GO SP20 ES; Bodega=CE RN PB PI SC20; Armazém=RS SC RJ20; Taberna=PA AM AP; Mercearia=PR MS MT|Em Belém e em Manaus, taberna vende arroz e sabão.|T
+bar|Como você chama o bar simples do bairro?|Boteco=SP MG GO DF PR MS; Botequim=RJ; Pé-sujo=RJ30; Bodega=CE20 RS SC PB; Buteco=MG30; Birosca=RJ20 ES; Barzinho=BA PE no|
+churrasquinho|Como você chama a carne no palito vendida na rua?|Espetinho=SP PR PE MS PB RN AL; Churrasquinho=RJ MG BA ES RS DF; Churrasquinho de gato=*; Jantinha=GO70; Espeto=SC MT; Churrasco no palito=PA AM|Em Goiânia, a jantinha vem com arroz, feijão tropeiro e mandioca.|
+cachorroquente|O que não pode faltar no seu cachorro-quente?|Purê de batata=SP80; Ovo de codorna e uva-passa=RJ; Milho, ervilha e queijo ralado=RS SC MG; Carne moída=ne; Duas vinas=PR; Molho e batata palha=co no TO ES|A discussão mais séria da gastronomia nacional.|T
+pizza|O que você coloca na pizza salgada?|!Ketchup=RJ ES MG30 AM; Azeite=SP PR RS SC; Maionese=ne10 PR20 PA; Nada, por favor=SP30 DF; Molho de alho=GO MS MT|Não coloque ketchup na pizza perto de um paulista.|
+acai|Como você come açaí?|Com granola e banana=SP RJ PR SC RS MG co ES ne; Com farinha e peixe=PA AP; Com farinha de tapioca e açúcar=AM PA30 AC RO RR; Chamo de juçara=MA; Não como=DF10|No Pará o açaí salva o almoço, sem banana nem granola.|T
+feijao|Que feijão está na mesa todo dia?|Carioquinha=SP MG GO PR DF MS MT TO ES30; Preto=RJ RS SC ES PR30; De corda ou macassar=CE RN PB PI MA; !Mulatinho=BA PE AL SE; Da colônia ou manteiguinha=PA AM AP|O feijão carioca é o preferido dos paulistas. No Rio reina o preto.|T
+cuzcuzhora|Que nome você dá ao sanduíche com hambúrguer, ovo e tudo mais?|X-tudo=RJ MG ES SP GO ne no; Xis=RS90; Podrão=RJ20; X-salada=SP PR SC MS MT; Pit-dog=GO40|O xis gaúcho é prensado e maior que o prato.|T
+seguireto|Como você explica o caminho a quem pede informação?|Segue reto toda vida=SC PR MG20; Vai toda vida=ES RJ MG; Pega a direita e vai embora=SP DF; É bem ali=MA PI PA AM TO CE; Vai direto=ne; Segue sempre=RS|Se um maranhense disser que é bem ali, leve água.|T
+relogio|São 12h30. Como você fala?|Meio-dia e meia=*; Meio-dia e trinta=RS20 DF; Meio-dia e meio=SP20 PR20 SC20 MG20|A norma recomenda meia, de meia hora.|
+futebolgude|Como você pergunta "qual é a novidade"?|E aí, beleza?=SP PR DF; Coé=RJ; Qual foi?=RJ30 BA; Diga aí=PE BA PB AL SE; Bão?=MG GO; Tudo bem contigo?=RS SC PA; Diz aí, macho=CE; Fala, mano=AM RO AC|
+voce|Como você trata a pessoa com quem conversa?|Você=SP MG PR GO DF MS MT ES BA; Tu vai=RJ RS PE30 PB CE AM AP; Tu vais=PA MA SC; Cê=MG40 SP30 GO30; Ocê=MG20|No Pará e no Maranhão ainda se ouve o tu com o verbo na segunda pessoa.|T
+pai|Como você chama o seu pai?|Pai=SP MG PR SC RS RJ co no; !Painho=BA PE PB RN AL SE; Papai=CE PI MA PA AM; Coroa=RJ20; Véio=SP15 RS15|@08-08
+mae|Como você chama a sua mãe?|Mãe=SP MG PR SC RS RJ co no; !Mainha=BA PE PB RN AL SE; Mamãe=CE PI MA PA AM; Manhê!=SP20 RJ20|@05-09
+bolocarnaval|O que é Carnaval para você?|Trio elétrico=BA; Bloco de rua=RJ SP MG DF; Frevo e maracatu=PE; Escola de samba=RJ40 SP30 RS SC ES AM; Praia ou sítio, longe da folia=PR SC20 MS MT GO; Bonecos e papangus=PE20 AL; Descanso merecido=no RN PB CE MA PI SE TO|@02-09
+quadrilha|Que nome tem a festa de junho na sua terra?|São João=ne; Festa junina=SP RJ PR SC RS ES DF; Arraiá=MG GO MT MS TO; Boi-bumbá=AM PA AP; Quermesse=SP20 PR20|Em Campina Grande e em Caruaru, o São João dura o mês inteiro.|T@06-13
+natal|O que não falta na sua ceia de Natal?|Peru=SP MG RJ DF GO; Chester=SP30 RJ30 ES; Bacalhau=RJ20 PE BA20 PA; Pernil=MG30 PR MS MT; !Churrasco=RS SC; Galinha caipira=ne no TO|@12-24
+cidadequente|O que é "frio" para você?|Abaixo de 25 graus=no ne MT; Abaixo de 20=RJ ES GO TO MS; Abaixo de 15=SP MG DF; Abaixo de 10=PR SC; Só quando gela a grama=RS|@07-05
+tomadafila|Como você chama passar na frente dos outros na fila?|Furar fila=*; Cortar fila=PA AM; Dar uma de esperto=SP10; Passar a perna=RS10 SC10; Furar=ne|
+carrovelho|Como você chama um carro muito velho?|Lata-velha=*; Fubica=BA SE RS SC20; Calhambeque=SP RJ; Ximbica=CE PB MG20 BA20; Pau-velho=PE PB; Carroça=PR GO MT|
+terreno|Como você chama aquela descida íngreme da rua?|Ladeira=BA PE RJ ne; !Lomba=RS SC; Morro=MG ES GO SC30; Descida=SP PR MS MT DF; Rampa=no; Pirambeira=MG20 RJ10 SP15|T
+bolinhaisopor|Como você chama o copinho de cafezinho com um pouco de leite?|Pingado=SP PR MG MS; Café com leite=ne no RS SC GO; Média=RJ SP30 ES; Cortado=RS20 SC20|Média, em São Paulo, já foi até nome de pão: em Santos, é o pão francês.|
+bairrista|Como você chama a pequena rua estreita e sem saída?|Beco=ne no RS MG RJ20; Viela=SP PR; Travessa=PA RJ SP30; Servidão=SC; Vila=RJ30 ES; Ruela=GO MS MT DF|Servidão é endereço oficial em Florianópolis.|T
+vizinhos|Como você chama a conversa sem compromisso?|Bater papo=SP RJ PR DF; Prosear=MG GO SP20 MT; Charlar=RS; Trocar ideia=SP30 RS30; Jogar conversa fora=ES BA; Conversar miolo de pote=CE PB RN PI PE; Resenhar=BA40 AL SE|Miolo de pote é água, ou seja, conversa sem conteúdo.|T
+beijarmuito|Como você chama beijar alguém numa festa?|Ficar=*; Pegar=SP RJ MG; Dar uns pegas=PR SC SP20; Bitocar=MG10 BA10; Dar um cheiro=ne|@06-12
+namorado|Como você chama aquela paquera?|Crush=*; Paquera=SP RJ PR; Rolo=MG GO DF; Cacho=RS SC SP10; Xodó=ne; Peguete=RJ30 BA20|@06-11

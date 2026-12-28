@@ -1,40 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/giria/Header";
-import { Footer } from "@/components/giria/Footer";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { MapSection } from "@/components/giria/MapSection";
-import { ShareBanner } from "@/components/giria/ShareBanner";
-import { BR_STATES } from "@/lib/br-states";
-import { SITE_URL } from "@/lib/site";
+import { Pagina } from "@/components/locuta/Pagina";
+import { BR_STATES, noEstado } from "@/lib/br-states";
+import { getDictionaryWords } from "@/lib/dictionary.functions";
+import { seo } from "@/lib/seo";
+
+const achar = (uf: string) => BR_STATES.find((s) => s.uf === uf.toUpperCase());
 
 export const Route = createFileRoute("/mapa/$uf")({
+  loader: ({ params }) => {
+    if (!achar(params.uf)) throw notFound();
+    return getDictionaryWords();
+  },
   head: ({ params }) => {
-    const uf = (params.uf ?? "").toUpperCase();
-    const state = BR_STATES.find((s) => s.uf === uf);
-    const title = state ? `Gírias de ${state.name} (${uf}) | Locuta` : `Mapa de Gírias | Locuta`;
-    const description = state
-      ? `Descubra gírias e expressões típicas de ${state.name}. Origem, significado e exemplos de ${state.name} no Locuta.`
-      : "Explore gírias brasileiras por estado e região no mapa interativo do Locuta.";
-    const url = `${SITE_URL}/mapa/${uf}`;
-    return {
-      meta: [
-        { title },
-        { name: "description", content: description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary_large_image" },
-        { property: "og:url", content: url },
-        {
-          property: "og:image",
-          content: `${SITE_URL}/og-image.jpg`,
-        },
-        {
-          name: "twitter:image",
-          content: `${SITE_URL}/og-image.jpg`,
-        },
-      ],
-      links: [{ rel: "canonical", href: url }],
-    };
+    const nome = noEstado(params.uf.toUpperCase());
+    return seo({
+      titulo: `Gírias ouvidas ${nome} | Locuta`,
+      descricao: `Gírias e expressões ouvidas ${nome}, com significado e exemplo de uso.`,
+      caminho: `/mapa/${params.uf.toUpperCase()}`,
+    });
   },
   component: MapaUfPage,
 });
@@ -42,16 +26,8 @@ export const Route = createFileRoute("/mapa/$uf")({
 function MapaUfPage() {
   const { uf } = Route.useParams();
   return (
-    <div className="min-h-screen bg-bg">
-      <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
-        <Header />
-        <h1 className="sr-only">Gírias por estado</h1>
-        <main className="space-y-5">
-          <MapSection initialUf={uf.toUpperCase()} />
-          <ShareBanner />
-        </main>
-        <Footer />
-      </div>
-    </div>
+    <Pagina>
+      <MapSection girias={Route.useLoaderData()} uf={uf.toUpperCase()} />
+    </Pagina>
   );
 }

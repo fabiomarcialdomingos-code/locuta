@@ -10,35 +10,28 @@ const links = [
 ] as const;
 
 export function Footer() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState<boolean | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("giria_theme");
-    if (saved === "dark") setDark(true);
+    setDark(saved === "dark");
   }, []);
   useEffect(() => {
+    if (dark === null) return;
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("giria_theme", dark ? "dark" : "light");
   }, [dark]);
 
   return (
-    <footer className="bg-onyx rounded-2xl px-5 py-4 md:px-6 text-white">
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-        <div className="flex items-center gap-2 text-[12px] text-ink-400">
-          <div
-            className="grid h-6 w-6 place-items-center rounded-full bg-yellow text-sm"
-            aria-hidden="true"
-          >
-            😎
-          </div>
-          <span className="font-bold text-white">
-            <span className="text-yellow">Locuta</span>
-          </span>
-          <span>© 2026 — Feito com 💜 para todos os brasileiros</span>
-        </div>
-        <div className="flex flex-wrap items-center gap-4 text-[12px] text-ink-400">
+    <footer className="mt-6 bg-onyx text-white">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-6 text-sm md:px-6">
+        <p>
+          <span className="font-display font-extrabold text-yellow">locuta</span>
+          <span className="ml-3 text-white/75">O jeito de falar de cada canto do Brasil</span>
+        </p>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {links.map((l) => (
-            <Link key={l.to} to={l.to} className="hover:text-white">
+            <Link key={l.to} to={l.to} className="flex min-h-11 items-center hover:underline">
               {l.label}
             </Link>
           ))}
@@ -46,9 +39,9 @@ export function Footer() {
             type="button"
             onClick={() => setDark((d) => !d)}
             aria-label={dark ? "Ativar tema claro" : "Ativar tema escuro"}
-            className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/20"
+            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20"
           >
-            {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
         </div>
       </div>

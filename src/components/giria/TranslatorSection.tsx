@@ -229,9 +229,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
                 onClick={() => setMode(m.id)}
                 className={
                   "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition " +
-                  (isActive
-                    ? "bg-onyx text-white"
-                    : "bg-surface-alt text-ink-700 hover:bg-border")
+                  (isActive ? "bg-onyx text-white" : "bg-surface-alt text-ink-700 hover:bg-border")
                 }
               >
                 <span aria-hidden="true">{m.emoji}</span>

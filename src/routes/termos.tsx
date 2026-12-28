@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/giria/Header";
-import { Footer } from "@/components/giria/Footer";
+import { Pagina } from "@/components/locuta/Pagina";
 import { InstitutionalPage } from "@/components/giria/InstitutionalPage";
 import { SITE_URL } from "@/lib/site";
 
@@ -24,35 +23,31 @@ export const Route = createFileRoute("/termos")({
 
 function TermosPage() {
   return (
-    <div className="min-h-screen bg-bg">
-      <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
-        <Header />
-        <InstitutionalPage title="Termos de Uso" emoji="📄">
-          <p>
-            Ao utilizar o Locuta, você concorda com estes termos. O serviço é oferecido
-            gratuitamente, sem cadastro, com finalidade cultural e de entretenimento.
-          </p>
-          <h3>Uso da plataforma</h3>
-          <p>
-            Você pode traduzir, buscar e sugerir conteúdo desde que não envie material ilegal,
-            ofensivo, discriminatório, spam ou que viole direitos de terceiros. Sugestões
-            inadequadas serão removidas.
-          </p>
-          <h3>Conteúdo enviado</h3>
-          <p>
-            Ao enviar sugestões, você concede ao Locuta o direito de publicá-las, editá-las e
-            distribuí-las na plataforma. Não coletamos dados pessoais para essa finalidade.
-          </p>
-          <h3>Limitações</h3>
-          <p>
-            O tradutor usa inteligência artificial e pode conter erros ou interpretações culturais
-            imprecisas. Use o serviço com bom humor e senso crítico.
-          </p>
-          <h3>Alterações</h3>
-          <p>Podemos atualizar estes termos a qualquer momento. A versão vigente é sempre esta.</p>
-        </InstitutionalPage>
-        <Footer />
-      </div>
-    </div>
+    <Pagina>
+      <InstitutionalPage title="Termos de Uso" emoji="📄">
+        <p>
+          Ao utilizar o Locuta, você concorda com estes termos. O serviço é oferecido gratuitamente,
+          sem cadastro, com finalidade cultural e de entretenimento.
+        </p>
+        <h3>Uso da plataforma</h3>
+        <p>
+          Você pode traduzir, buscar e sugerir conteúdo desde que não envie material ilegal,
+          ofensivo, discriminatório, spam ou que viole direitos de terceiros. Sugestões inadequadas
+          serão removidas.
+        </p>
+        <h3>Conteúdo enviado</h3>
+        <p>
+          Ao enviar sugestões, você concede ao Locuta o direito de publicá-las, editá-las e
+          distribuí-las na plataforma. Não coletamos dados pessoais para essa finalidade.
+        </p>
+        <h3>Limitações</h3>
+        <p>
+          O tradutor usa inteligência artificial e pode conter erros ou interpretações culturais
+          imprecisas. Use o serviço com bom humor e senso crítico.
+        </p>
+        <h3>Alterações</h3>
+        <p>Podemos atualizar estes termos a qualquer momento. A versão vigente é sempre esta.</p>
+      </InstitutionalPage>
+    </Pagina>
   );
 }

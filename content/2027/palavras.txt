@@ -1,0 +1,237 @@
+# palavra | tipo (s=substantivo a=adjetivo v=verbo i=interjeição/expressão) | UFs onde é marcante | significado | exemplo
+Égua|i|PA AP|Exclamação de espanto, alegria ou raiva, conforme o tom|Égua, que calor é esse!
+Pai d'égua|a|PA AP|Muito bom, excelente|A festa de ontem foi pai d'égua.
+Pitiú|s|PA AM AP|Cheiro forte de peixe|Lava essa mão que está um pitiú só.
+Leso|a|AM PA|Bobo, distraído|Deixa de ser leso, a porta está aberta.
+Cunhantã|s|AM RR|Menina, moça|A cunhantã passou de ano com nota boa.
+Banzeiro|s|AM PA AP|Ondas que o barco provoca no rio|O banzeiro quase virou a canoa.
+Até o tucupi|i|AM PA|Cheio até o limite|Comi até o tucupi e ainda pedi sobremesa.
+Maceta|a|AM|Muito grande|Pescaram um tambaqui maceta.
+De bubuia|i|AM PA|Boiando, à toa, sem pressa|Passei o domingo de bubuia no rio.
+Brocado|a|AM PA AC RO|Morrendo de fome|Vamos almoçar que eu estou brocado.
+Telezé|i|AM|Você está louco? Está falando sério?|Sair nessa chuva? Telezé?
+Kikão|s|AM|Cachorro-quente|Comprei um kikão na praça.
+Visagem|s|PA AM MA|Fantasma, assombração|Ele jura que viu uma visagem no quintal.
+Ilharga|s|PA AP|Bem ao lado|A padaria fica na ilharga da igreja.
+Te mete!|i|PA|Olha só, que chique! Elogio com ironia|De carro novo? Te mete!
+Levou o farelo|i|PA|Deu-se mal, acabou|Foi teimar com a chefe e levou o farelo.
+Só o creme|a|PA|Muito bom ou muito bonito|Esse vestido ficou só o creme.
+Tucuju|s|AP|Quem nasce no Amapá, na fala popular|Sou tucuju e moro na beira do Amazonas.
+Macuxi|s|RR|Povo indígena e apelido carinhoso de quem é do estado|Boa Vista é terra de macuxi.
+Damurida|s|RR|Caldo indígena de peixe com muita pimenta|A damurida estava tão forte que chorei.
+Beradeiro|s|RO AC AM|Quem vive na beira do rio|O avô dele é beradeiro e conhece cada curva.
+Tacacá|s|PA AM AP|Caldo quente de tucupi, goma, jambu e camarão|Fim de tarde pede um tacacá na cuia.
+Treme-treme|s|PA|Efeito do jambu na boca, e também dança|O jambu deixou aquele treme-treme na língua.
+Carapanã|s|AM PA AC AP RO RR|Mosquito que pica à noite|Fecha a janela que está entrando carapanã.
+Casquinha de siri|s|MA BA SE|Siri desfiado servido na casca|Pedimos casquinha de siri na praia.
+Éguas|i|MA|Exclamação de surpresa, com um S no fim|Éguas, tu cresceste muito!
+Hein hein|i|MA|Concordância com deboche: é mesmo, né?|Hein hein, agora ele diz que não foi.
+Piqueno|s|MA|Rapaz, garoto, namorado|Quem é aquele piqueno com tua irmã?
+Radiola|s|MA|Grande parede de som das festas de reggae|A radiola tremeu o bairro inteiro.
+Cuxá|s|MA|Molho de vinagreira servido com arroz|Arroz de cuxá e peixe frito, não precisa de mais nada.
+Pedra|s|MA|Reggae de muito sucesso nas festas|O DJ tocou só pedra a noite toda.
+Liseira|s|PI CE MA|Falta de dinheiro|Fim de mês é uma liseira danada.
+Maria Isabel|s|PI MA CE|Arroz com carne de sol picada|Hoje o almoço é Maria Isabel.
+Cajuína|s|PI CE|Bebida clara e doce feita de caju|Traz uma cajuína bem gelada.
+Dar fé|v|PI CE PB RN PE|Perceber, notar|Quando dei fé, já era meia-noite.
+Peia|s|PI CE MA RN|Surra ou derrota feia|O time levou uma peia de cinco a zero.
+Arrumação|s|PI CE MA|Situação esquisita, invenção de moda|Que arrumação é essa no meio da sala?
+Marminino|i|CE PI MA|Mas, menino! Exclamação de espanto|Marminino, isso são horas?
+Arre égua|i|CE|Exclamação de susto ou impaciência|Arre égua, essa fila não anda!
+Macho|i|CE|Jeito de chamar o amigo, qualquer que seja|Macho, tu não vai acreditar.
+Abirobado|a|CE PE PB|Meio doido, sem juízo|Só um abirobado sai nesse sol sem chapéu.
+Avexado|a|CE PE PB RN PI BA|Apressado, afobado|Não fica avexado que dá tempo.
+Botar boneco|v|CE|Criar confusão, fazer escândalo|Ela botou boneco porque o pedido atrasou.
+Dar o prego|v|CE PI RN|Parar de funcionar, enguiçar|O carro deu o prego na subida.
+Espilicute|a|CE|Esperta, graciosa e cheia de vida|A menina é espilicute que só ela.
+Estribado|a|CE PE PB RN|Cheio de dinheiro|Recebeu o décimo terceiro e está estribado.
+Frescar|v|CE|Brincar, fazer piada com alguém|Calma, eu estou só frescando contigo.
+Rebolar no mato|v|CE PI RN|Jogar fora|Essa caixa velha pode rebolar no mato.
+Triscar|v|CE PI PE BA RN|Encostar de leve|Nem trisquei e o copo caiu.
+Pebado|a|CE PI RN|Em apuros, sem saída|Se a prova for hoje, eu estou pebado.
+Marmota|s|CE PI PB|Coisa estranha ou roupa esquisita|Que marmota é essa que tu vestiu?
+Ruma|s|CE PI RN PB|Um monte, grande quantidade|Tem uma ruma de louça na pia.
+Papoco|s|CE PI PB RN|Estouro, barulho forte|Deu um papoco e acabou a luz.
+Ingembrado|a|CE PB RN|Torto, desajeitado|A estante ficou toda ingembrada.
+Varapau|s|CE PI MG|Pessoa muito alta e magra|O filho dela virou um varapau.
+Boy|i|RN|Pessoa qualquer; rapaz, cara|Boy, que história é essa?
+Arengar|v|RN PB PE CE AL|Brigar por bobagem, implicar|Parem de arengar aí atrás!
+Pirangueiro|a|PE RN PB AL|Que não gosta de gastar|É tão pirangueiro que divide o chiclete.
+Papa-jerimum|s|RN|Apelido de quem nasce no estado|Sou papa-jerimum com muito orgulho.
+Pantim|s|RN PE PB|Exagero, drama desnecessário|Para de pantim, foi só um arranhão.
+Ginga com tapioca|s|RN|Peixinho frito servido na goma de mandioca|Na Redinha, peça ginga com tapioca.
+Galego|s|RN PE PB CE|Pessoa loira ou de pele clara|Chama aquele galego de boné.
+Bexiga|i|PB PE|Palavra para reclamar ou reforçar|Que calor da bexiga!
+Bexiga lixa|i|PB|Exclamação de raiva ou de espanto|Bexiga lixa, perdi o ônibus!
+Oxente|i|PB PE BA AL SE RN CE|Ué! Exclamação de estranheza|Oxente, cadê o povo?
+Mangar|v|PB PE CE RN AL PI|Zombar, rir de alguém|Não mangue do sotaque dos outros.
+Enxerido|a|PB PE CE RN|Que se mete onde não foi chamado|Que menino enxerido, ouvindo a conversa!
+Esbaforido|a|PB PE BA|Sem fôlego, de tanta pressa|Chegou esbaforido, cinco minutos atrasado.
+Mói|s|PB PE RN|Porção, feixe, um tanto de coisas|Me dá um mói de coentro.
+Virado no mói de coentro|a|PE PB|Muito agitado ou muito bravo|O chefe hoje está virado no mói de coentro.
+Visse|i|PE PB AL|Ouviu? Entendeu?|Chega cedo amanhã, visse?
+Arretado|a|PE PB AL CE BA RN SE|Muito bom; ou muito irritado, conforme o tom|Que livro arretado!
+Bigu|s|PE PB AL|Carona|Me dá um bigu até a praça?
+Laursa|s|PE|Urso do Carnaval que pede dinheiro na rua|A laursa quer dinheiro, quem não dá é pirangueiro.
+Arrodear|v|PE PB AL RN SE BA|Dar a volta, contornar|A ponte fechou, tem que arrodear.
+Pitoco|s|PE PB RN|Pedaço muito pequeno, toquinho|Só sobrou um pitoco de lápis.
+Rochedo|a|PE|Muito bom, de confiança|Fica tranquilo que ele é rochedo.
+Xexeiro|a|PE PB AL|Quem não paga o que deve|Não vende fiado para xexeiro.
+Cabuloso|a|PE MG DF SP|Impressionante, para o bem ou para o mal|O final do filme é cabuloso.
+Munganga|s|PE PB AL RN|Careta, gesto engraçado|O bebê ri de qualquer munganga.
+Alma sebosa|s|PE|Pessoa ruim, de mau-caráter|Aquele golpista é uma alma sebosa.
+Fuleragem|s|PE CE RN PB|Coisa sem valor ou brincadeira sem seriedade|Esse guarda-chuva é fuleragem.
+Mundiça|s|CE AL PE|Bagunça de gente mal-educada|Deixaram lixo na areia, que mundiça!
+Bença|i|AL SE PE BA PB|Pedido de bênção aos mais velhos|Bença, vó!
+Aperreio|s|AL PE PB CE RN SE|Aflição, preocupação|Foi um aperreio achar o documento.
+Sururu|s|AL SE|Molusco típico da lagoa; e também confusão|O caldinho de sururu é de lamber a colher.
+Ximbra|s|AL|Bolinha de vidro de brincar|Ganhei todas as ximbras do recreio.
+Amostrado|a|AL PE PB SE RN|Que gosta de se exibir|Comprou o tênis e já ficou todo amostrado.
+Cabrunco|i|SE RJ|Palavra usada para praguejar ou exclamar|Que cabrunco é esse no meu quintal?
+Marinete|s|SE BA|Ônibus antigo do interior|A marinete chegava com a poeira da estrada.
+Só a gota|a|SE PB AL|Terrível, difícil de aguentar|Esse trânsito está só a gota.
+Azuado|a|SE BA AL|Zonzo, atordoado com barulho|Saí do show azuado.
+Zuada|s|BA SE PE AL CE|Barulheira|Que zuada é essa a esta hora?
+Barril|a|BA|Difícil, perigoso ou incrível|Essa prova foi barril.
+Barril dobrado|a|BA|Difícil demais, o dobro do normal|Subir a ladeira de salto é barril dobrado.
+Lá ele|i|BA|Eu não! Frase para escapar de duplo sentido|Sentou no molhado? Lá ele!
+Meu rei|i|BA|Forma simpática de chamar alguém|Diga aí, meu rei, vai querer o quê?
+Painho|s|BA PE SE PB AL RN|Pai|Painho chegou da feira.
+Comer água|v|BA|Tomar bebida alcoólica|A turma foi comer água no Rio Vermelho.
+Se plante|i|BA|Fique quieto, comporte-se|Se plante aí e espere sua vez.
+Colé de mermo|i|BA|E aí, qual é a novidade?|Colé de mermo, tudo em paz?
+Buzu|s|BA|Ônibus|O buzu passou lotado.
+Retado|a|BA SE|Muito bom ou muito zangado|A professora ficou retada com a bagunça.
+Porreta|a|BA PE SE|Ótimo, muito legal|O show foi porreta.
+Niuma|i|BA|Não tem problema, tudo certo|Quebrou o copo? É niuma.
+Brocar|v|BA|Arrasar, fazer muito bem feito|Ela brocou na apresentação.
+Pivete|s|BA RJ SP CE|Menino, moleque|O pivete joga muita bola.
+Abará|s|BA|Massa de feijão-fradinho cozida na folha de bananeira|Prefiro abará a acarajé.
+Gastura|s|BA MG ES GO CE|Aflição, agonia no corpo|Unha no quadro me dá gastura.
+Ó paí, ó|i|BA|Olhe para isso! Veja só!|Ó paí, ó, derrubou tudo.
+Pongar|v|BA SE|Subir em veículo em movimento, pegar carona|Pongou na bicicleta do irmão.
+Uai|i|MG GO|Exclamação de surpresa, dúvida ou explicação|Uai, cê não ia viajar?
+Trem|s|MG GO|Qualquer coisa do mundo|Pega esse trem aí em cima da mesa.
+Sô|i|MG|Redução de senhor, usada no fim da frase|Entra, sô, a casa é sua.
+Nó|i|MG|Exclamação, redução de Nossa Senhora|Nó, que bolo bonito!
+Arreda|v|MG GO|Afaste, chegue para o lado|Arreda um cadim pra eu sentar.
+Garrado|a|MG|Ocupado, preso em uma tarefa ou no trânsito|Tô garrado no serviço até tarde.
+Cadim|s|MG|Um pouquinho|Põe só um cadim de açúcar.
+Capiau|s|MG SP|Pessoa da roça, caipira|Meu tio é capiau e faz o melhor queijo.
+Custoso|a|MG GO|Difícil de lidar, levado|Esse menino é custoso demais.
+Pelejar|v|MG GO|Insistir, tentar muito|Pelejei, mas a tampa não abriu.
+Quitanda|s|MG GO|Bolos, biscoitos e pães caseiros|Vó fez quitanda para o café da tarde.
+Cê besta|i|MG|Imagina! Que nada!|Cê besta, não precisava trazer presente.
+Espia só|i|MG|Olha só, repara|Espia só que lua bonita.
+Pão de sal|s|MG ES BA|O pãozinho comum da padaria|Traz seis pães de sal bem morenos.
+Copo lagoinha|s|MG|Copo de vidro canelado de bar|Cerveja gelada no copo lagoinha.
+Jacu|s|MG SP PR|Pessoa sem traquejo, desajeitada|Fiquei igual jacu olhando os prédios.
+Pocar|v|ES|Estourar, arrebentar; ou ir muito bem|O balão pocou no meio da festa.
+Taruíra|s|ES|Lagartixa|Tem uma taruíra atrás do quadro.
+Iá|i|ES|Exclamação de espanto|Iá, você por aqui?
+Moqueca|s|ES BA|Ensopado de peixe na panela de barro|Moqueca sem dendê, por favor.
+Torta capixaba|s|ES|Prato de frutos do mar da Semana Santa|A torta capixaba saiu do forno.
+Mermão|i|RJ|Meu irmão, forma de chamar o amigo|Mermão, que jogo foi aquele!
+Caô|s|RJ|Mentira, conversa fiada|Isso é caô, ele nem estava lá.
+Já é|i|RJ|Combinado, fechado|Praia às nove? Já é!
+Bolado|a|RJ|Chateado ou preocupado|Fiquei bolado com aquela mensagem.
+Sinistro|a|RJ|Impressionante, muito bom ou muito difícil|O cara joga de um jeito sinistro.
+Coé|i|RJ|Qual é? Saudação ou cobrança|Coé, sumiu por quê?
+Maneiro|a|RJ ES|Legal, bacana|Que tênis maneiro!
+Vacilão|a|RJ SP|Quem falha com os outros|Esqueceu meu aniversário, vacilão.
+Formou|i|RJ|Está combinado|Cinema hoje? Formou!
+Mate de galão|s|RJ|Chá gelado vendido nas areias da praia|Mate de galão com limão, por favor.
+Meter o pé|v|RJ ES|Ir embora|Já é tarde, vou meter o pé.
+Mó|a|RJ SP|Muito, grande|Deu mó trabalho montar isso.
+X9|s|RJ SP|Quem entrega os outros|Quem foi o X9 que contou?
+Podrão|s|RJ|Lanche caprichado de barraca de rua|Depois do baile, um podrão.
+Tirar onda|v|RJ BA PE|Exibir-se ou zombar|Está tirando onda de moto nova.
+Meu|i|SP|Forma de chamar qualquer pessoa|Ô meu, olha por onde anda!
+Trampo|s|SP PR MS|Trabalho, emprego|Saí do trampo às seis.
+Da hora|a|SP|Muito legal|Esse lugar é da hora.
+Padoca|s|SP|Padaria, com carinho|Café na padoca no domingo cedo.
+Truta|s|SP|Amigo próximo, parceiro|Ele é meu truta desde a escola.
+Balada|s|SP PR|Festa noturna, casa de dança|A balada acabou de manhã.
+Embaçado|a|SP|Complicado, difícil|Estacionar aqui é embaçado.
+Firmeza|i|SP|Tudo certo, combinado|Passo aí às oito, firmeza?
+Treta|s|SP|Briga, confusão|Deu treta no grupo do condomínio.
+Bico|s|SP|Trabalho temporário|Ele faz bico de garçom.
+Perua|s|SP|Van que leva passageiros ou alunos|A perua escolar passa às sete.
+Farol|s|SP|O semáforo|Vira à direita no segundo farol.
+Bexiga de festa|s|SP PR|Balão de ar para enfeitar aniversário|Faltou encher as bexigas de festa.
+Ô loco|i|SP PR|Exclamação de espanto ou admiração|Ô loco, quanta gente!
+Encanado|a|SP PR|Preocupado com alguma ideia fixa|Fiquei encanado com o que ela disse.
+Mina|s|SP|Moça, garota|Aquela mina toca bateria.
+Marginal|s|SP|Avenida que acompanha o rio|A marginal parou às seis da tarde.
+Virado|s|SP|Prato com feijão engrossado, bisteca e couve|Segunda-feira é dia de virado.
+Piá|s|PR SC|Menino|O piá saiu sem casaco.
+Vina|s|PR|Salsicha|Quero um cachorro-quente com duas vinas.
+Penal|s|PR SC|Estojo de lápis|Esqueci o penal na escola.
+Jaguara|a|PR SC|Pessoa sem-vergonha, malandra; e cachorro sem raça|Esse jaguara me deve desde janeiro.
+Djanho|i|PR|Diabo, em tom de brincadeira|Que djanho aconteceu aqui?
+Posar|v|PR SC RS|Dormir na casa de alguém|Vou posar na casa da minha tia.
+Loque|a|PR|Bobo, tolo|Deixa de ser loque e escuta.
+Gasosa|s|PR SC|Refrigerante|Uma gasosa de framboesa, por favor.
+Japona|s|PR SC|Casaco grosso de frio|Leva a japona que vai gelar.
+Barreado|s|PR|Carne cozida por horas em panela vedada|Fomos a Morretes comer barreado.
+Carpir um lote|v|PR SP|Arrumar o que fazer, ir trabalhar|Vai carpir um lote em vez de reclamar!
+Manezinho|s|SC|Quem nasce na ilha de Florianópolis|O manezinho fala rápido e cantado.
+Istepô|s|SC|Pessoa danada, em tom de bronca ou carinho|Ô istepô, volta aqui!
+Mô quirido|i|SC|Meu querido, forma de chamar alguém|Mô quirido, o ônibus já passou.
+Tanso|a|SC|Bobo, tapado|Fui tanso de acreditar.
+Segue reto toda vida|i|SC PR|Continue em frente, sem virar|Pro centro? Segue reto toda vida.
+Chineque|s|SC PR|Pão doce em espiral com farofa|Um chineque e um café preto.
+Berbigão|s|SC|Molusco pequeno da praia, comido no pirão|Catamos berbigão na maré baixa.
+Dazumbanho|i|SC|Você arrasa, manda muito bem|Dazumbanho nessa tainha, hein!
+Arrombassi|i|SC|Mandou muito bem, acertou em cheio|Arrombassi no presente!
+Mofas com a pomba na balaia|i|SC|Vai esperar sentado, porque não vai acontecer|Achas que ele paga? Mofas com a pomba na balaia.
+Bah|i|RS|Exclamação para tudo: susto, pena, alegria|Bah, que notícia boa!
+Tchê|i|RS|Forma de chamar o outro, no começo ou no fim da frase|Tudo bem contigo, tchê?
+Tri|a|RS|Muito, muito bom|O churrasco estava tri bom.
+Capaz|i|RS PR SC|Imagina! De jeito nenhum!|Incomodar? Capaz!
+Cair os butiá do bolso|i|RS|Ficar muito espantado|Vi o preço e me caíram os butiá do bolso.
+Lagartear|v|RS SC|Ficar ao sol para se aquecer|Depois do almoço, vamos lagartear no pátio.
+Atucanado|a|RS|Cheio de preocupação ou de serviço|Ando atucanado com as provas.
+Guaipeca|s|RS SC|Cachorro pequeno sem raça|O guaipeca dorme no sofá.
+Pila|s|RS SC PR|Dinheiro; um real|Custa dez pila.
+Xis|s|RS|Sanduíche prensado e enorme|Dividimos um xis coração.
+Peleia|s|RS|Briga, disputa|O clássico foi uma peleia até o fim.
+Gaudério|s|RS|Gaúcho do campo, apegado às tradições|O gaudério chegou de bota e bombacha.
+Prenda|s|RS|Moça vestida de forma tradicional|A prenda dançou a noite toda.
+Pechada|s|RS|Batida entre carros|Teve uma pechada na esquina.
+Lomba|s|RS|Ladeira, subida íngreme|A casa fica no alto da lomba.
+Cuia|s|RS SC PR|Recipiente do chimarrão|Passa a cuia, que é a tua vez.
+Entrevero|s|RS SC|Confusão, mistura; e prato de carnes com pinhão|Deu um entrevero na fila.
+Bagual|a|RS|Muito bom, forte, impressionante|Que gol bagual!
+Mas bah|i|RS|O bah com reforço, para grandes espantos|Mas bah, que friaca!
+De vereda|i|RS|Imediatamente, de uma vez|Resolve isso de vereda.
+Bolicho|s|RS MS|Pequeno armazém de beira de estrada|Parei no bolicho para comprar erva.
+Tereré|s|MS MT|Erva-mate com água gelada|Roda de tereré na sombra da mangueira.
+Quebra-torto|s|MS MT|Café da manhã reforçado do Pantanal|O quebra-torto tem arroz de carreteiro.
+Guampa|s|MS RS|Copo feito de chifre|Enche a guampa de gelo.
+Chipa|s|MS|Pãozinho de queijo em forma de ferradura|Comprei chipa quentinha na rodoviária.
+Sopa paraguaia|s|MS|Torta salgada de milho e queijo, que se come com garfo|A sopa paraguaia já saiu do forno.
+Vôte|i|MT|Exclamação de espanto ou de repulsa|Vôte, que bicho é esse?
+Digoreste|a|MT|Muito bom, excelente|O peixe da minha avó é digoreste.
+Rebuça e tchuça|i|MT|Cubra-se e encolha-se, que esfriou|Friagem chegando: rebuça e tchuça!
+Pau-rodado|s|MT|Pessoa que veio de fora morar na cidade|Sou pau-rodado, mas já como pacu.
+Tchá por Deus|i|MT|Deus me livre! Que susto!|Tchá por Deus, que chuva é essa?
+Pit-dog|s|GO|Trailer de sanduíches na rua|Lanchamos no pit-dog da praça.
+Anêim|i|GO MG|Ah, não! Reclamação com preguiça|Anêim, já tenho que levantar?
+Dar rata|v|GO|Cometer uma gafe|Dei rata e troquei o nome da noiva.
+Capar o gato|v|GO TO MA|Ir embora|Está tarde, vou capar o gato.
+Pequi|s|GO TO MG MT|Fruto amarelo do cerrado, com espinhos no caroço|Não morda o pequi, só roa!
+Empadão|s|GO|Torta individual com frango, linguiça e guariroba|O empadão de Goiás vale por um almoço.
+Apiar|v|GO MG|Descer do carro ou do cavalo|Vamos apiar e tomar um café.
+Camelo|s|DF RJ|Bicicleta|Fui de camelo até a Asa Norte.
+Véi|i|DF BA MG|Forma de chamar o amigo|Véi, que céu é esse?
+Tesourinha|s|DF|Alça de retorno entre as quadras|Errei a tesourinha e dei a volta na quadra.
+Candango|s|DF|Trabalhador que ergueu a capital|Meu avô foi candango.
+Paia|a|DF GO MG|Sem graça, ruim|A festa estava paia.
+Zebrinha|s|DF|Micro-ônibus que circulava entre as quadras|Peguei a zebrinha para a rodoviária.
+Morgado|a|DF PE RN|Sem energia, sem animação|Fiquei morgado depois do almoço.
+Isturdia|i|TO GO MG|Outro dia, um dia desses|Isturdia eu vi teu irmão na feira.
+Chambari|s|TO|Cozido de carne do músculo com osso|Na feira de Palmas tem chambari.
+De rocha|i|AP PA AM AC|É verdade, pode confiar|Vou sim, de rocha!
+Baixaria|s|AC|Prato de cuscuz, carne moída, ovo e tomate|No mercado de Rio Branco, peça uma baixaria.
+Seringal|s|AC RO AM|Floresta onde se extrai o látex|A bisavó dela nasceu no seringal.

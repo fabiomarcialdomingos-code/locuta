@@ -2,7 +2,10 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 export type DictionaryWord = {
-  id: string;
+  /** Vazio nas palavras da casa, que ainda não recebem curtidas. */
+  id: string | null;
+  slug: string;
+  ufs: string[];
   word: string;
   region: string;
   state_uf: string | null;
@@ -14,18 +17,18 @@ export type DictionaryWord = {
   locuta_validated: boolean | null;
 };
 
+/** Junta as gírias do banco com as palavras da casa que ainda não estão nele. */
 export const getDictionaryWords = createServerFn().handler(async (): Promise<DictionaryWord[]> => {
-  const { sql } = await import("@/lib/db.server");
-
-  const rows = await sql`
-    SELECT id, word, region, state_uf, meaning, example, likes_count,
-           locuta_confidence, locuta_origem, locuta_validated
-    FROM site_dictionary_words
-    ORDER BY likes_count DESC, word ASC
-  `;
-
-  return rows as DictionaryWord[];
+  const { buscarGirias } = await import("./dictionary.server");
+  return buscarGirias();
 });
+
+export const getGiria = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => z.object({ slug: z.string().min(1).max(80) }).parse(data))
+  .handler(async ({ data }): Promise<DictionaryWord | null> => {
+    const { buscarGirias } = await import("./dictionary.server");
+    return (await buscarGirias()).find((g) => g.slug === data.slug) ?? null;
+  });
 
 const AnonIdInput = z.object({ anonId: z.string().min(8).max(64) });
 

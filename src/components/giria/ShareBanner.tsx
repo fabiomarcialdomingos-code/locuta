@@ -1,7 +1,7 @@
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
-const SHARE_TEXT = "Descobri o Locuta — traduz frases pros sotaques do Brasil todo 🇧🇷😎";
+const SHARE_TEXT = "Olha este site com os jeitos de falar do Brasil todo:";
 
 function getUrl() {
   return typeof window !== "undefined" ? window.location.href : "https://locuta.com.br";
@@ -43,9 +43,9 @@ export function ShareBanner() {
           </span>
           <div>
             <h3 className="text-base md:text-lg font-extrabold text-onyx">
-              Compartilhe e espalhe a zoeira!
+              Mande para quem fala diferente de você
             </h3>
-            <p className="text-[13px] text-onyx/70">Traduza, compartilhe e marque os amigos!</p>
+            <p className="text-[13px] text-onyx/70">A graça é comparar.</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -1,9 +1,23 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Search, ThumbsUp, ChevronDown, MapPin, ShieldCheck, ScrollText } from "lucide-react";
+import {
+  BookOpen,
+  Search,
+  ThumbsUp,
+  ChevronDown,
+  MapPin,
+  ShieldCheck,
+  ScrollText,
+} from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { getDictionaryWords, getMyDictionaryLikes, toggleDictionaryLike } from "@/lib/dictionary.functions";
+import {
+  getDictionaryWords,
+  getMyDictionaryLikes,
+  toggleDictionaryLike,
+  type DictionaryWord,
+} from "@/lib/dictionary.functions";
 import { getAnonId } from "@/lib/anon-id";
 
 const hot = ["Mermão", "Oxente", "Brabo", "Visse", "Trem", "Arretado", "Pô", "Bah"];
@@ -24,16 +38,18 @@ function fmt(n: number) {
   return n >= 1000 ? (n / 1000).toFixed(1).replace(".0", "") + "k" : String(n);
 }
 
-export function DictionarySection() {
+export function DictionarySection({ inicial }: { inicial: DictionaryWord[] }) {
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [expandedHistoria, setExpandedHistoria] = useState<Set<string>>(new Set());
   const qc = useQueryClient();
   const anonId = getAnonId();
 
-  const { data: words = [], isLoading } = useQuery({
+  const { data: words } = useQuery({
     queryKey: ["dictionary_words"],
     queryFn: () => getDictionaryWords(),
+    initialData: inicial,
+    staleTime: 60_000,
   });
 
   const toggleHistoria = (id: string) => {
@@ -73,7 +89,7 @@ export function DictionarySection() {
     );
   }, [words, query]);
 
-  const visible = showAll || query ? filtered : filtered.slice(0, 8);
+  const visible = showAll || query ? filtered : filtered.slice(0, 24);
 
   return (
     <section className="card-surface soft-shadow rounded-[20px] p-5 md:p-6">
@@ -83,7 +99,9 @@ export function DictionarySection() {
             <BookOpen className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg md:text-xl font-extrabold text-ink-900">Dicionário de Gírias</h2>
+            <h1 className="text-lg md:text-2xl font-extrabold text-ink-900">
+              Dicionário de gírias
+            </h1>
             <p className="text-[13px] text-ink-500">Busque o significado e a origem das gírias</p>
           </div>
         </div>
@@ -117,18 +135,16 @@ export function DictionarySection() {
         ))}
       </div>
 
-      {isLoading ? (
-        <div className="text-center text-sm text-ink-500 py-6">Carregando gírias...</div>
-      ) : visible.length === 0 ? (
+      {visible.length === 0 ? (
         <div className="text-center text-sm text-ink-500 py-6">
           Nenhuma gíria encontrada{query ? ` para "${query}"` : ""}.
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {visible.map((w) => {
-            const isLiked = liked.has(w.id);
+            const isLiked = w.id !== null && liked.has(w.id);
             const isValidated = Boolean(w.locuta_validated);
-            const historiaExpanded = expandedHistoria.has(w.id);
+            const historiaExpanded = expandedHistoria.has(w.slug);
             const historia = w.locuta_origem?.trim() || null;
             const historiaIsLong = (historia?.length ?? 0) > HISTORIA_PREVIEW_LEN;
             const historiaText =
@@ -136,10 +152,14 @@ export function DictionarySection() {
                 ? historia.slice(0, HISTORIA_PREVIEW_LEN).trimEnd() + "…"
                 : historia;
             return (
-              <div key={w.id} className="card-surface p-4 flex flex-col gap-2">
+              <div key={w.slug} className="card-surface p-4 flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-1.5 min-w-0">
-                    <h4 className="text-base font-extrabold text-ink-900 truncate">{w.word}</h4>
+                    <h3 className="truncate text-base font-extrabold text-ink-900">
+                      <Link to="/giria/$slug" params={{ slug: w.slug }} className="hover:underline">
+                        {w.word}
+                      </Link>
+                    </h3>
                     {isValidated && (
                       <span
                         title={
@@ -183,7 +203,7 @@ export function DictionarySection() {
                     {historiaIsLong && (
                       <button
                         type="button"
-                        onClick={() => toggleHistoria(w.id)}
+                        onClick={() => toggleHistoria(w.slug)}
                         className="mt-1 font-semibold text-purple hover:underline"
                       >
                         {historiaExpanded ? "Ver menos" : "Ver história completa"}
@@ -191,32 +211,34 @@ export function DictionarySection() {
                     )}
                   </div>
                 )}
-                <button
-                  type="button"
-                  onClick={() => toggleLike.mutate(w.id)}
-                  disabled={toggleLike.isPending}
-                  aria-pressed={isLiked}
-                  className={
-                    "pt-2 mt-auto flex items-center gap-1.5 text-[12px] transition disabled:opacity-60 " +
-                    (isLiked ? "text-purple font-semibold" : "text-ink-500 hover:text-ink-700")
-                  }
-                >
-                  <ThumbsUp className="h-3.5 w-3.5" />
-                  {fmt(w.likes_count)}
-                </button>
+                {w.id && (
+                  <button
+                    type="button"
+                    onClick={() => toggleLike.mutate(w.id!)}
+                    disabled={toggleLike.isPending}
+                    aria-pressed={isLiked}
+                    className={
+                      "pt-2 mt-auto flex items-center gap-1.5 text-[12px] transition disabled:opacity-60 " +
+                      (isLiked ? "text-purple font-semibold" : "text-ink-500 hover:text-ink-700")
+                    }
+                  >
+                    <ThumbsUp className="h-3.5 w-3.5" />
+                    {fmt(w.likes_count)}
+                  </button>
+                )}
               </div>
             );
           })}
         </div>
       )}
 
-      {!query && filtered.length > 8 && (
+      {!query && filtered.length > 24 && (
         <button
           type="button"
           onClick={() => setShowAll((s) => !s)}
           className="mt-4 mx-auto flex items-center gap-1 text-xs font-semibold text-ink-500 hover:text-ink-700"
         >
-          {showAll ? "Ver menos" : `Ver mais gírias (${filtered.length - 8})`}{" "}
+          {showAll ? "Ver menos" : `Ver mais gírias (${filtered.length - 24})`}{" "}
           <ChevronDown className={"h-3.5 w-3.5 transition " + (showAll ? "rotate-180" : "")} />
         </button>
       )}

@@ -16,44 +16,60 @@ export const MODE_INSTRUCTIONS: Record<TranslatorMode, string> = {
 };
 
 export const ACCENT_HINT: Record<SotaqueId, string> = {
-  // Norte
-  acre: "Acreês (Acre): use 'mermão', 'suave', 'maneiro', 'top'.",
-  rondonia: "Rondoniês (Rondônia): use 'tchê', 'bah', 'guri', 'suave'.",
-  amazonas: "Amazonês (Amazonas): use 'mermão', 'visse', 'arretado', 'massa'.",
-  para: "Paraensês (Pará): use 'mermão', 'oxente', 'visse', 'arretado'.",
-  amapa: "Amapaês (Amapá): use 'mermão', 'suave', 'maneiro'.",
-  tocantins: "Tocantinês (Tocantins): use 'tchê', 'bah', 'suave'.",
-  // Nordeste
-  maranhao: "Maranhensês (Maranhão): use 'oxente', 'meu rei', 'arretado', 'visse'.",
-  piaui: "Piauiês (Piauí): use 'oxente', 'meu rei', 'visse', 'arretado'.",
-  ceara: "Cearensês (Ceará): use 'oxente', 'meu rei', 'arretado', 'massa'.",
+  acre: "Acreano (AC): use só o que couber de 'de rocha', 'brocado', 'rapaz', 'mano'. Não use gírias marcantes de outros estados.",
+  rondonia:
+    "Rondoniense (RO): use só o que couber de 'mano', 'brocado', 'rapaz', com fala misturada de Norte e Sul. Não use gírias marcantes de outros estados.",
+  amazonas:
+    "Amazonense (AM): use só o que couber de 'mano', 'maninho', 'leso', 'até o tucupi', 'maceta', 'brocado'. Não use gírias marcantes de outros estados.",
+  para: "Paraense (PA): use só o que couber de 'égua', 'pai d'égua', 'mana', 'só o creme', e o tu bem conjugado. Não use gírias marcantes de outros estados.",
+  amapa:
+    "Amapaense (AP): use só o que couber de 'égua', 'de rocha', 'pai d'égua', 'mano'. Não use gírias marcantes de outros estados.",
+  tocantins:
+    "Tocantinense (TO): use só o que couber de 'isturdia', 'capar o gato', 'uai', 'rapaz'. Não use gírias marcantes de outros estados.",
+  maranhao:
+    "Maranhense (MA): use só o que couber de 'éguas', 'hein hein', 'piqueno', 'é bem ali', e o tu bem conjugado. Não use gírias marcantes de outros estados.",
+  piaui:
+    "Piauiense (PI): use só o que couber de 'marminino', 'rapaz', 'dar fé', 'liseira', 'vixe'. Não use gírias marcantes de outros estados.",
+  ceara:
+    "Cearense (CE): use só o que couber de 'macho', 'marminino', 'arre égua', 'avexado', 'abirobado', 'vixe'. Não use gírias marcantes de outros estados.",
   "rio-grande-do-norte":
-    "Potiguarês (Rio Grande do Norte): use 'meu rei', 'oxente', 'arretado', 'visse'.",
-  paraiba: "Paraibês (Paraíba): use 'oxente', 'meu rei', 'arretado', 'visse'.",
-  pernambuco: "Pernambuquês (Pernambuco): use 'oxente', 'meu rei', 'arretado', 'visse'.",
-  alagoas: "Alagoanês (Alagoas): use 'oxente', 'meu rei', 'arretado', 'visse'.",
-  sergipe: "Sergipanês (Sergipe): use 'oxente', 'meu rei', 'arretado', 'visse'.",
-  baianes: "Baianês (Bahia): use 'meu rei', 'painho', 'vixe', 'oxente', com jeito manso.",
-  // Centro-Oeste
-  "mato-grosso": "Mato-Grossês (Mato Grosso): use 'tchê', 'bah', 'suave', 'guri'.",
+    "Potiguar (RN): use só o que couber de 'boy', 'boyzinha', 'pantim', 'arengar', 'oxe'. Não use gírias marcantes de outros estados.",
+  paraiba:
+    "Paraibano (PB): use só o que couber de 'oxente', 'bexiga lixa', 'mangar', 'visse', 'arretado'. Não use gírias marcantes de outros estados.",
+  pernambuco:
+    "Pernambucano (PE): use só o que couber de 'visse', 'oxe', 'arretado', 'massa', 'pantim', 'virado no mói de coentro'. Não use gírias marcantes de outros estados.",
+  alagoas:
+    "Alagoano (AL): use só o que couber de 'oxe', 'aperreio', 'amostrado', 'vixe', 'visse'. Não use gírias marcantes de outros estados.",
+  sergipe:
+    "Sergipano (SE): use só o que couber de 'oxe', 'cabrunco', 'só a gota', 'vixe'. Não use gírias marcantes de outros estados.",
+  baianes:
+    "Baiano (BA): use só o que couber de 'oxe', 'véi', 'massa', 'barril', 'meu rei', 'painho', 'lá ele'. Não use gírias marcantes de outros estados.",
+  "mato-grosso":
+    "Mato-grossense (MT): use só o que couber de 'vôte', 'digoreste', 'guri', 'tchá por Deus', 'agora quando'. Não use gírias marcantes de outros estados.",
   "mato-grosso-do-sul":
-    "Sul-Mato-Grossês (Mato Grosso do Sul): use 'tchê', 'bah', 'suave', 'guri'.",
-  goias: "Goianês (Goiás): use 'uai', 'sô', 'trem', 'trem bão'.",
-  brasilia: "Brasilianês (Distrito Federal): use 'mano', 'meu', 'da hora', 'suave'.",
-  // Sudeste
-  paulista: "Paulistês (São Paulo): use 'mano', 'meu', 'trampo', 'da hora', 'zoar'.",
+    "Sul-mato-grossense (MS): use só o que couber de 'guri', 'tereré', 'vou picar a mula', com influência do Paraguai. Não use gírias marcantes de outros estados.",
+  goias:
+    "Goiano (GO): use só o que couber de 'uai', 'trem', 'anêim', 'bão demais da conta', 'capar o gato'. Não use gírias marcantes de outros estados.",
+  brasilia:
+    "Brasiliense (DF): use só o que couber de 'véi', 'paia', 'massa', 'morgado', 'de boa'. Não use gírias marcantes de outros estados.",
+  paulista:
+    "Paulista (SP): use só o que couber de 'meu', 'mano', 'da hora', 'trampo', 'firmeza', 'embaçado'. Não use gírias marcantes de outros estados.",
   carioca:
-    "Carioca (Rio de Janeiro): use gírias como 'mermão', 'suave', 'irmão', 'caraca', 'maneiro'.",
-  fluminense: "Fluminensês (Rio de Janeiro): use 'mermão', 'suave', 'irmão', 'caraca', 'maneiro'.",
-  mineires: "Mineirês (Minas Gerais): use 'uai', 'sô', 'trem', 'cê', 'trem bão'.",
-  capixaba: "Capixabês (Espírito Santo): use 'meu', 'mano', 'suave', 'da hora'.",
-  // Sul
-  parana: "Paranaensês (Paraná): use 'tchê', 'bah', 'suave', 'guri'.",
-  "santa-catarina": "Catarinensês (Santa Catarina): use 'tchê', 'bah', 'suave', 'guri'.",
-  gaucho: "Gauchês (Rio Grande do Sul): use 'bah', 'tchê', 'tri', 'guri'.",
-  // Geral
+    "Carioca (RJ): use só o que couber de 'mermão', 'coé', 'já é', 'maneiro', 'caô', 'bolado'. Não use gírias marcantes de outros estados.",
+  fluminense:
+    "Fluminense, do interior do Rio (RJ): use só o que couber de 'maneiro', 'meter o pé', 'caraca', e em Campos 'cabrunco'. Não use gírias marcantes de outros estados.",
+  mineires:
+    "Mineiro (MG): use só o que couber de 'uai', 'sô', 'trem', 'nó', 'cê', 'cadim', cortando o fim das palavras. Não use gírias marcantes de outros estados.",
+  capixaba:
+    "Capixaba (ES): use só o que couber de 'pocar', 'iá', 'maneiro', 'toda vida'. Não use gírias marcantes de outros estados.",
+  parana:
+    "Paranaense (PR): use só o que couber de 'piá', 'capaz', 'loque', 'djanho', 'pia do céu'. Não use gírias marcantes de outros estados.",
+  "santa-catarina":
+    "Catarinense, da ilha (SC): use só o que couber de 'mô quirido', 'istepô', 'tanso', 'segue toda vida', e o tu bem conjugado. Não use gírias marcantes de outros estados.",
+  gaucho:
+    "Gaúcho (RS): use só o que couber de 'bah', 'tchê', 'tri', 'guri', 'capaz', com tu. Não use gírias marcantes de outros estados.",
   nordestino:
-    "Nordestino (Pernambuco/Bahia/Ceará): use 'oxente', 'visse', 'meu rei', 'arretado', 'massa'.",
+    "Nordestino em geral (NE): use só o que couber de 'oxente', 'vixe', 'arretado', 'avexado'. Não use gírias marcantes de outros estados.",
 };
 
 export async function bumpUsage(sql: typeof sqlType, anonId: string, day: string) {

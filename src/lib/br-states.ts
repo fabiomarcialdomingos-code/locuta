@@ -28,6 +28,15 @@ export const BR_STATES = [
   { uf: "TO", name: "Tocantins" },
 ] as const;
 
+const NO = ["AC", "AP", "AM", "CE", "DF", "ES", "MA", "PA", "PR", "PI", "RJ", "RN", "RS", "TO"];
+const NA = ["BA", "PB"];
+
+/** "na Bahia", "no Ceará", "em Goiás". */
+export function noEstado(uf: string): string {
+  const nome = BR_STATES.find((s) => s.uf === uf)?.name ?? "";
+  return `${NO.includes(uf) ? "no" : NA.includes(uf) ? "na" : "em"} ${nome}`;
+}
+
 export const SOTAQUES = [
   // Norte
   { id: "acre", label: "Acreês", uf: "AC", emoji: "🌳" },

@@ -1,77 +1,73 @@
-import { Link } from "@tanstack/react-router";
-import { Home, Languages, BookOpen, Lightbulb, Map, Trophy, Split } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { Menu } from "lucide-react";
 
-type Tab = {
-  to: "/" | "/tradutor" | "/dicionario" | "/mapa" | "/desafio" | "/comparar" | "/sugestoes";
-  label: string;
-  emoji: string;
-  Icon: typeof Home;
-  exact?: boolean;
-};
+const PRINCIPAIS = [
+  { to: "/hoje", label: "Pergunta do dia" },
+  { to: "/teste", label: "Meu sotaque" },
+  { to: "/desafio", label: "Desafio" },
+] as const;
 
-const tabs: Tab[] = [
-  { to: "/", label: "Home", emoji: "🏠", Icon: Home, exact: true },
-  { to: "/tradutor", label: "Tradutor", emoji: "🔤", Icon: Languages },
-  { to: "/dicionario", label: "Dicionário", emoji: "📖", Icon: BookOpen },
-  { to: "/mapa", label: "Mapa", emoji: "🗺️", Icon: Map },
-  { to: "/desafio", label: "Desafio", emoji: "🏆", Icon: Trophy },
-  { to: "/comparar", label: "Comparar", emoji: "⚖️", Icon: Split },
-  { to: "/sugestoes", label: "Sugestões", emoji: "💡", Icon: Lightbulb },
-];
+const OUTRAS = [
+  { to: "/tradutor", label: "Tradutor" },
+  { to: "/dicionario", label: "Dicionário" },
+  { to: "/mapa", label: "Mapa das gírias" },
+  { to: "/comparar", label: "Comparar sotaques" },
+  { to: "/sugestoes", label: "Sugerir uma gíria" },
+] as const;
 
 export function Header() {
+  const menu = useRef<HTMLDetailsElement>(null);
+  const caminho = useRouterState({ select: (s) => s.location.pathname });
+  useEffect(() => {
+    if (menu.current) menu.current.open = false;
+  }, [caminho]);
+
+  const item =
+    "flex min-h-11 items-center rounded-lg px-3 font-semibold text-white hover:bg-white/10 data-[status=active]:bg-yellow data-[status=active]:text-onyx";
+
   return (
-    <header className="bg-onyx rounded-[20px] px-5 py-3 md:px-6 md:py-4 text-white sticky top-2 z-40">
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:flex lg:justify-between">
-        <Link to="/" className="flex min-w-0 items-center gap-3">
-          <div
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-yellow text-2xl"
-            aria-hidden="true"
-          >
-            😎
-          </div>
-          <div className="min-w-0">
-            <div className="truncate text-xl md:text-2xl font-extrabold leading-tight">
-              <span className="text-yellow">Locuta</span>
-            </div>
-            <div className="hidden sm:block text-[11px] text-ink-400">
-              A forma que você fala, do seu jeito!
-            </div>
-          </div>
+    <header className="sticky top-0 z-40 bg-onyx text-white">
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 md:px-6">
+        <Link to="/" className="font-display text-2xl font-extrabold text-yellow">
+          locuta
         </Link>
-
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
-          {tabs.map((t) => (
-            <Link
-              key={t.to}
-              to={t.to}
-              activeOptions={{ exact: t.exact ?? false }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-onyx"
+        <div className="flex items-center gap-1">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+            {PRINCIPAIS.map((t) => (
+              <Link key={t.to} to={t.to} className={item}>
+                {t.label}
+              </Link>
+            ))}
+          </nav>
+          <details ref={menu} className="relative">
+            <summary
+              className={`${item} cursor-pointer list-none gap-2 [&::-webkit-details-marker]:hidden`}
             >
-              <span className="text-base leading-none" aria-hidden="true">
-                {t.emoji}
-              </span>
-              {t.label}
-            </Link>
-          ))}
-        </nav>
+              <Menu className="h-5 w-5" aria-hidden="true" />
+              <span className="md:hidden">Menu</span>
+              <span className="hidden md:inline">Mais</span>
+            </summary>
+            <nav
+              className="absolute right-0 mt-2 w-60 rounded-2xl border border-white/15 bg-onyx p-2 shadow-card"
+              aria-label="Mais páginas"
+            >
+              <div className="md:hidden">
+                {PRINCIPAIS.map((t) => (
+                  <Link key={t.to} to={t.to} className={item}>
+                    {t.label}
+                  </Link>
+                ))}
+              </div>
+              {OUTRAS.map((t) => (
+                <Link key={t.to} to={t.to} className={item}>
+                  {t.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        </div>
       </div>
-
-      <nav className="lg:hidden mt-3 grid grid-cols-7 gap-1" aria-label="Navegação mobile">
-        {tabs.map((t) => (
-          <Link
-            key={`m-${t.to}`}
-            to={t.to}
-            activeOptions={{ exact: t.exact ?? false }}
-            className="flex flex-col items-center gap-0.5 px-1 py-2 rounded-lg text-[11px] font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-onyx"
-          >
-            <span className="text-sm" aria-hidden="true">
-              {t.emoji}
-            </span>
-            <span className="truncate max-w-full">{t.label}</span>
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }

@@ -1,53 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/giria/Header";
-import { Footer } from "@/components/giria/Footer";
 import { ChallengeSection } from "@/components/giria/ChallengeSection";
-import { ShareBanner } from "@/components/giria/ShareBanner";
-import { SITE_URL } from "@/lib/site";
+import { Pagina } from "@/components/locuta/Pagina";
+import { useVirada } from "@/hooks/use-virada";
+import { getHoje } from "@/lib/agenda.functions";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/desafio")({
-  head: () => ({
-    meta: [
-      { title: "Desafio do Sotaque | Locuta" },
-      {
-        name: "description",
-        content:
-          "Teste seus conhecimentos: adivinhe de qual estado ou região vem a frase do dia. Mantenha sua sequência e desafie os amigos no Locuta.",
-      },
-      { property: "og:title", content: "Desafio do Sotaque — Locuta" },
-      {
-        property: "og:description",
-        content: "Adivinhe a origem da frase do dia e mostre que você entende de sotaques brasileiros.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: `${SITE_URL}/desafio` },
-      {
-        property: "og:image",
-        content: `${SITE_URL}/og-image.jpg`,
-      },
-      {
-        name: "twitter:image",
-        content: `${SITE_URL}/og-image.jpg`,
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/desafio` }],
-  }),
+  loader: () => getHoje(),
+  head: () =>
+    seo({
+      titulo: "Desafio do Sotaque de hoje | Locuta",
+      descricao:
+        "Adivinhe de onde vem a frase do dia ou o que quer dizer a gíria. Um desafio novo toda meia-noite.",
+      caminho: "/desafio",
+    }),
   component: DesafioPage,
 });
 
 function DesafioPage() {
-  return (
-    <div className="min-h-screen bg-bg">
-      <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
-        <Header />
-        <h1 className="sr-only">Desafio do Sotaque</h1>
-        <main className="space-y-5">
-          <ChallengeSection />
-          <ShareBanner />
-        </main>
-        <Footer />
-      </div>
-    </div>
-  );
+  const { dia, desafio } = Route.useLoaderData();
+  useVirada(dia);
+  return <Pagina>{desafio && <ChallengeSection dia={dia} desafio={desafio} />}</Pagina>;
 }

@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/giria/Header";
-import { Footer } from "@/components/giria/Footer";
+import { Pagina } from "@/components/locuta/Pagina";
 import { AccentComparator } from "@/components/giria/AccentComparator";
 import { ShareBanner } from "@/components/giria/ShareBanner";
 import { SITE_URL } from "@/lib/site";
@@ -27,11 +26,11 @@ export const Route = createFileRoute("/comparar")({
       { property: "og:url", content: `${SITE_URL}/comparar` },
       {
         property: "og:image",
-        content: `${SITE_URL}/og-image.jpg`,
+        content: `${SITE_URL}/og/locuta.png`,
       },
       {
         name: "twitter:image",
-        content: `${SITE_URL}/og-image.jpg`,
+        content: `${SITE_URL}/og/locuta.png`,
       },
     ],
     links: [{ rel: "canonical", href: `${SITE_URL}/comparar` }],
@@ -42,16 +41,12 @@ export const Route = createFileRoute("/comparar")({
 function CompararPage() {
   const { frase } = Route.useSearch();
   return (
-    <div className="min-h-screen bg-bg">
-      <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
-        <Header />
-        <h1 className="sr-only">Comparador de sotaques brasileiros</h1>
-        <main className="space-y-5">
-          <AccentComparator initialPhrase={frase} />
-          <ShareBanner />
-        </main>
-        <Footer />
-      </div>
-    </div>
+    <Pagina>
+      <h1 className="sr-only">Comparador de sotaques brasileiros</h1>
+      <>
+        <AccentComparator initialPhrase={frase} />
+        <ShareBanner />
+      </>
+    </Pagina>
   );
 }

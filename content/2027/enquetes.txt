@@ -1,0 +1,54 @@
+# segunda-feira de início | pergunta | 4 opções
+2026-12-28|Qual é a promessa de ano-novo mais furada?|Academia;Economizar;Acordar cedo;Menos celular
+2027-01-04|Qual é a melhor gíria para "muito bom"?|Massa;Da hora;Tri;Pai d'égua
+2027-01-11|Qual comida de praia vence?|Milho cozido;Queijo coalho;Biscoito de polvilho;Camarão no espeto
+2027-01-18|Qual exclamação é a mais completa?|Oxente;Uai;Bah;Égua
+2027-01-25|Biscoito ou bolacha?|Biscoito;Bolacha;Depende do recheio;Tanto faz, me dá
+2027-02-01|Qual Carnaval você escolhe?|Salvador;Recife e Olinda;Rio;Sofá
+2027-02-08|O que salva a ressaca de Carnaval?|Água de coco;Caldo de mocotó;Pastel;Dormir até março
+2027-02-15|Qual é o melhor jeito de chamar um amigo?|Mano;Véi;Mermão;Macho
+2027-02-22|Qual é o melhor recheio de tapioca?|Queijo coalho;Coco;Carne de sol;Manteiga
+2027-03-01|O que mais irrita no trânsito?|Buzina;Seta desligada;Fila dupla;Farol alto
+2027-03-08|Quem conta melhor uma história?|Vó;Tia;Mãe;Vizinha
+2027-03-15|Qual café é imbatível?|Coado;Pingado;Expresso;Com pão de queijo
+2027-03-22|Qual é o melhor ovo de Páscoa?|De colher;Ao leite;Branco;O que está em promoção
+2027-03-29|Mandioca, aipim ou macaxeira: qual nome é mais bonito?|Mandioca;Aipim;Macaxeira;Todos, com manteiga
+2027-04-05|Qual som mais lembra a infância?|Carro do ovo;Sorveteiro;Sinal do recreio;Vó chamando
+2027-04-12|Qual quitute de boteco vence?|Bolinho de bacalhau;Torresmo;Mandioca frita;Coxinha
+2027-04-19|O que fazer num feriado?|Viajar;Dormir;Arrumar a casa;Churrasco
+2027-04-26|Qual ritmo não deixa ninguém parado?|Forró;Samba;Funk;Reggae
+2027-05-03|Qual é a frase mais clássica de mãe?|Na volta a gente compra;Leva um casaco;Você não é todo mundo;Quando chegar, avisa
+2027-05-10|Qual pão de padaria você escolhe?|Francês na chapa;Pão de queijo;Pão doce;Cuca
+2027-05-17|Qual frio você aguenta?|Até 25 graus;Até 18 graus;Até 10 graus;Pode gear
+2027-05-24|Qual é a melhor sopa?|Caldo verde;Canja;Feijão;Mandioquinha
+2027-05-31|O que não pode faltar no arraial?|Quentão;Canjica;Milho;Quadrilha
+2027-06-07|Qual é o melhor apelido carinhoso?|Mô;Xodó;Meu bem;Benzinho
+2027-06-14|Qual é a melhor comida de São João?|Pamonha;Bolo de milho;Pé de moleque;Canjica
+2027-06-21|Qual São João você escolhe?|Campina Grande;Caruaru;Mossoró;O da minha rua
+2027-06-28|Qual bebida combina com o frio?|Chimarrão;Chocolate quente;Café;Quentão
+2027-07-05|O que vai no cachorro-quente?|Purê;Milho e ervilha;Ovo de codorna;Só molho
+2027-07-12|Qual é o melhor programa de férias?|Praia;Cachoeira;Casa da vó;Maratona de série
+2027-07-19|Qual tipo de amigo é você?|O que organiza;O que atrasa;O que cancela;O que leva comida
+2027-07-26|Qual queijo brasileiro vence?|Canastra;Coalho;Colonial;Manteiga
+2027-08-02|Qual é a frase mais clássica de pai?|Apaga essa luz;Pergunta pra sua mãe;Não sou sócio da companhia de luz;Já volto
+2027-08-09|Qual matéria assustava mais?|Matemática;Física;Química;Educação física
+2027-08-16|Qual personagem do folclore você queria conhecer?|Saci;Curupira;Boto;Iara
+2027-08-23|Qual superstição você respeita?|Não passar sob escada;Gato preto;Chinelo virado;Bater na madeira
+2027-08-30|Qual sorvete é o do Brasil?|Flocos;Açaí;Cupuaçu;Milho verde
+2027-09-06|Qual prato representa o país?|Feijoada;Churrasco;Moqueca;Arroz, feijão e ovo
+2027-09-13|Qual é a melhor carne do churrasco?|Picanha;Costela;Linguiça;Pão de alho
+2027-09-20|Qual flor tem cara de primavera?|Ipê;Girassol;Orquídea;Bougainville
+2027-09-27|Qual é o melhor doce de festa?|Brigadeiro;Beijinho;Cajuzinho;Bicho de pé
+2027-10-04|Qual brincadeira de rua era a melhor?|Queimada;Esconde-esconde;Pipa;Bola de gude
+2027-10-11|Qual desenho marcou sua infância?|Turma da Mônica;Caverna do Dragão;Pica-Pau;Tom e Jerry
+2027-10-18|Qual palavra faz mais falta em outros idiomas?|Saudade;Cafuné;Gambiarra;Xodó
+2027-10-25|Qual assombração dá mais medo?|Loira do banheiro;Mula sem cabeça;Lobisomem;Boleto
+2027-11-01|Qual é o melhor recheio de pastel?|Carne;Queijo;Palmito;Pizza
+2027-11-08|Qual gambiarra é a mais brasileira?|Bombril na antena;Chinelo no portão;Fita no controle;Prego no chinelo
+2027-11-15|Qual paisagem você escolhe?|Mar;Serra;Rio;Cerrado
+2027-11-22|O que você compra na Black Friday?|Eletrônico;Roupa;Nada, resisto;O que não preciso
+2027-11-29|Quando se monta a árvore de Natal?|Novembro;Primeiro de dezembro;Na véspera;Nunca desmontei
+2027-12-06|Qual é o pior presente de amigo secreto?|Meia;Vela;Caneca;Sabonete
+2027-12-13|Uva-passa no arroz de Natal?|Sim;Nunca;Eu separo no canto;Só na farofa
+2027-12-20|O que não pode faltar na ceia?|Farofa;Rabanada;Peru;Discussão de família
+2027-12-27|Qual foi a gíria do ano?|Massa;Oxe;Mano;Uai

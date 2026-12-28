@@ -2,6 +2,19 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "Figtree Variable";
+  src: url("./assets/fonts/figtree-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Unbounded Variable";
+  src: url("./assets/fonts/unbounded-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -30,54 +43,59 @@
   --color-input: var(--border);
   --color-ring: var(--purple);
   --color-onyx: var(--onyx);
+  --color-noite: var(--noite);
+  --color-noite-2: var(--noite-2);
+  --color-coral: var(--coral);
 
-  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
-  --font-display: "Fraunces", "Plus Jakarta Sans", serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Unbounded Variable", "Figtree Variable", sans-serif;
 }
 
-/* Editorial palette: warm cream surfaces, near-black ink, terracota as the
-   single primary accent. Semantic tokens (purple/orange/green/pink) keep
-   their meaning across components (primary CTA, ranking, success, alert) —
-   only their values shift to fit the warmer, more muted family.
-
-   --onyx is separate from --ink-900: it's the fixed near-black used for
-   chrome that never changes with the theme (header/footer bars, dark
-   buttons, badges on colored chips). --ink-900 is the "darkest readable
-   text on the current surface" and inverts under .dark below — reusing
-   it for fixed chrome would make that chrome invisible in dark mode. */
+/* Identidade: violeta profundo, amarelo de placa e coral. Os nomes antigos
+   (purple, orange, green, pink) continuam com o mesmo papel nos componentes.
+   --onyx, --noite e --noite-2 são fixos: não mudam no tema escuro. */
 :root {
-  --bg: #faf7f2;
+  --bg: #f5f1fc;
   --surface: #ffffff;
-  --surface-alt: #f1e9dc;
-  --border: #e7ddc9;
+  --surface-alt: #ece4f9;
+  --border: #dccff2;
 
-  --ink-900: #1c1917;
-  --ink-700: #44403c;
-  --ink-500: #78716c;
-  --ink-400: #a8a29e;
-  --onyx: #1c1917;
+  --ink-900: #1b0540;
+  --ink-700: #3d2a60;
+  --ink-500: #6a5890;
+  --ink-400: #7d6ca1;
+  --onyx: #1b0540;
+  --noite: #2c0a66;
+  --noite-2: #431a8c;
+  --coral: #ff5c4d;
 
-  --yellow: #eab308;
-  --yellow-soft: #fdecc4;
-  --purple: #c2410c;
-  --purple-soft: #fde4d4;
-  --green: #3f7d52;
-  --green-soft: #dcece1;
-  --orange: #b45309;
-  --orange-soft: #f3e0c8;
-  --pink: #b91c1c;
+  --yellow: #ffd21f;
+  --yellow-soft: #fff1b0;
+  --purple: #5a22c4;
+  --purple-soft: #e8dcfc;
+  --green: #0f7a55;
+  --green-soft: #d3f3e4;
+  --orange: #a84300;
+  --orange-soft: #ffe2cc;
+  --pink: #c4204f;
 }
 
 :root.dark {
-  --bg: #17140f;
-  --surface: #221d16;
-  --surface-alt: #2b2418;
-  --border: #3a3327;
+  --bg: #150330;
+  --surface: #220a4a;
+  --surface-alt: #30135f;
+  --border: #46277c;
 
-  --ink-900: #f7f2e9;
-  --ink-700: #d8d0c0;
-  --ink-500: #a89f8d;
-  --ink-400: #7d7566;
+  --ink-900: #ffffff;
+  --ink-700: #e4d9f7;
+  --ink-500: #bba9dc;
+  --ink-400: #a792cd;
+  --purple: #a47bff;
+  --purple-soft: #3b1a73;
+  --green: #5fdba9;
+  --green-soft: #11432f;
+  --orange: #ffab73;
+  --orange-soft: #4d2610;
 }
 
 @layer base {
@@ -94,8 +112,10 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    scroll-margin-top: 5.5rem;
   }
 }
 
@@ -107,4 +127,45 @@
 
 @utility soft-shadow {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+@utility shadow-soft {
+  box-shadow: 0 1px 3px rgba(27, 5, 64, 0.08);
+}
+
+@utility shadow-card {
+  box-shadow: 0 6px 24px rgba(27, 5, 64, 0.08);
+}
+
+@utility card-gradient {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+.mapa-estado {
+  transition: fill 0.5s ease;
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.surgir {
+  animation: surgir 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa-estado {
+    transition: none;
+  }
+  .surgir {
+    animation: none;
+  }
 }

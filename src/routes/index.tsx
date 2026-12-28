@@ -1,53 +1,56 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { Header } from "@/components/giria/Header";
-import { FeedSection } from "@/components/giria/FeedSection";
-import { ShareBanner } from "@/components/giria/ShareBanner";
-import { Footer } from "@/components/giria/Footer";
-import { SITE_URL } from "@/lib/site";
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { ExtrasDoDia } from "@/components/locuta/ExtrasDoDia";
+import { MapaBrasil } from "@/components/locuta/MapaBrasil";
+import { Pagina } from "@/components/locuta/Pagina";
+import { PerguntaDoDia } from "@/components/locuta/PerguntaDoDia";
+import { useVirada } from "@/hooks/use-virada";
+import { getHoje } from "@/lib/agenda.functions";
+import { seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Locuta — Piadas, votação e ranking de gírias do Brasil" },
-      {
-        name: "description",
-        content:
-          "Feed diário de piadas, votação do dia, ranking das melhores gírias e interação com a comunidade brasileira.",
-      },
-      { property: "og:title", content: "Locuta — Feed diário de gírias do Brasil" },
-      {
-        property: "og:description",
-        content: "Piadas, votação, ranking e interações da comunidade Locuta.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:url", content: `${SITE_URL}/` },
-      {
-        property: "og:image",
-        content: `${SITE_URL}/og-image.jpg`,
-      },
-      {
-        name: "twitter:image",
-        content: `${SITE_URL}/og-image.jpg`,
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
-  }),
+  loader: () => getHoje(),
+  head: () =>
+    seo({
+      titulo: "Locuta: como se fala em cada canto do Brasil",
+      descricao:
+        "Uma pergunta por dia sobre as palavras do Brasil e um teste que mostra as três regiões que mais falam como você.",
+      caminho: "/",
+    }),
   component: HomePage,
 });
 
 function HomePage() {
+  const hoje = Route.useLoaderData();
+  useVirada(hoje.dia);
   return (
-    <div className="min-h-screen bg-bg">
-      <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
-        <Header />
-        <h1 className="sr-only">Locuta — Feed do dia</h1>
-        <main className="space-y-5">
-          <FeedSection />
-          <ShareBanner />
-        </main>
-        <Footer />
-      </div>
-    </div>
+    <Pagina>
+      {hoje.pergunta && <PerguntaDoDia dia={hoje.dia} pergunta={hoje.pergunta} />}
+      <section className="grid items-center gap-4 overflow-hidden rounded-3xl bg-coral p-6 text-onyx sm:grid-cols-[1fr_auto] md:px-10">
+        <div>
+          <h2 className="text-2xl md:text-3xl">De onde é o seu jeito de falar?</h2>
+          <p className="mt-2 max-w-xl text-lg">
+            Responda a 14 perguntas e veja as três regiões que mais falam como você.
+          </p>
+          <Link
+            to="/teste"
+            className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-onyx px-5 font-bold text-white hover:bg-noite-2"
+          >
+            Fazer o teste
+          </Link>
+        </div>
+        <MapaBrasil
+          cores={{}}
+          apagado="#1b0540"
+          descricao="Mapa do Brasil"
+          className="hidden w-48 sm:block"
+        />
+      </section>
+      <ExtrasDoDia
+        semana={hoje.semana}
+        piada={hoje.piada}
+        enquete={hoje.enquete}
+        desafio={hoje.desafio}
+      />
+    </Pagina>
   );
 }

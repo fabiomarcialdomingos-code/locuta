@@ -9,68 +9,32 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as CompararRouteImport } from './routes/comparar'
-import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as DesafioRouteImport } from './routes/desafio'
-import { Route as DicionarioRouteImport } from './routes/dicionario'
-import { Route as MapaRouteImport } from './routes/mapa'
-import { Route as PrivacidadeRouteImport } from './routes/privacidade'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as SugestoesRouteImport } from './routes/sugestoes'
-import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TradutorRouteImport } from './routes/tradutor'
+import { Route as TesteRouteImport } from './routes/teste'
+import { Route as TermosRouteImport } from './routes/termos'
+import { Route as SugestoesRouteImport } from './routes/sugestoes'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
+import { Route as HojeRouteImport } from './routes/hoje'
+import { Route as DicionarioRouteImport } from './routes/dicionario'
+import { Route as DesafioRouteImport } from './routes/desafio'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as CompararRouteImport } from './routes/comparar'
+import { Route as IndexRouteImport } from './routes/index'
+import { Route as MapaIndexRouteImport } from './routes/mapa.index'
+import { Route as ResultadoAreaRouteImport } from './routes/resultado.$area'
 import { Route as MapaUfRouteImport } from './routes/mapa.$uf'
+import { Route as GiriaSlugRouteImport } from './routes/giria.$slug'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const TradutorRoute = TradutorRouteImport.update({
+  id: '/tradutor',
+  path: '/tradutor',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompararRoute = CompararRouteImport.update({
-  id: '/comparar',
-  path: '/comparar',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContatoRoute = ContatoRouteImport.update({
-  id: '/contato',
-  path: '/contato',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesafioRoute = DesafioRouteImport.update({
-  id: '/desafio',
-  path: '/desafio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DicionarioRoute = DicionarioRouteImport.update({
-  id: '/dicionario',
-  path: '/dicionario',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapaRoute = MapaRouteImport.update({
-  id: '/mapa',
-  path: '/mapa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacidadeRoute = PrivacidadeRouteImport.update({
-  id: '/privacidade',
-  path: '/privacidade',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SobreRoute = SobreRouteImport.update({
-  id: '/sobre',
-  path: '/sobre',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SugestoesRoute = SugestoesRouteImport.update({
-  id: '/sugestoes',
-  path: '/sugestoes',
+const TesteRoute = TesteRouteImport.update({
+  id: '/teste',
+  path: '/teste',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermosRoute = TermosRouteImport.update({
@@ -78,15 +42,75 @@ const TermosRoute = TermosRouteImport.update({
   path: '/termos',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TradutorRoute = TradutorRouteImport.update({
-  id: '/tradutor',
-  path: '/tradutor',
+const SugestoesRoute = SugestoesRouteImport.update({
+  id: '/sugestoes',
+  path: '/sugestoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HojeRoute = HojeRouteImport.update({
+  id: '/hoje',
+  path: '/hoje',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicionarioRoute = DicionarioRouteImport.update({
+  id: '/dicionario',
+  path: '/dicionario',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesafioRoute = DesafioRouteImport.update({
+  id: '/desafio',
+  path: '/desafio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompararRoute = CompararRouteImport.update({
+  id: '/comparar',
+  path: '/comparar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaIndexRoute = MapaIndexRouteImport.update({
+  id: '/mapa/',
+  path: '/mapa/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResultadoAreaRoute = ResultadoAreaRouteImport.update({
+  id: '/resultado/$area',
+  path: '/resultado/$area',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapaUfRoute = MapaUfRouteImport.update({
-  id: '/$uf',
-  path: '/$uf',
-  getParentRoute: () => MapaRoute,
+  id: '/mapa/$uf',
+  path: '/mapa/$uf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiriaSlugRoute = GiriaSlugRouteImport.update({
+  id: '/giria/$slug',
+  path: '/giria/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -95,14 +119,18 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
-  '/mapa': typeof MapaRouteWithChildren
+  '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/teste': typeof TesteRoute
   '/tradutor': typeof TradutorRoute
+  '/giria/$slug': typeof GiriaSlugRoute
   '/mapa/$uf': typeof MapaUfRoute
+  '/resultado/$area': typeof ResultadoAreaRoute
+  '/mapa/': typeof MapaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,14 +138,18 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
-  '/mapa': typeof MapaRouteWithChildren
+  '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/teste': typeof TesteRoute
   '/tradutor': typeof TradutorRoute
+  '/giria/$slug': typeof GiriaSlugRoute
   '/mapa/$uf': typeof MapaUfRoute
+  '/resultado/$area': typeof ResultadoAreaRoute
+  '/mapa': typeof MapaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -126,14 +158,18 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/desafio': typeof DesafioRoute
   '/dicionario': typeof DicionarioRoute
-  '/mapa': typeof MapaRouteWithChildren
+  '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
   '/termos': typeof TermosRoute
+  '/teste': typeof TesteRoute
   '/tradutor': typeof TradutorRoute
+  '/giria/$slug': typeof GiriaSlugRoute
   '/mapa/$uf': typeof MapaUfRoute
+  '/resultado/$area': typeof ResultadoAreaRoute
+  '/mapa/': typeof MapaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -143,14 +179,18 @@ export interface FileRouteTypes {
     | '/contato'
     | '/desafio'
     | '/dicionario'
-    | '/mapa'
+    | '/hoje'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
+    | '/teste'
     | '/tradutor'
+    | '/giria/$slug'
     | '/mapa/$uf'
+    | '/resultado/$area'
+    | '/mapa/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -158,14 +198,18 @@ export interface FileRouteTypes {
     | '/contato'
     | '/desafio'
     | '/dicionario'
-    | '/mapa'
+    | '/hoje'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
+    | '/teste'
     | '/tradutor'
+    | '/giria/$slug'
     | '/mapa/$uf'
+    | '/resultado/$area'
+    | '/mapa'
   id:
     | '__root__'
     | '/'
@@ -173,14 +217,18 @@ export interface FileRouteTypes {
     | '/contato'
     | '/desafio'
     | '/dicionario'
-    | '/mapa'
+    | '/hoje'
     | '/privacidade'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
     | '/termos'
+    | '/teste'
     | '/tradutor'
+    | '/giria/$slug'
     | '/mapa/$uf'
+    | '/resultado/$area'
+    | '/mapa/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -189,85 +237,34 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   DesafioRoute: typeof DesafioRoute
   DicionarioRoute: typeof DicionarioRoute
-  MapaRoute: typeof MapaRouteWithChildren
+  HojeRoute: typeof HojeRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   SugestoesRoute: typeof SugestoesRoute
   TermosRoute: typeof TermosRoute
+  TesteRoute: typeof TesteRoute
   TradutorRoute: typeof TradutorRoute
+  GiriaSlugRoute: typeof GiriaSlugRoute
+  MapaUfRoute: typeof MapaUfRoute
+  ResultadoAreaRoute: typeof ResultadoAreaRoute
+  MapaIndexRoute: typeof MapaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/tradutor': {
+      id: '/tradutor'
+      path: '/tradutor'
+      fullPath: '/tradutor'
+      preLoaderRoute: typeof TradutorRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/comparar': {
-      id: '/comparar'
-      path: '/comparar'
-      fullPath: '/comparar'
-      preLoaderRoute: typeof CompararRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contato': {
-      id: '/contato'
-      path: '/contato'
-      fullPath: '/contato'
-      preLoaderRoute: typeof ContatoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/desafio': {
-      id: '/desafio'
-      path: '/desafio'
-      fullPath: '/desafio'
-      preLoaderRoute: typeof DesafioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dicionario': {
-      id: '/dicionario'
-      path: '/dicionario'
-      fullPath: '/dicionario'
-      preLoaderRoute: typeof DicionarioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mapa': {
-      id: '/mapa'
-      path: '/mapa'
-      fullPath: '/mapa'
-      preLoaderRoute: typeof MapaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacidade': {
-      id: '/privacidade'
-      path: '/privacidade'
-      fullPath: '/privacidade'
-      preLoaderRoute: typeof PrivacidadeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sobre': {
-      id: '/sobre'
-      path: '/sobre'
-      fullPath: '/sobre'
-      preLoaderRoute: typeof SobreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sugestoes': {
-      id: '/sugestoes'
-      path: '/sugestoes'
-      fullPath: '/sugestoes'
-      preLoaderRoute: typeof SugestoesRouteImport
+    '/teste': {
+      id: '/teste'
+      path: '/teste'
+      fullPath: '/teste'
+      preLoaderRoute: typeof TesteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/termos': {
@@ -277,32 +274,106 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermosRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tradutor': {
-      id: '/tradutor'
-      path: '/tradutor'
-      fullPath: '/tradutor'
-      preLoaderRoute: typeof TradutorRouteImport
+    '/sugestoes': {
+      id: '/sugestoes'
+      path: '/sugestoes'
+      fullPath: '/sugestoes'
+      preLoaderRoute: typeof SugestoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hoje': {
+      id: '/hoje'
+      path: '/hoje'
+      fullPath: '/hoje'
+      preLoaderRoute: typeof HojeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicionario': {
+      id: '/dicionario'
+      path: '/dicionario'
+      fullPath: '/dicionario'
+      preLoaderRoute: typeof DicionarioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desafio': {
+      id: '/desafio'
+      path: '/desafio'
+      fullPath: '/desafio'
+      preLoaderRoute: typeof DesafioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparar': {
+      id: '/comparar'
+      path: '/comparar'
+      fullPath: '/comparar'
+      preLoaderRoute: typeof CompararRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa/': {
+      id: '/mapa/'
+      path: '/mapa'
+      fullPath: '/mapa/'
+      preLoaderRoute: typeof MapaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resultado/$area': {
+      id: '/resultado/$area'
+      path: '/resultado/$area'
+      fullPath: '/resultado/$area'
+      preLoaderRoute: typeof ResultadoAreaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapa/$uf': {
       id: '/mapa/$uf'
-      path: '/$uf'
+      path: '/mapa/$uf'
       fullPath: '/mapa/$uf'
       preLoaderRoute: typeof MapaUfRouteImport
-      parentRoute: typeof MapaRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/giria/$slug': {
+      id: '/giria/$slug'
+      path: '/giria/$slug'
+      fullPath: '/giria/$slug'
+      preLoaderRoute: typeof GiriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface MapaRouteChildren {
-  MapaUfRoute: typeof MapaUfRoute
-}
-
-const MapaRouteChildren: MapaRouteChildren = {
-  MapaUfRoute: MapaUfRoute,
-}
-
-const MapaRouteWithChildren = MapaRoute._addFileChildren(MapaRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -310,13 +381,18 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   DesafioRoute: DesafioRoute,
   DicionarioRoute: DicionarioRoute,
-  MapaRoute: MapaRouteWithChildren,
+  HojeRoute: HojeRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   SugestoesRoute: SugestoesRoute,
   TermosRoute: TermosRoute,
+  TesteRoute: TesteRoute,
   TradutorRoute: TradutorRoute,
+  GiriaSlugRoute: GiriaSlugRoute,
+  MapaUfRoute: MapaUfRoute,
+  ResultadoAreaRoute: ResultadoAreaRoute,
+  MapaIndexRoute: MapaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
