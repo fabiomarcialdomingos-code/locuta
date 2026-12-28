@@ -102,7 +102,7 @@ export function SuggestionsSection() {
             </span>
           </div>
           <p className="text-[13px] text-ink-500 mb-4">
-            Sua sugestão pode virar destaque no GíriaFácil
+            Sua sugestão pode virar destaque no Locuta
           </p>
 
           <div className="flex flex-wrap gap-2 mb-4">
@@ -152,7 +152,7 @@ export function SuggestionsSection() {
                   onChange={(e) => setWord(e.target.value)}
                   maxLength={80}
                   placeholder={`Digite ${activeMeta.label.toLowerCase().replace("sugerir ", "")} aqui...`}
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
+                  className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
                 />
               </div>
               <div>
@@ -166,7 +166,7 @@ export function SuggestionsSection() {
                   id="sug-region"
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
+                  className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink-700 outline-none focus:border-orange"
                 >
                   <option value="">Selecione a região</option>
                   <option>Sudeste</option>
@@ -190,7 +190,7 @@ export function SuggestionsSection() {
                     setStateUf(e.target.value);
                     setCity("");
                   }}
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
+                  className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink-700 outline-none focus:border-orange"
                 >
                   <option value="">Selecione o estado</option>
                   {BR_STATES.map((s) => (
@@ -214,7 +214,7 @@ export function SuggestionsSection() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Digite a cidade"
-                      className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange"
+                      className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink-700 outline-none focus:border-orange"
                     />
                     <p className="mt-1 text-[11px] text-ink-500">
                       Não foi possível carregar a lista de cidades — digite o nome.
@@ -226,7 +226,7 @@ export function SuggestionsSection() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     disabled={!stateUf || citiesQuery.isLoading}
-                    className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm text-ink-700 outline-none focus:border-orange disabled:opacity-60"
+                    className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm text-ink-700 outline-none focus:border-orange disabled:opacity-60"
                   >
                     <option value="">
                       {!stateUf
@@ -257,7 +257,7 @@ export function SuggestionsSection() {
                   onChange={(e) => setMeaning(e.target.value)}
                   maxLength={280}
                   placeholder="O que significa? Quando usar?"
-                  className="w-full h-11 rounded-lg border border-border bg-white px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
+                  className="w-full h-11 rounded-lg border border-border bg-surface px-3 text-sm outline-none focus:border-orange focus:ring-2 focus:ring-orange/20"
                 />
               </div>
             </div>

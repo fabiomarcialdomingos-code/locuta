@@ -10,10 +10,10 @@ export const Route = createFileRoute("/mapa/$uf")({
   head: ({ params }) => {
     const uf = (params.uf ?? "").toUpperCase();
     const state = BR_STATES.find((s) => s.uf === uf);
-    const title = state ? `Gírias de ${state.name} (${uf}) | GíriaFácil` : `Mapa de Gírias | GíriaFácil`;
+    const title = state ? `Gírias de ${state.name} (${uf}) | Locuta` : `Mapa de Gírias | Locuta`;
     const description = state
-      ? `Descubra gírias e expressões típicas de ${state.name}. Origem, significado e exemplos de ${state.name} no GíriaFácil.`
-      : "Explore gírias brasileiras por estado e região no mapa interativo do GíriaFácil.";
+      ? `Descubra gírias e expressões típicas de ${state.name}. Origem, significado e exemplos de ${state.name} no Locuta.`
+      : "Explore gírias brasileiras por estado e região no mapa interativo do Locuta.";
     const url = `${SITE_URL}/mapa/${uf}`;
     return {
       meta: [

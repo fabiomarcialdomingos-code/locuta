@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/termos")({
   head: () => ({
     meta: [
-      { title: "Termos de Uso — GíriaFácil" },
+      { title: "Termos de Uso — Locuta" },
       {
         name: "description",
-        content: "Termos e condições de uso da plataforma GíriaFácil.",
+        content: "Termos e condições de uso da plataforma Locuta.",
       },
-      { property: "og:title", content: "Termos de Uso — GíriaFácil" },
-      { property: "og:description", content: "Termos e condições de uso do GíriaFácil." },
+      { property: "og:title", content: "Termos de Uso — Locuta" },
+      { property: "og:description", content: "Termos e condições de uso do Locuta." },
       { name: "robots", content: "index,follow" },
       { property: "og:url", content: `${SITE_URL}/termos` },
     ],
@@ -29,7 +29,7 @@ function TermosPage() {
         <Header />
         <InstitutionalPage title="Termos de Uso" emoji="📄">
           <p>
-            Ao utilizar o GíriaFácil, você concorda com estes termos. O serviço é oferecido
+            Ao utilizar o Locuta, você concorda com estes termos. O serviço é oferecido
             gratuitamente, sem cadastro, com finalidade cultural e de entretenimento.
           </p>
           <h3>Uso da plataforma</h3>
@@ -40,7 +40,7 @@ function TermosPage() {
           </p>
           <h3>Conteúdo enviado</h3>
           <p>
-            Ao enviar sugestões, você concede ao GíriaFácil o direito de publicá-las, editá-las e
+            Ao enviar sugestões, você concede ao Locuta o direito de publicá-las, editá-las e
             distribuí-las na plataforma. Não coletamos dados pessoais para essa finalidade.
           </p>
           <h3>Limitações</h3>

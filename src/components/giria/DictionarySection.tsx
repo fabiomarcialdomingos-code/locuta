@@ -97,7 +97,7 @@ export function DictionarySection() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar gíria, significado ou região..."
-            className="w-full h-11 rounded-xl border border-border bg-white pl-4 pr-10 text-sm outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
+            className="w-full h-11 rounded-xl border border-border bg-surface pl-4 pr-10 text-sm outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
           />
           <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-400" />
         </div>

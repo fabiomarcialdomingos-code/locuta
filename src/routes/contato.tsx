@@ -7,10 +7,10 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — GíriaFácil" },
-      { name: "description", content: "Fale com o time do GíriaFácil." },
-      { property: "og:title", content: "Contato — GíriaFácil" },
-      { property: "og:description", content: "Fale com o time do GíriaFácil." },
+      { title: "Contato — Locuta" },
+      { name: "description", content: "Fale com o time do Locuta." },
+      { property: "og:title", content: "Contato — Locuta" },
+      { property: "og:description", content: "Fale com o time do Locuta." },
       { name: "robots", content: "index,follow" },
       { property: "og:url", content: `${SITE_URL}/contato` },
     ],
@@ -32,7 +32,7 @@ function ContatoPage() {
           <ul>
             <li>
               <strong>Email:</strong>{" "}
-              <a href="mailto:contato@giriafacil.app">contato@giriafacil.app</a>
+              <a href="mailto:contato@locuta.com.br">contato@locuta.com.br</a>
             </li>
             <li>
               <strong>Sugestões de conteúdo:</strong> use o formulário da aba <em>Sugestões</em> na

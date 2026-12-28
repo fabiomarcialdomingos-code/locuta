@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/sobre")({
   head: () => ({
     meta: [
-      { title: "Sobre — GíriaFácil" },
+      { title: "Sobre — Locuta" },
       {
         name: "description",
         content:
-          "Conheça o GíriaFácil: o Brasil todo num tradutor. Feito para celebrar os sotaques e a criatividade brasileira.",
+          "Conheça o Locuta: o Brasil todo num tradutor. Feito para celebrar os sotaques e a criatividade brasileira.",
       },
-      { property: "og:title", content: "Sobre o GíriaFácil" },
+      { property: "og:title", content: "Sobre o Locuta" },
       {
         property: "og:description",
         content: "Traduza, descubra e compartilhe gírias brasileiras de todos os sotaques.",
@@ -32,9 +32,9 @@ function SobrePage() {
     <div className="min-h-screen bg-bg">
       <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
         <Header />
-        <InstitutionalPage title="Sobre o GíriaFácil" emoji="😎">
+        <InstitutionalPage title="Sobre o Locuta" emoji="😎">
           <p>
-            O <strong>GíriaFácil</strong> nasceu de um propósito simples: mostrar que o Brasil não
+            O <strong>Locuta</strong> nasceu de um propósito simples: mostrar que o Brasil não
             fala uma língua só — fala várias, com jeito próprio de cada canto. Aqui a gente traduz,
             descobre e compartilha as gírias e expressões que dão sabor a cada região.
           </p>

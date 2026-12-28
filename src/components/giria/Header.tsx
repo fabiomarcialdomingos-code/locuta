@@ -21,7 +21,7 @@ const tabs: Tab[] = [
 
 export function Header() {
   return (
-    <header className="bg-ink-900 rounded-[20px] px-5 py-3 md:px-6 md:py-4 text-white sticky top-2 z-40">
+    <header className="bg-onyx rounded-[20px] px-5 py-3 md:px-6 md:py-4 text-white sticky top-2 z-40">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:flex lg:justify-between">
         <Link to="/" className="flex min-w-0 items-center gap-3">
           <div
@@ -32,8 +32,7 @@ export function Header() {
           </div>
           <div className="min-w-0">
             <div className="truncate text-xl md:text-2xl font-extrabold leading-tight">
-              <span className="text-yellow">Gíria</span>
-              <span className="text-white">Fácil</span>
+              <span className="text-yellow">Locuta</span>
             </div>
             <div className="hidden sm:block text-[11px] text-ink-400">
               A forma que você fala, do seu jeito!
@@ -47,7 +46,7 @@ export function Header() {
               key={t.to}
               to={t.to}
               activeOptions={{ exact: t.exact ?? false }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-ink-900"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-onyx"
             >
               <span className="text-base leading-none" aria-hidden="true">
                 {t.emoji}
@@ -56,11 +55,6 @@ export function Header() {
             </Link>
           ))}
         </nav>
-
-        <div className="flex items-center gap-2 text-[11px] text-ink-400">
-          <span aria-hidden="true">🇧🇷</span>
-          <span className="hidden sm:inline">Anônimo</span>
-        </div>
       </div>
 
       <nav className="lg:hidden mt-3 grid grid-cols-7 gap-1" aria-label="Navegação mobile">
@@ -69,7 +63,7 @@ export function Header() {
             key={`m-${t.to}`}
             to={t.to}
             activeOptions={{ exact: t.exact ?? false }}
-            className="flex flex-col items-center gap-0.5 px-1 py-2 rounded-lg text-[11px] font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-ink-900"
+            className="flex flex-col items-center gap-0.5 px-1 py-2 rounded-lg text-[11px] font-semibold transition text-white hover:bg-white/5 data-[status=active]:bg-yellow data-[status=active]:text-onyx"
           >
             <span className="text-sm" aria-hidden="true">
               {t.emoji}

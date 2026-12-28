@@ -64,12 +64,12 @@ export function ChallengeSection() {
   function shareResult() {
     if (!challenge) return;
     const text = isCorrect
-      ? `🔥 Acertei o Desafio do Sotaque de hoje no GíriaFácil! Sequência: ${streak + 1} dias.`
-      : `😅 errei o Desafio do Sotaque de hoje no GíriaFácil. Tenta você também!`;
+      ? `🔥 Acertei o Desafio do Sotaque de hoje no Locuta! Sequência: ${streak + 1} dias.`
+      : `😅 errei o Desafio do Sotaque de hoje no Locuta. Tenta você também!`;
     const url = `${SITE_URL}/desafio`;
     const shareText = `${text}\n${url}`;
     if (navigator.share) {
-      navigator.share({ title: "Desafio do Sotaque — GíriaFácil", text: shareText });
+      navigator.share({ title: "Desafio do Sotaque — Locuta", text: shareText });
     } else {
       navigator.clipboard.writeText(shareText);
       toast.success("Resultado copiado!");
@@ -81,7 +81,7 @@ export function ChallengeSection() {
       <div className="card-gradient rounded-2xl p-5 md:p-6 shadow-card">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-yellow p-2.5 text-ink-900 shadow-soft">
+            <div className="rounded-xl bg-yellow p-2.5 text-onyx shadow-soft">
               <Trophy className="w-5 h-5" />
             </div>
             <div>
@@ -116,7 +116,7 @@ export function ChallengeSection() {
               {shuffledOptions.map((opt) => {
                 const isSelected = selected === opt;
                 const isCorrectAnswer = opt === challenge.correct_option;
-                let btnClass = "bg-white border-border text-ink-800 hover:border-purple/40 hover:bg-purple/5";
+                let btnClass = "bg-surface border-border text-ink-800 hover:border-purple/40 hover:bg-purple/5";
                 if (submitted) {
                   if (isCorrectAnswer) btnClass = "bg-green-500 border-green-500 text-white";
                   else if (isSelected) btnClass = "bg-red-500 border-red-500 text-white";
@@ -146,7 +146,7 @@ export function ChallengeSection() {
               <button
                 onClick={handleSubmit}
                 disabled={!selected}
-                className="w-full rounded-xl bg-ink-900 text-white font-extrabold py-3 text-sm shadow-soft disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ink-800 transition-colors"
+                className="w-full rounded-xl bg-onyx text-white font-extrabold py-3 text-sm shadow-soft disabled:opacity-50 disabled:cursor-not-allowed hover:bg-onyx/90 transition-colors"
               >
                 Responder
               </button>

@@ -179,7 +179,7 @@ export function MapSection({ initialUf }: Props) {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar gíria, estado ou significado..."
-                className="w-full rounded-xl border border-border bg-white pl-9 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-purple/30"
+                className="w-full rounded-xl border border-border bg-surface pl-9 pr-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-purple/30"
               />
             </div>
 
@@ -196,7 +196,7 @@ export function MapSection({ initialUf }: Props) {
                       className={`text-left rounded-lg px-3 py-2 text-xs font-semibold transition-colors border ${
                         active
                           ? "bg-purple text-white border-purple"
-                          : "bg-white text-ink-700 border-border hover:border-purple/40 hover:bg-purple/5"
+                          : "bg-surface text-ink-700 border-border hover:border-purple/40 hover:bg-purple/5"
                       }`}
                     >
                       <span className="block truncate">{s.name}</span>

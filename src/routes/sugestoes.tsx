@@ -8,13 +8,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/sugestoes")({
   head: () => ({
     meta: [
-      { title: "Sugira uma Gíria e Ajude a Crescer | GíriaFácil" },
+      { title: "Sugira uma Gíria e Ajude a Crescer | Locuta" },
       {
         name: "description",
         content:
-          "Envie novas gírias, piadas e sotaques da sua região com estado e cidade de origem e ajude a comunidade GíriaFácil a crescer.",
+          "Envie novas gírias, piadas e sotaques da sua região com estado e cidade de origem e ajude a comunidade Locuta a crescer.",
       },
-      { property: "og:title", content: "Sugestões da comunidade — GíriaFácil" },
+      { property: "og:title", content: "Sugestões da comunidade — Locuta" },
       {
         property: "og:description",
         content: "Contribua com gírias, piadas e sotaques do seu canto do Brasil.",

@@ -8,16 +8,16 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GíriaFácil — Piadas, votação e ranking de gírias do Brasil" },
+      { title: "Locuta — Piadas, votação e ranking de gírias do Brasil" },
       {
         name: "description",
         content:
           "Feed diário de piadas, votação do dia, ranking das melhores gírias e interação com a comunidade brasileira.",
       },
-      { property: "og:title", content: "GíriaFácil — Feed diário de gírias do Brasil" },
+      { property: "og:title", content: "Locuta — Feed diário de gírias do Brasil" },
       {
         property: "og:description",
-        content: "Piadas, votação, ranking e interações da comunidade GíriaFácil.",
+        content: "Piadas, votação, ranking e interações da comunidade Locuta.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,7 +41,7 @@ function HomePage() {
     <div className="min-h-screen bg-bg">
       <div className="mx-auto max-w-[1200px] px-4 py-4 md:px-6 md:py-5 space-y-5">
         <Header />
-        <h1 className="sr-only">GíriaFácil — Feed do dia</h1>
+        <h1 className="sr-only">Locuta — Feed do dia</h1>
         <main className="space-y-5">
           <FeedSection />
           <ShareBanner />

@@ -8,13 +8,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/dicionario")({
   head: () => ({
     meta: [
-      { title: "Dicionário de Gírias Brasileiras | GíriaFácil" },
+      { title: "Dicionário de Gírias Brasileiras | Locuta" },
       {
         name: "description",
         content:
           "Busque o significado, a origem e o estado de cada gíria brasileira. Curta suas favoritas e descubra as gírias em alta.",
       },
-      { property: "og:title", content: "Dicionário de Gírias — GíriaFácil" },
+      { property: "og:title", content: "Dicionário de Gírias — Locuta" },
       {
         property: "og:description",
         content: "Significado e origem das gírias de todas as regiões do Brasil.",

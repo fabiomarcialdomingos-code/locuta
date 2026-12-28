@@ -13,7 +13,7 @@ import {
   getInteractions,
   submitInteraction,
 } from "@/lib/feed.functions";
-import { getAnonId, TODAY_POLL, TODAY_INTERACTION_PROMPT } from "@/lib/anon-id";
+import { getAnonId, TODAY_POLL, getTodayInteractionPrompt } from "@/lib/anon-id";
 
 const FALLBACK_POLL_OPTIONS = ["Mano", "Mermão", "Meu rei", "Tchê"];
 
@@ -38,6 +38,7 @@ export function FeedSection() {
   const [response, setResponse] = useState("");
   const [showAllJokes, setShowAllJokes] = useState(false);
   const [todayLabel, setTodayLabel] = useState("");
+  const interactionPrompt = getTodayInteractionPrompt();
 
   useEffect(() => {
     setAnonId(getAnonId());
@@ -125,7 +126,7 @@ export function FeedSection() {
   const interactionMutation = useMutation({
     mutationFn: (text: string) =>
       submitInteractionFn({
-        data: { response: text, prompt: TODAY_INTERACTION_PROMPT, anonId, day: todayISO() },
+        data: { response: text, prompt: interactionPrompt, anonId, day: todayISO() },
       }),
     onSuccess: () => {
       toast.success("Resposta enviada!");
@@ -178,7 +179,7 @@ export function FeedSection() {
                 className="card-surface p-4 flex flex-col gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:border-purple/40 group"
               >
                 <div className="flex items-start justify-between">
-                  <div className="grid h-7 w-7 place-items-center rounded-full bg-ink-900 text-white text-xs font-bold transition-colors duration-300 group-hover:bg-purple">
+                  <div className="grid h-7 w-7 place-items-center rounded-full bg-onyx text-white text-xs font-bold transition-colors duration-300 group-hover:bg-purple">
                     {j.n}
                   </div>
                   <span
@@ -194,7 +195,7 @@ export function FeedSection() {
                 <Link
                   to="/tradutor"
                   search={{ frase: j.text }}
-                  className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-center text-[13px] font-bold text-ink-900 hover:brightness-95 transition"
+                  className="mt-auto w-full rounded-[10px] bg-yellow px-3 py-2.5 text-center text-[13px] font-bold text-onyx hover:brightness-95 transition"
                 >
                   Traduzir piada
                 </Link>
@@ -268,7 +269,7 @@ export function FeedSection() {
             </span>
             <h3 className="font-extrabold text-ink-900">Interaja!</h3>
           </div>
-          <p className="text-[13px] text-ink-500 mb-3">{TODAY_INTERACTION_PROMPT}</p>
+          <p className="text-[13px] text-ink-500 mb-3">{interactionPrompt}</p>
           <form
             className="flex gap-2"
             onSubmit={(e) => {
@@ -285,7 +286,7 @@ export function FeedSection() {
               onChange={(e) => setResponse(e.target.value)}
               maxLength={280}
               placeholder="Digite sua resposta..."
-              className="flex-1 h-11 rounded-[10px] border border-border bg-white px-3 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
+              className="flex-1 h-11 rounded-[10px] border border-border bg-surface px-3 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
             />
             <button
               type="submit"

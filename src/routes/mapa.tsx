@@ -8,13 +8,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/mapa")({
   head: () => ({
     meta: [
-      { title: "Mapa de Gírias do Brasil | GíriaFácil" },
+      { title: "Mapa de Gírias do Brasil | Locuta" },
       {
         name: "description",
         content:
-          "Explore gírias brasileiras por estado e região. Descubra expressões locais, origem, significado e curta as favoritas no mapa interativo do GíriaFácil.",
+          "Explore gírias brasileiras por estado e região. Descubra expressões locais, origem, significado e curta as favoritas no mapa interativo do Locuta.",
       },
-      { property: "og:title", content: "Mapa de Gírias do Brasil — GíriaFácil" },
+      { property: "og:title", content: "Mapa de Gírias do Brasil — Locuta" },
       {
         property: "og:description",
         content: "Clique em cada região e descubra as gírias de todos os estados brasileiros.",

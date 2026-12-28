@@ -11,13 +11,13 @@ export const Route = createFileRoute("/tradutor")({
   }),
   head: () => ({
     meta: [
-      { title: "Tradutor de Sotaques do Brasil | GíriaFácil" },
+      { title: "Tradutor de Sotaques do Brasil | Locuta" },
       {
         name: "description",
         content:
           "Traduza qualquer frase para Carioquês, Baianês, Mineirês, Gauchês, Paulistês ou Nordestês com IA e compartilhe o resultado.",
       },
-      { property: "og:title", content: "Tradutor de Sotaques — GíriaFácil" },
+      { property: "og:title", content: "Tradutor de Sotaques — Locuta" },
       {
         property: "og:description",
         content: "Escreva uma frase e veja como ela soa em cada sotaque brasileiro.",

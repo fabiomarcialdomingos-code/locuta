@@ -1,10 +1,10 @@
 import { Link2 } from "lucide-react";
 import { toast } from "sonner";
 
-const SHARE_TEXT = "Descobri o GíriaFácil — traduz frases pros sotaques do Brasil todo 🇧🇷😎";
+const SHARE_TEXT = "Descobri o Locuta — traduz frases pros sotaques do Brasil todo 🇧🇷😎";
 
 function getUrl() {
-  return typeof window !== "undefined" ? window.location.href : "https://giriafacil.app";
+  return typeof window !== "undefined" ? window.location.href : "https://locuta.com.br";
 }
 
 export function ShareBanner() {
@@ -42,10 +42,10 @@ export function ShareBanner() {
             🔥
           </span>
           <div>
-            <h3 className="text-base md:text-lg font-extrabold text-ink-900">
+            <h3 className="text-base md:text-lg font-extrabold text-onyx">
               Compartilhe e espalhe a zoeira!
             </h3>
-            <p className="text-[13px] text-ink-500">Traduza, compartilhe e marque os amigos!</p>
+            <p className="text-[13px] text-onyx/70">Traduza, compartilhe e marque os amigos!</p>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -66,7 +66,7 @@ export function ShareBanner() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 rounded-xl bg-white border border-border px-4 py-2.5 text-sm font-semibold text-ink-700 hover:bg-surface-alt"
+            className="inline-flex items-center gap-2 rounded-xl bg-surface border border-border px-4 py-2.5 text-sm font-semibold text-ink-700 hover:bg-surface-alt"
           >
             <Link2 className="h-4 w-4" /> Copiar link
           </button>

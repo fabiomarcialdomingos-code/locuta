@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pixel-perfect-clone-15528.lovable.app/sitemap.xml
+Sitemap: https://locuta.com.br/sitemap.xml

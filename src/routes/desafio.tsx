@@ -8,13 +8,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/desafio")({
   head: () => ({
     meta: [
-      { title: "Desafio do Sotaque | GíriaFácil" },
+      { title: "Desafio do Sotaque | Locuta" },
       {
         name: "description",
         content:
-          "Teste seus conhecimentos: adivinhe de qual estado ou região vem a frase do dia. Mantenha sua sequência e desafie os amigos no GíriaFácil.",
+          "Teste seus conhecimentos: adivinhe de qual estado ou região vem a frase do dia. Mantenha sua sequência e desafie os amigos no Locuta.",
       },
-      { property: "og:title", content: "Desafio do Sotaque — GíriaFácil" },
+      { property: "og:title", content: "Desafio do Sotaque — Locuta" },
       {
         property: "og:description",
         content: "Adivinhe a origem da frase do dia e mostre que você entende de sotaques brasileiros.",

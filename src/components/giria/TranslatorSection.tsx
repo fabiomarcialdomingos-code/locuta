@@ -32,7 +32,7 @@ async function copyText(text: string) {
 
 function shareTo(target: "whatsapp" | "instagram" | "native", text: string) {
   if (!text) return toast.error("Traduza uma frase primeiro");
-  const withTag = `${text}\n\n— traduzido no GíriaFácil 🇧🇷`;
+  const withTag = `${text}\n\n— traduzido no Locuta 🇧🇷`;
   const encoded = encodeURIComponent(withTag);
   if (target === "whatsapp") {
     window.open(`https://wa.me/?text=${encoded}`, "_blank", "noopener");
@@ -118,7 +118,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
               onChange={(e) => setPhrase(e.target.value.slice(0, MAX_LEN))}
               maxLength={MAX_LEN}
               placeholder="Digite sua frase aqui... (máx. 200 caracteres)"
-              className="w-full h-14 rounded-xl border border-border bg-white px-4 pr-16 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
+              className="w-full h-14 rounded-xl border border-border bg-surface px-4 pr-16 text-sm text-ink-700 placeholder:text-ink-400 outline-none focus:border-purple focus:ring-2 focus:ring-purple/20"
               aria-label="Frase original"
             />
             <span
@@ -177,12 +177,12 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
             className={
               "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition ml-auto " +
               (showAllAccents
-                ? "bg-ink-900 text-white hover:bg-ink-700"
-                : "bg-white border border-purple text-purple hover:bg-purple-soft")
+                ? "bg-onyx text-white hover:bg-onyx/90"
+                : "bg-surface border border-purple text-purple hover:bg-purple-soft")
             }
             aria-expanded={showAllAccents}
           >
-            {showAllAccents ? "Ver menos" : "Ver mais sotaques 🇧🇷"}
+            {showAllAccents ? "Ver menos" : "Ver mais sotaques"}
           </button>
         </div>
 
@@ -230,7 +230,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
                 className={
                   "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-semibold transition " +
                   (isActive
-                    ? "bg-ink-900 text-white"
+                    ? "bg-onyx text-white"
                     : "bg-surface-alt text-ink-700 hover:bg-border")
                 }
               >
@@ -267,7 +267,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
           )}
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="text-base font-bold text-ink-900 flex-1 min-w-[200px]">
+          <div className="text-base font-bold text-onyx flex-1 min-w-[200px]">
             {mutation.isPending ? "Traduzindo..." : translated || "Sua tradução vai aparecer aqui."}
           </div>
           <div className="flex flex-wrap gap-2">
@@ -275,7 +275,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
               type="button"
               onClick={() => copyText(translated)}
               disabled={!translated}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <Copy className="h-4 w-4" /> Copiar
             </button>
@@ -283,7 +283,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
               type="button"
               onClick={() => shareTo("whatsapp", translated)}
               disabled={!translated}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <span aria-hidden="true">🟢</span> WhatsApp
             </button>
@@ -291,7 +291,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
               type="button"
               onClick={() => shareTo("instagram", translated)}
               disabled={!translated}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <span aria-hidden="true">📸</span> Instagram
             </button>
@@ -299,7 +299,7 @@ export function TranslatorSection({ initialPhrase }: { initialPhrase?: string })
               type="button"
               onClick={() => shareTo("native", translated)}
               disabled={!translated}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-surface border border-border px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-surface-alt disabled:opacity-50"
             >
               <Share2 className="h-4 w-4" /> Compartilhar
             </button>

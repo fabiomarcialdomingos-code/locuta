@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GíriaFácil — A forma que você fala, do seu jeito!" },
+      { title: "Locuta — A forma que você fala, do seu jeito!" },
       {
         name: "description",
         content:
           "Traduza, descubra e compartilhe gírias brasileiras de todos os sotaques. Piadas do dia, dicionário, votação e muito mais.",
       },
-      { name: "author", content: "GíriaFácil" },
-      { property: "og:title", content: "GíriaFácil — Gírias brasileiras de todos os sotaques" },
+      { name: "author", content: "Locuta" },
+      { property: "og:title", content: "Locuta — Gírias brasileiras de todos os sotaques" },
       {
         property: "og:description",
         content:
@@ -92,7 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:site_name", content: "GíriaFácil" },
+      { property: "og:site_name", content: "Locuta" },
       { property: "og:locale", content: "pt_BR" },
     ],
     links: [
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
     ],
@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "GíriaFácil",
+          name: "Locuta",
           url: `${SITE_URL}`,
           inLanguage: "pt-BR",
           description:

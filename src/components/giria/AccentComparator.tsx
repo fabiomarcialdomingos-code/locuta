@@ -55,7 +55,7 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
   function shareAll() {
     if (!results.length) return toast.error("Compare primeiro");
     const lines = results.map((r) => `${r.emoji} ${r.label}: ${r.text}`).join("\n");
-    const text = `"${phrase.trim()}" em vários sotaques:\n\n${lines}\n\n— GíriaFácil 🇧🇷`;
+    const text = `"${phrase.trim()}" em vários sotaques:\n\n${lines}\n\n— Locuta 🇧🇷`;
     if (typeof navigator.share === "function") {
       navigator.share({ title: "Comparador de Sotaques", text }).catch(() => {});
     } else {
@@ -96,7 +96,7 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
               onChange={(e) => setPhrase(e.target.value.slice(0, MAX_LEN))}
               maxLength={MAX_LEN}
               placeholder="Digite uma frase para comparar..."
-              className="w-full rounded-xl border border-border bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-purple/30"
+              className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-ink-900 placeholder:text-ink-300 focus:outline-none focus:ring-2 focus:ring-purple/30"
             />
             <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold ${remaining < 20 ? "text-red-500" : "text-ink-300"}`}>
               {remaining}
@@ -107,7 +107,7 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
             <select
               value={mode}
               onChange={(e) => setMode(e.target.value as TranslatorMode)}
-              className="rounded-xl border border-border bg-white px-3 py-2.5 text-sm font-semibold text-ink-800 focus:outline-none focus:ring-2 focus:ring-purple/30"
+              className="rounded-xl border border-border bg-surface px-3 py-2.5 text-sm font-semibold text-ink-800 focus:outline-none focus:ring-2 focus:ring-purple/30"
             >
               {TRANSLATOR_MODES.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -118,7 +118,7 @@ export function AccentComparator({ initialPhrase }: { initialPhrase?: string }) 
             <button
               type="submit"
               disabled={mutation.isPending}
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-ink-900 px-5 py-2.5 text-sm font-extrabold text-white shadow-soft hover:bg-ink-800 disabled:opacity-60"
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-onyx px-5 py-2.5 text-sm font-extrabold text-white shadow-soft hover:bg-onyx/90 disabled:opacity-60"
             >
               {mutation.isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Split className="w-4 h-4" />}
               Comparar sotaques

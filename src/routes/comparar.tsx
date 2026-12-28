@@ -11,13 +11,13 @@ export const Route = createFileRoute("/comparar")({
   }),
   head: () => ({
     meta: [
-      { title: "Comparador de Sotaques | GíriaFácil" },
+      { title: "Comparador de Sotaques | Locuta" },
       {
         name: "description",
         content:
           "Compare a mesma frase em Paulistês, Carioquês, Baianês, Mineirês, Gauchês e muito mais. Descubra como o Brasil fala diferente.",
       },
-      { property: "og:title", content: "Comparador de Sotaques — GíriaFácil" },
+      { property: "og:title", content: "Comparador de Sotaques — Locuta" },
       {
         property: "og:description",
         content: "Veja a mesma frase traduzida para vários sotaques do Brasil de uma só vez.",

@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/site";
 export const Route = createFileRoute("/privacidade")({
   head: () => ({
     meta: [
-      { title: "Privacidade — GíriaFácil" },
+      { title: "Privacidade — Locuta" },
       {
         name: "description",
-        content: "Como o GíriaFácil trata os dados de quem visita o site.",
+        content: "Como o Locuta trata os dados de quem visita o site.",
       },
-      { property: "og:title", content: "Política de Privacidade — GíriaFácil" },
-      { property: "og:description", content: "Como o GíriaFácil trata os dados de quem visita." },
+      { property: "og:title", content: "Política de Privacidade — Locuta" },
+      { property: "og:description", content: "Como o Locuta trata os dados de quem visita." },
       { name: "robots", content: "index,follow" },
       { property: "og:url", content: `${SITE_URL}/privacidade` },
     ],
@@ -31,7 +31,7 @@ function PrivacidadePage() {
         <Header />
         <InstitutionalPage title="Política de Privacidade" emoji="🔒">
           <p>
-            O GíriaFácil respeita sua privacidade. Não pedimos cadastro, não coletamos nome, email
+            O Locuta respeita sua privacidade. Não pedimos cadastro, não coletamos nome, email
             ou telefone.
           </p>
           <h3>Identificação anônima</h3>
@@ -48,7 +48,7 @@ function PrivacidadePage() {
           <h3>Cookies</h3>
           <p>Não usamos cookies de rastreamento. Apenas o armazenamento local descrito acima.</p>
           <h3>Contato</h3>
-          <p>Dúvidas sobre privacidade: contato@giriafacil.app</p>
+          <p>Dúvidas sobre privacidade: contato@locuta.com.br</p>
         </InstitutionalPage>
         <Footer />
       </div>
