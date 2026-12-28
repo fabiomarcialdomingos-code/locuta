@@ -1,5 +1,5 @@
 import type { sql as sqlType } from "@/lib/db.server";
-import type { SotaqueId, TranslatorMode } from "./br-states";
+import { SOTAQUES, type SotaqueId, type TranslatorMode } from "./br-states";
 
 export const MODE_INSTRUCTIONS: Record<TranslatorMode, string> = {
   default: "Reescreva no sotaque escolhido de forma natural, curta e engraçada.",
@@ -80,4 +80,55 @@ export async function bumpUsage(sql: typeof sqlType, anonId: string, day: string
       count = site_translation_usage.count + 1,
       updated_at = now()
   `;
+}
+
+// O llama-3.3-70b-versatile foi desligado pela Groq em 16/08/2026.
+export const MODELO_IA = "openai/gpt-oss-120b";
+
+export async function traduzirComIA(
+  phrase: string,
+  accentId: SotaqueId,
+  mode: TranslatorMode,
+  apiKey: string,
+): Promise<string> {
+  const accentLabel = SOTAQUES.find((s) => s.id === accentId)?.label ?? accentId;
+  const system = [
+    `Você é um tradutor de sotaques regionais do Brasil. ${ACCENT_HINT[accentId]}`,
+    MODE_INSTRUCTIONS[mode],
+    `Traduza a frase original mantendo o mesmo sentido. Limite: 240 caracteres.`,
+    `Responda APENAS a frase traduzida, sem aspas, sem prefixo, sem explicação.`,
+  ].join("\n");
+
+  let resposta: Response;
+  try {
+    resposta = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: MODELO_IA,
+        // Folga para o raciocínio do modelo, que não aparece na resposta.
+        max_completion_tokens: 1024,
+        reasoning_effort: "low",
+        include_reasoning: false,
+        temperature: 0.7,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: `Frase original: "${phrase}"\nSotaque destino: ${accentLabel}` },
+        ],
+      }),
+    });
+  } catch (e) {
+    console.error("Tradutor: sem conexão com a Groq.", e);
+    throw new Error("Não consegui traduzir agora. Tenta de novo!");
+  }
+  if (resposta.status === 429) throw new Error("Muita gente traduzindo agora, tenta em 1 minuto.");
+  if (!resposta.ok) {
+    console.error(`Tradutor: Groq respondeu ${resposta.status}`, await resposta.text());
+    throw new Error("Não consegui traduzir agora. Tenta de novo!");
+  }
+  const dados = (await resposta.json()) as { choices?: { message?: { content?: string } }[] };
+  return (dados.choices?.[0]?.message?.content ?? "")
+    .trim()
+    .replace(/^["'“]|["'”]$/g, "")
+    .slice(0, 300);
 }

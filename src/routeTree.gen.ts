@@ -15,6 +15,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as SugestoesRouteImport } from './routes/sugestoes'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SaudeRouteImport } from './routes/saude'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as HojeRouteImport } from './routes/hoje'
 import { Route as DicionarioRouteImport } from './routes/dicionario'
@@ -55,6 +56,11 @@ const SobreRoute = SobreRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaudeRoute = SaudeRouteImport.update({
+  id: '/saude',
+  path: '/saude',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -121,6 +127,7 @@ export interface FileRoutesByFullPath {
   '/dicionario': typeof DicionarioRoute
   '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/saude': typeof SaudeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByTo {
   '/dicionario': typeof DicionarioRoute
   '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/saude': typeof SaudeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
@@ -160,6 +168,7 @@ export interface FileRoutesById {
   '/dicionario': typeof DicionarioRoute
   '/hoje': typeof HojeRoute
   '/privacidade': typeof PrivacidadeRoute
+  '/saude': typeof SaudeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/sugestoes': typeof SugestoesRoute
@@ -181,6 +190,7 @@ export interface FileRouteTypes {
     | '/dicionario'
     | '/hoje'
     | '/privacidade'
+    | '/saude'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
@@ -200,6 +210,7 @@ export interface FileRouteTypes {
     | '/dicionario'
     | '/hoje'
     | '/privacidade'
+    | '/saude'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
@@ -219,6 +230,7 @@ export interface FileRouteTypes {
     | '/dicionario'
     | '/hoje'
     | '/privacidade'
+    | '/saude'
     | '/sitemap.xml'
     | '/sobre'
     | '/sugestoes'
@@ -239,6 +251,7 @@ export interface RootRouteChildren {
   DicionarioRoute: typeof DicionarioRoute
   HojeRoute: typeof HojeRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
+  SaudeRoute: typeof SaudeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   SugestoesRoute: typeof SugestoesRoute
@@ -293,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saude': {
+      id: '/saude'
+      path: '/saude'
+      fullPath: '/saude'
+      preLoaderRoute: typeof SaudeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -383,6 +403,7 @@ const rootRouteChildren: RootRouteChildren = {
   DicionarioRoute: DicionarioRoute,
   HojeRoute: HojeRoute,
   PrivacidadeRoute: PrivacidadeRoute,
+  SaudeRoute: SaudeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   SugestoesRoute: SugestoesRoute,

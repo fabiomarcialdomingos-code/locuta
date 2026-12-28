@@ -22,5 +22,7 @@ para respeitar as versões do `bun.lock`.
 - `bun test`, `npx tsc --noEmit`, `npm run lint`
 - Versão de teste em um arquivo só: `npx vite build --config demo/vite.config.ts`
 - Imagens dos links: `bun scripts/gerar-og.ts`
+- `node scripts/conferir-site.mjs https://endereco` confere um endereço publicado (inclui `/saude`).
+- `bun scripts/testar-tradutor.ts` testa a IA do tradutor (precisa de `GROQ_API_KEY`).
 
 Mapa: `@svg-maps/brazil`, de Victor Cazanave (CC BY 4.0). Fontes: Unbounded e Figtree (OFL).
