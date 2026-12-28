@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QueryClient } from "@tanstack/react-query";
-import { RouterProvider, createHashHistory, createRouter } from "@tanstack/react-router";
+import { RouterProvider, createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { routeTree } from "../src/routeTree.gen";
 import css from "../src/styles.css?inline";
 import { hojeISO, simularDia, somarDias } from "./dia";
@@ -12,7 +12,7 @@ document.head.append(Object.assign(document.createElement("style"), { textConten
 (routeTree.options as { shellComponent?: unknown }).shellComponent = undefined;
 const router = createRouter({
   routeTree,
-  history: createHashHistory(),
+  history: createMemoryHistory(),
   context: { queryClient: new QueryClient() },
   scrollRestoration: true,
 });

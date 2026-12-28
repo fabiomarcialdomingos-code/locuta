@@ -18,6 +18,8 @@ const trocas: Plugin = {
     const r = await this.resolve(id, de, { ...op, skipSelf: true });
     if (r?.id === resolve(src, "lib/dia.ts") && de !== resolve(aqui, "dia.ts"))
       return resolve(aqui, "dia.ts");
+    if (r?.id === resolve(src, "lib/cartao.ts") && de !== resolve(aqui, "cartao.ts"))
+      return resolve(aqui, "cartao.ts");
     if (r?.id === resolve(src, "lib/db.server.ts")) return resolve(aqui, "db.server.ts");
     return r;
   },
